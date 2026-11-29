@@ -1,0 +1,784 @@
+{
+  "provider": "mock",
+  "total_incidents": 5,
+  "runs": [
+    {
+      "request": {
+        "trace_id": "4431b3c2dd2dec8896bf90a96425f0db",
+        "analysis_mode": "cross_service",
+        "request_id": "69e0cd4502134094aa518a207287a4bc"
+      },
+      "incident": {
+        "incident_id": "d78436dd75ca42b8bfb7ae6a3deace1d",
+        "trace_id": "4431b3c2dd2dec8896bf90a96425f0db",
+        "trigger_type": "scenario",
+        "analysis_mode": "cross_service",
+        "selected_service": null,
+        "provider_type": "mock",
+        "model_name": "mock-rca-v1",
+        "context_completeness": "PARTIAL",
+        "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+        "report": {
+          "analysis_id": "b04fe350203f40dcbbde790743c3ee4f",
+          "observations": [
+            {
+              "event_id": "df5c2ea97a9a43f1a00addc36d8069c9",
+              "service_name": "user",
+              "kind": "status",
+              "value": "200"
+            },
+            {
+              "event_id": "2af0a5f859da4cc1b88f1d641db108f5",
+              "service_name": "product",
+              "kind": "status",
+              "value": "503"
+            },
+            {
+              "event_id": "1d2304fd8c4a444080116850916b2e15",
+              "service_name": "order",
+              "kind": "status",
+              "value": "502"
+            },
+            {
+              "event_id": "f45c42c896684d2faf14e69913cb9def",
+              "service_name": "order",
+              "kind": "status",
+              "value": "502"
+            },
+            {
+              "event_id": "83aecab888d84b4aabbac475929300d9",
+              "service_name": "order",
+              "kind": "status",
+              "value": "502"
+            }
+          ],
+          "suspected_root_cause": null,
+          "evidence_event_ids": [
+            "df5c2ea97a9a43f1a00addc36d8069c9",
+            "2af0a5f859da4cc1b88f1d641db108f5",
+            "1d2304fd8c4a444080116850916b2e15",
+            "f45c42c896684d2faf14e69913cb9def",
+            "83aecab888d84b4aabbac475929300d9"
+          ],
+          "limitations": [
+            "Deterministic mock output for contract verification"
+          ],
+          "recommended_checks": [
+            "Inspect the referenced request completions and upstream spans"
+          ],
+          "validation_warnings": [
+            "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+            "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+          ]
+        },
+        "created_at": "2026-11-29T03:44:16.902334+00:00",
+        "report_reference": "incident-store:d78436dd75ca42b8bfb7ae6a3deace1d",
+        "context_calls": 1,
+        "llm_calls": 1,
+        "analysis_status": "INSUFFICIENT_EVIDENCE",
+        "review_required": true,
+        "processing_time_ms": 628.085,
+        "notification_status": "SUPPRESSED",
+        "replayed": false
+      },
+      "replay_reused_incident": true,
+      "dashboard": {
+        "incident": {
+          "incident_id": "d78436dd75ca42b8bfb7ae6a3deace1d",
+          "trace_id": "4431b3c2dd2dec8896bf90a96425f0db",
+          "trigger_type": "scenario",
+          "analysis_mode": "cross_service",
+          "selected_service": null,
+          "provider_type": "mock",
+          "model_name": "mock-rca-v1",
+          "context_completeness": "PARTIAL",
+          "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+          "report": {
+            "analysis_id": "b04fe350203f40dcbbde790743c3ee4f",
+            "observations": [
+              {
+                "event_id": "df5c2ea97a9a43f1a00addc36d8069c9",
+                "service_name": "user",
+                "kind": "status",
+                "value": "200"
+              },
+              {
+                "event_id": "2af0a5f859da4cc1b88f1d641db108f5",
+                "service_name": "product",
+                "kind": "status",
+                "value": "503"
+              },
+              {
+                "event_id": "1d2304fd8c4a444080116850916b2e15",
+                "service_name": "order",
+                "kind": "status",
+                "value": "502"
+              },
+              {
+                "event_id": "f45c42c896684d2faf14e69913cb9def",
+                "service_name": "order",
+                "kind": "status",
+                "value": "502"
+              },
+              {
+                "event_id": "83aecab888d84b4aabbac475929300d9",
+                "service_name": "order",
+                "kind": "status",
+                "value": "502"
+              }
+            ],
+            "suspected_root_cause": null,
+            "evidence_event_ids": [
+              "df5c2ea97a9a43f1a00addc36d8069c9",
+              "2af0a5f859da4cc1b88f1d641db108f5",
+              "1d2304fd8c4a444080116850916b2e15",
+              "f45c42c896684d2faf14e69913cb9def",
+              "83aecab888d84b4aabbac475929300d9"
+            ],
+            "limitations": [
+              "Deterministic mock output for contract verification"
+            ],
+            "recommended_checks": [
+              "Inspect the referenced request completions and upstream spans"
+            ],
+            "validation_warnings": [
+              "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+              "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+            ]
+          },
+          "created_at": "2026-11-29T03:44:16.902334+00:00",
+          "report_reference": "incident-store:d78436dd75ca42b8bfb7ae6a3deace1d",
+          "context_calls": 1,
+          "llm_calls": 1,
+          "analysis_status": "INSUFFICIENT_EVIDENCE",
+          "review_required": true,
+          "processing_time_ms": 628.085,
+          "notification_status": "SUPPRESSED"
+        },
+        "replay_count": 1,
+        "last_replayed_at": "2026-11-29T03:44:17.706322+00:00",
+        "context": {
+          "events": [
+            {
+              "event_id": "df5c2ea97a9a43f1a00addc36d8069c9",
+              "timestamp": "2026-11-29T01:33:56.352190+00:00",
+              "service_name": "user",
+              "span_id": "32b478776f6f0add",
+              "level": "INFO",
+              "message": "request_completed",
+              "status_code": 200,
+              "dependency_service": null,
+              "error_type": null
+            },
+            {
+              "event_id": "2af0a5f859da4cc1b88f1d641db108f5",
+              "timestamp": "2026-11-29T01:33:56.357066+00:00",
+              "service_name": "product",
+              "span_id": "822020a6e7d3dc1b",
+              "level": "ERROR",
+              "message": "request_completed",
+              "status_code": 503,
+              "dependency_service": null,
+              "error_type": null
+            },
+            {
+              "event_id": "1d2304fd8c4a444080116850916b2e15",
+              "timestamp": "2026-11-29T01:33:56.358332+00:00",
+              "service_name": "order",
+              "span_id": "60c1ce92b802133a",
+              "level": "WARNING",
+              "message": "dependency_attempt_failed",
+              "status_code": 502,
+              "dependency_service": "product",
+              "error_type": "dependency_unavailable"
+            },
+            {
+              "event_id": "f45c42c896684d2faf14e69913cb9def",
+              "timestamp": "2026-11-29T01:33:56.358701+00:00",
+              "service_name": "order",
+              "span_id": "8310b955412828a1",
+              "level": "ERROR",
+              "message": "dependency_exhausted",
+              "status_code": 502,
+              "dependency_service": "product",
+              "error_type": "dependency_unavailable"
+            },
+            {
+              "event_id": "83aecab888d84b4aabbac475929300d9",
+              "timestamp": "2026-11-29T01:33:56.358941+00:00",
+              "service_name": "order",
+              "span_id": "8310b955412828a1",
+              "level": "ERROR",
+              "message": "request_completed",
+              "status_code": 502,
+              "dependency_service": null,
+              "error_type": null
+            }
+          ],
+          "completeness_status": "PARTIAL",
+          "omitted_event_ids": []
+        },
+        "context_source": "snapshot_at_analysis"
+      }
+    },
+    {
+      "request": {
+        "trace_id": "4431b3c2dd2dec8896bf90a96425f0db",
+        "analysis_mode": "single_service",
+        "request_id": "08b2fe940e5d4ad3a84d38dc3848dd66",
+        "service_name": "order"
+      },
+      "incident": {
+        "incident_id": "0e15f17e587848ff954520b6409adbb1",
+        "trace_id": "4431b3c2dd2dec8896bf90a96425f0db",
+        "trigger_type": "scenario",
+        "analysis_mode": "single_service",
+        "selected_service": "order",
+        "provider_type": "mock",
+        "model_name": "mock-rca-v1",
+        "context_completeness": "UNKNOWN",
+        "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+        "report": {
+          "analysis_id": "35fe5fa696dd4890bda34707342cf339",
+          "observations": [
+            {
+              "event_id": "1d2304fd8c4a444080116850916b2e15",
+              "service_name": "order",
+              "kind": "status",
+              "value": "502"
+            },
+            {
+              "event_id": "f45c42c896684d2faf14e69913cb9def",
+              "service_name": "order",
+              "kind": "status",
+              "value": "502"
+            },
+            {
+              "event_id": "83aecab888d84b4aabbac475929300d9",
+              "service_name": "order",
+              "kind": "status",
+              "value": "502"
+            }
+          ],
+          "suspected_root_cause": null,
+          "evidence_event_ids": [
+            "1d2304fd8c4a444080116850916b2e15",
+            "f45c42c896684d2faf14e69913cb9def",
+            "83aecab888d84b4aabbac475929300d9"
+          ],
+          "limitations": [
+            "Deterministic mock output for contract verification"
+          ],
+          "recommended_checks": [
+            "Inspect the referenced request completions and upstream spans"
+          ],
+          "validation_warnings": [
+            "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+            "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+          ]
+        },
+        "created_at": "2026-11-29T03:44:17.857810+00:00",
+        "report_reference": "incident-store:0e15f17e587848ff954520b6409adbb1",
+        "context_calls": 1,
+        "llm_calls": 1,
+        "analysis_status": "INSUFFICIENT_EVIDENCE",
+        "review_required": true,
+        "processing_time_ms": 81.754,
+        "notification_status": "SUPPRESSED",
+        "replayed": false
+      },
+      "replay_reused_incident": true,
+      "dashboard": {
+        "incident": {
+          "incident_id": "0e15f17e587848ff954520b6409adbb1",
+          "trace_id": "4431b3c2dd2dec8896bf90a96425f0db",
+          "trigger_type": "scenario",
+          "analysis_mode": "single_service",
+          "selected_service": "order",
+          "provider_type": "mock",
+          "model_name": "mock-rca-v1",
+          "context_completeness": "UNKNOWN",
+          "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+          "report": {
+            "analysis_id": "35fe5fa696dd4890bda34707342cf339",
+            "observations": [
+              {
+                "event_id": "1d2304fd8c4a444080116850916b2e15",
+                "service_name": "order",
+                "kind": "status",
+                "value": "502"
+              },
+              {
+                "event_id": "f45c42c896684d2faf14e69913cb9def",
+                "service_name": "order",
+                "kind": "status",
+                "value": "502"
+              },
+              {
+                "event_id": "83aecab888d84b4aabbac475929300d9",
+                "service_name": "order",
+                "kind": "status",
+                "value": "502"
+              }
+            ],
+            "suspected_root_cause": null,
+            "evidence_event_ids": [
+              "1d2304fd8c4a444080116850916b2e15",
+              "f45c42c896684d2faf14e69913cb9def",
+              "83aecab888d84b4aabbac475929300d9"
+            ],
+            "limitations": [
+              "Deterministic mock output for contract verification"
+            ],
+            "recommended_checks": [
+              "Inspect the referenced request completions and upstream spans"
+            ],
+            "validation_warnings": [
+              "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+              "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+            ]
+          },
+          "created_at": "2026-11-29T03:44:17.857810+00:00",
+          "report_reference": "incident-store:0e15f17e587848ff954520b6409adbb1",
+          "context_calls": 1,
+          "llm_calls": 1,
+          "analysis_status": "INSUFFICIENT_EVIDENCE",
+          "review_required": true,
+          "processing_time_ms": 81.754,
+          "notification_status": "SUPPRESSED"
+        },
+        "replay_count": 1,
+        "last_replayed_at": "2026-11-29T03:44:17.996549+00:00",
+        "context": {
+          "events": [
+            {
+              "event_id": "1d2304fd8c4a444080116850916b2e15",
+              "timestamp": "2026-11-29T01:33:56.358332+00:00",
+              "service_name": "order",
+              "span_id": "60c1ce92b802133a",
+              "level": "WARNING",
+              "message": "dependency_attempt_failed",
+              "status_code": 502,
+              "dependency_service": "product",
+              "error_type": "dependency_unavailable"
+            },
+            {
+              "event_id": "f45c42c896684d2faf14e69913cb9def",
+              "timestamp": "2026-11-29T01:33:56.358701+00:00",
+              "service_name": "order",
+              "span_id": "8310b955412828a1",
+              "level": "ERROR",
+              "message": "dependency_exhausted",
+              "status_code": 502,
+              "dependency_service": "product",
+              "error_type": "dependency_unavailable"
+            },
+            {
+              "event_id": "83aecab888d84b4aabbac475929300d9",
+              "timestamp": "2026-11-29T01:33:56.358941+00:00",
+              "service_name": "order",
+              "span_id": "8310b955412828a1",
+              "level": "ERROR",
+              "message": "request_completed",
+              "status_code": 502,
+              "dependency_service": null,
+              "error_type": null
+            }
+          ],
+          "completeness_status": "UNKNOWN",
+          "omitted_event_ids": []
+        },
+        "context_source": "snapshot_at_analysis"
+      }
+    },
+    {
+      "request": {
+        "trace_id": "732cd470d05ff188c15ef9c802030d31",
+        "analysis_mode": "cross_service",
+        "request_id": "a6405ce759564d58a6f424866fa2095a"
+      },
+      "incident": {
+        "incident_id": "afd859d5dae648689a2428c1a7829724",
+        "trace_id": "732cd470d05ff188c15ef9c802030d31",
+        "trigger_type": "scenario",
+        "analysis_mode": "cross_service",
+        "selected_service": null,
+        "provider_type": "mock",
+        "model_name": "mock-rca-v1",
+        "context_completeness": "PARTIAL",
+        "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+        "report": {
+          "analysis_id": "65f8196611694cbc839ee82df957a0df",
+          "observations": [
+            {
+              "event_id": "f191bf93ee26433dbe4c0bc49c3988e3",
+              "service_name": "user",
+              "kind": "status",
+              "value": "200"
+            },
+            {
+              "event_id": "56a3eebee10c4b46b5b170947c3781d3",
+              "service_name": "order",
+              "kind": "status",
+              "value": "504"
+            },
+            {
+              "event_id": "7fccb8c256b04c489b124752d610720f",
+              "service_name": "order",
+              "kind": "status",
+              "value": "504"
+            },
+            {
+              "event_id": "ecc589e83487491198ccad5f030f0395",
+              "service_name": "order",
+              "kind": "status",
+              "value": "504"
+            },
+            {
+              "event_id": "4d1a4b0292f4449790079d0db1c4d126",
+              "service_name": "product",
+              "kind": "status",
+              "value": "200"
+            }
+          ],
+          "suspected_root_cause": null,
+          "evidence_event_ids": [
+            "f191bf93ee26433dbe4c0bc49c3988e3",
+            "56a3eebee10c4b46b5b170947c3781d3",
+            "7fccb8c256b04c489b124752d610720f",
+            "ecc589e83487491198ccad5f030f0395",
+            "4d1a4b0292f4449790079d0db1c4d126"
+          ],
+          "limitations": [
+            "Deterministic mock output for contract verification"
+          ],
+          "recommended_checks": [
+            "Inspect the referenced request completions and upstream spans"
+          ],
+          "validation_warnings": [
+            "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+            "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+          ]
+        },
+        "created_at": "2026-11-29T03:44:18.063674+00:00",
+        "report_reference": "incident-store:afd859d5dae648689a2428c1a7829724",
+        "context_calls": 1,
+        "llm_calls": 1,
+        "analysis_status": "INSUFFICIENT_EVIDENCE",
+        "review_required": true,
+        "processing_time_ms": 40.102,
+        "notification_status": "SUPPRESSED",
+        "replayed": false
+      },
+      "replay_reused_incident": true,
+      "dashboard": {
+        "incident": {
+          "incident_id": "afd859d5dae648689a2428c1a7829724",
+          "trace_id": "732cd470d05ff188c15ef9c802030d31",
+          "trigger_type": "scenario",
+          "analysis_mode": "cross_service",
+          "selected_service": null,
+          "provider_type": "mock",
+          "model_name": "mock-rca-v1",
+          "context_completeness": "PARTIAL",
+          "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+          "report": {
+            "analysis_id": "65f8196611694cbc839ee82df957a0df",
+            "observations": [
+              {
+                "event_id": "f191bf93ee26433dbe4c0bc49c3988e3",
+                "service_name": "user",
+                "kind": "status",
+                "value": "200"
+              },
+              {
+                "event_id": "56a3eebee10c4b46b5b170947c3781d3",
+                "service_name": "order",
+                "kind": "status",
+                "value": "504"
+              },
+              {
+                "event_id": "7fccb8c256b04c489b124752d610720f",
+                "service_name": "order",
+                "kind": "status",
+                "value": "504"
+              },
+              {
+                "event_id": "ecc589e83487491198ccad5f030f0395",
+                "service_name": "order",
+                "kind": "status",
+                "value": "504"
+              },
+              {
+                "event_id": "4d1a4b0292f4449790079d0db1c4d126",
+                "service_name": "product",
+                "kind": "status",
+                "value": "200"
+              }
+            ],
+            "suspected_root_cause": null,
+            "evidence_event_ids": [
+              "f191bf93ee26433dbe4c0bc49c3988e3",
+              "56a3eebee10c4b46b5b170947c3781d3",
+              "7fccb8c256b04c489b124752d610720f",
+              "ecc589e83487491198ccad5f030f0395",
+              "4d1a4b0292f4449790079d0db1c4d126"
+            ],
+            "limitations": [
+              "Deterministic mock output for contract verification"
+            ],
+            "recommended_checks": [
+              "Inspect the referenced request completions and upstream spans"
+            ],
+            "validation_warnings": [
+              "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+              "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+            ]
+          },
+          "created_at": "2026-11-29T03:44:18.063674+00:00",
+          "report_reference": "incident-store:afd859d5dae648689a2428c1a7829724",
+          "context_calls": 1,
+          "llm_calls": 1,
+          "analysis_status": "INSUFFICIENT_EVIDENCE",
+          "review_required": true,
+          "processing_time_ms": 40.102,
+          "notification_status": "SUPPRESSED"
+        },
+        "replay_count": 1,
+        "last_replayed_at": "2026-11-29T03:44:18.154613+00:00",
+        "context": {
+          "events": [
+            {
+              "event_id": "f191bf93ee26433dbe4c0bc49c3988e3",
+              "timestamp": "2026-11-29T01:40:12.523311+00:00",
+              "service_name": "user",
+              "span_id": "4845ab8dcfd0c7cc",
+              "level": "INFO",
+              "message": "request_completed",
+              "status_code": 200,
+              "dependency_service": null,
+              "error_type": null
+            },
+            {
+              "event_id": "56a3eebee10c4b46b5b170947c3781d3",
+              "timestamp": "2026-11-29T01:40:14.531178+00:00",
+              "service_name": "order",
+              "span_id": "f476b55aaf3dacf1",
+              "level": "WARNING",
+              "message": "dependency_attempt_failed",
+              "status_code": 504,
+              "dependency_service": "product",
+              "error_type": "dependency_timeout"
+            },
+            {
+              "event_id": "7fccb8c256b04c489b124752d610720f",
+              "timestamp": "2026-11-29T01:40:14.531578+00:00",
+              "service_name": "order",
+              "span_id": "d3fe5d9447a1b7bd",
+              "level": "ERROR",
+              "message": "dependency_exhausted",
+              "status_code": 504,
+              "dependency_service": "product",
+              "error_type": "dependency_timeout"
+            },
+            {
+              "event_id": "ecc589e83487491198ccad5f030f0395",
+              "timestamp": "2026-11-29T01:40:14.531841+00:00",
+              "service_name": "order",
+              "span_id": "d3fe5d9447a1b7bd",
+              "level": "ERROR",
+              "message": "request_completed",
+              "status_code": 504,
+              "dependency_service": null,
+              "error_type": null
+            },
+            {
+              "event_id": "4d1a4b0292f4449790079d0db1c4d126",
+              "timestamp": "2026-11-29T01:40:14.793248+00:00",
+              "service_name": "product",
+              "span_id": "cea0593a211fdd19",
+              "level": "INFO",
+              "message": "request_completed",
+              "status_code": 200,
+              "dependency_service": null,
+              "error_type": null
+            }
+          ],
+          "completeness_status": "PARTIAL",
+          "omitted_event_ids": []
+        },
+        "context_source": "snapshot_at_analysis"
+      }
+    },
+    {
+      "request": {
+        "trace_id": "732cd470d05ff188c15ef9c802030d31",
+        "analysis_mode": "single_service",
+        "request_id": "ac5fcd168e22450083e2726cdd04bd6a",
+        "service_name": "order"
+      },
+      "incident": {
+        "incident_id": "8aa1fa3adca64f9e86f2c958600ac8ee",
+        "trace_id": "732cd470d05ff188c15ef9c802030d31",
+        "trigger_type": "scenario",
+        "analysis_mode": "single_service",
+        "selected_service": "order",
+        "provider_type": "mock",
+        "model_name": "mock-rca-v1",
+        "context_completeness": "UNKNOWN",
+        "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+        "report": {
+          "analysis_id": "9d985c7acfeb4801ad5f985140ace772",
+          "observations": [
+            {
+              "event_id": "56a3eebee10c4b46b5b170947c3781d3",
+              "service_name": "order",
+              "kind": "status",
+              "value": "504"
+            },
+            {
+              "event_id": "7fccb8c256b04c489b124752d610720f",
+              "service_name": "order",
+              "kind": "status",
+              "value": "504"
+            },
+            {
+              "event_id": "ecc589e83487491198ccad5f030f0395",
+              "service_name": "order",
+              "kind": "status",
+              "value": "504"
+            }
+          ],
+          "suspected_root_cause": null,
+          "evidence_event_ids": [
+            "56a3eebee10c4b46b5b170947c3781d3",
+            "7fccb8c256b04c489b124752d610720f",
+            "ecc589e83487491198ccad5f030f0395"
+          ],
+          "limitations": [
+            "Deterministic mock output for contract verification"
+          ],
+          "recommended_checks": [
+            "Inspect the referenced request completions and upstream spans"
+          ],
+          "validation_warnings": [
+            "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+            "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+          ]
+        },
+        "created_at": "2026-11-29T03:44:18.214728+00:00",
+        "report_reference": "incident-store:8aa1fa3adca64f9e86f2c958600ac8ee",
+        "context_calls": 1,
+        "llm_calls": 1,
+        "analysis_status": "INSUFFICIENT_EVIDENCE",
+        "review_required": true,
+        "processing_time_ms": 35.646,
+        "notification_status": "SUPPRESSED",
+        "replayed": false
+      },
+      "replay_reused_incident": true,
+      "dashboard": {
+        "incident": {
+          "incident_id": "8aa1fa3adca64f9e86f2c958600ac8ee",
+          "trace_id": "732cd470d05ff188c15ef9c802030d31",
+          "trigger_type": "scenario",
+          "analysis_mode": "single_service",
+          "selected_service": "order",
+          "provider_type": "mock",
+          "model_name": "mock-rca-v1",
+          "context_completeness": "UNKNOWN",
+          "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+          "report": {
+            "analysis_id": "9d985c7acfeb4801ad5f985140ace772",
+            "observations": [
+              {
+                "event_id": "56a3eebee10c4b46b5b170947c3781d3",
+                "service_name": "order",
+                "kind": "status",
+                "value": "504"
+              },
+              {
+                "event_id": "7fccb8c256b04c489b124752d610720f",
+                "service_name": "order",
+                "kind": "status",
+                "value": "504"
+              },
+              {
+                "event_id": "ecc589e83487491198ccad5f030f0395",
+                "service_name": "order",
+                "kind": "status",
+                "value": "504"
+              }
+            ],
+            "suspected_root_cause": null,
+            "evidence_event_ids": [
+              "56a3eebee10c4b46b5b170947c3781d3",
+              "7fccb8c256b04c489b124752d610720f",
+              "ecc589e83487491198ccad5f030f0395"
+            ],
+            "limitations": [
+              "Deterministic mock output for contract verification"
+            ],
+            "recommended_checks": [
+              "Inspect the referenced request completions and upstream spans"
+            ],
+            "validation_warnings": [
+              "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+              "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+            ]
+          },
+          "created_at": "2026-11-29T03:44:18.214728+00:00",
+          "report_reference": "incident-store:8aa1fa3adca64f9e86f2c958600ac8ee",
+          "context_calls": 1,
+          "llm_calls": 1,
+          "analysis_status": "INSUFFICIENT_EVIDENCE",
+          "review_required": true,
+          "processing_time_ms": 35.646,
+          "notification_status": "SUPPRESSED"
+        },
+        "replay_count": 1,
+        "last_replayed_at": "2026-11-29T03:44:18.293350+00:00",
+        "context": {
+          "events": [
+            {
+              "event_id": "56a3eebee10c4b46b5b170947c3781d3",
+              "timestamp": "2026-11-29T01:40:14.531178+00:00",
+              "service_name": "order",
+              "span_id": "f476b55aaf3dacf1",
+              "level": "WARNING",
+              "message": "dependency_attempt_failed",
+              "status_code": 504,
+              "dependency_service": "product",
+              "error_type": "dependency_timeout"
+            },
+            {
+              "event_id": "7fccb8c256b04c489b124752d610720f",
+              "timestamp": "2026-11-29T01:40:14.531578+00:00",
+              "service_name": "order",
+              "span_id": "d3fe5d9447a1b7bd",
+              "level": "ERROR",
+              "message": "dependency_exhausted",
+              "status_code": 504,
+              "dependency_service": "product",
+              "error_type": "dependency_timeout"
+            },
+            {
+              "event_id": "ecc589e83487491198ccad5f030f0395",
+              "timestamp": "2026-11-29T01:40:14.531841+00:00",
+              "service_name": "order",
+              "span_id": "d3fe5d9447a1b7bd",
+              "level": "ERROR",
+              "message": "request_completed",
+              "status_code": 504,
+              "dependency_service": null,
+              "error_type": null
+            }
+          ],
+          "completeness_status": "UNKNOWN",
+          "omitted_event_ids": []
+        },
+        "context_source": "snapshot_at_analysis"
+      }
+    }
+  ]
+}

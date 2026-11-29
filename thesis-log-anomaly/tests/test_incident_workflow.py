@@ -48,10 +48,15 @@ def test_authenticated_workflow_idempotency_and_persistence(tmp_path):
                 assert original["analysis_status"] == "INSUFFICIENT_EVIDENCE"
                 assert original["notification_status"] == "SUPPRESSED" and original["review_required"]
                 assert original["context_calls"] == original["llm_calls"] == 1
+                detail = api.get("/dashboard/incidents/" + original["incident_id"], headers=AUTH).json()
+                assert detail["replay_count"] == 0
+                assert detail["context"]["events"][0]["event_id"] == "b" * 32
                 assert api.post("/trigger", json={**PAYLOAD, "trace_id": "c" * 32}, headers=AUTH).status_code == 409
             with TestClient(create_app(db, TOKEN, outbound)) as api:
                 replay = api.post("/trigger", json=PAYLOAD, headers=AUTH).json()
                 assert replay == {**original, "replayed": True}
+                detail = api.get("/dashboard/incidents/" + original["incident_id"], headers=AUTH).json()
+                assert detail["replay_count"] == 1 and detail["context_source"] == "snapshot_at_analysis"
                 assert api.get("/incidents/" + original["incident_id"], headers=AUTH).status_code == 200
     assert calls == ["GET", "POST"]
 

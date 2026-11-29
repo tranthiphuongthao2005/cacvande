@@ -1,0 +1,6 @@
+services:
+  llm-service:
+    environment:
+      LLM_PROVIDER: mock
+      LLM_MODEL: mock-rca-v1
+      LLM_ALLOW_EXTERNAL: "0"

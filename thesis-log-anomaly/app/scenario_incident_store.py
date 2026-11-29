@@ -3,6 +3,7 @@
 import json
 import sqlite3
 from contextlib import closing
+from datetime import datetime, timezone
 from time import time
 from uuid import uuid4
 
@@ -16,11 +17,15 @@ class Ledger:
             db.execute("""CREATE TABLE IF NOT EXISTS incidents (
                 request_digest TEXT PRIMARY KEY, signature TEXT NOT NULL, incident_id TEXT UNIQUE NOT NULL,
                 created REAL NOT NULL, result TEXT, notification TEXT)""")
+            db.execute("""CREATE TABLE IF NOT EXISTS incident_views (
+                incident_id TEXT PRIMARY KEY, replay_count INTEGER NOT NULL DEFAULT 0,
+                last_replayed_at TEXT, context TEXT)""")
 
     def claim(self, key, signature):
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("BEGIN IMMEDIATE")
             db.execute("DELETE FROM incidents WHERE created < ?", (time() - RETENTION,))
+            db.execute("DELETE FROM incident_views WHERE incident_id NOT IN (SELECT incident_id FROM incidents)")
             row = db.execute("SELECT signature, incident_id, result FROM incidents WHERE request_digest=?",
                              (key,)).fetchone()
             if row:
@@ -57,3 +62,16 @@ class Ledger:
             row = db.execute("SELECT result FROM incidents WHERE incident_id=? AND created>=?",
                              (identity, time() - RETENTION)).fetchone()
         return json.loads(row[0]) if row and row[0] else None
+
+    def record_replay(self, identity):
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("""INSERT INTO incident_views(incident_id, replay_count, last_replayed_at)
+                VALUES (?, 1, ?) ON CONFLICT(incident_id) DO UPDATE SET
+                replay_count=replay_count+1, last_replayed_at=excluded.last_replayed_at""",
+                (identity, datetime.now(timezone.utc).isoformat()))
+
+    def save_context(self, identity, context):
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("INSERT OR IGNORE INTO incident_views(incident_id) VALUES (?)", (identity,))
+            db.execute("UPDATE incident_views SET context=? WHERE incident_id=?",
+                       (json.dumps(context), identity))

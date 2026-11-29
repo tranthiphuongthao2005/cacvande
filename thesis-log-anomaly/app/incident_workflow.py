@@ -55,7 +55,7 @@ def classify(response, phase):
     return "INTERNAL_ERROR"
 
 
-def execute(client, context_base, llm_base, item, result):
+def execute(client, context_base, llm_base, item, result, ledger=None):
     query = AnalysisRequest(trace_id=item.trace_id, mode=item.analysis_mode, service_name=item.service_name)
     params = {"mode": query.mode}
     if query.service_name:
@@ -67,6 +67,10 @@ def execute(client, context_base, llm_base, item, result):
         if reply.status_code != 200:
             return classify(reply, phase)
         source = prepare(reply.json(), query, 16000)
+        if ledger:
+            ledger.save_context(result["incident_id"], {"events": list(source.events.values()),
+                                "completeness_status": source.completeness,
+                                "omitted_event_ids": source.omitted})
         if not source.events:
             return "VALIDATION_FAILED"
         result["context_completeness"] = source.completeness
@@ -160,6 +164,7 @@ def create_app(path=None, token=None, client=None):
             if state == "pending":
                 return JSONResponse(status_code=202, content={"status": "IN_PROGRESS", "incident_id": value})
             if state == "replay":
+                api.state.ledger.record_replay(value["incident_id"])
                 return JSONResponse(status_code=STATUS_CODES[value["analysis_status"]],
                                     content={**value, "replayed": True})
             started = perf_counter()
@@ -170,7 +175,7 @@ def create_app(path=None, token=None, client=None):
                       "created_at": datetime.now(timezone.utc).isoformat(),
                       "report_reference": f"incident-store:{value}", "context_calls": 0, "llm_calls": 0}
             status = execute(api.state.client, os.getenv("WORKFLOW_CONTEXT_URL", "http://context-service:8000"),
-                             os.getenv("WORKFLOW_LLM_URL", "http://llm-service:8000"), item, result)
+                             os.getenv("WORKFLOW_LLM_URL", "http://llm-service:8000"), item, result, api.state.ledger)
             result.update(analysis_status=status, review_required=True,
                           processing_time_ms=round((perf_counter() - started) * 1000, 3))
             if status == "VALIDATION_FAILED":
@@ -180,6 +185,8 @@ def create_app(path=None, token=None, client=None):
         finally:
             slots.release()
 
+    from app.incident_dashboard import install_dashboard
+    install_dashboard(api, authorized)
     return api
 
 

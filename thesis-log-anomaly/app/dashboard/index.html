@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Incident Dashboard</title>
+<link rel="stylesheet" href="/dashboard/assets/dashboard.css">
+<script src="/dashboard/assets/dashboard.js" defer>
+</script>
+</head>
+<body>
+<aside>
+<div class="brand">INCIDENT<br>
+<strong>WORKSPACE</strong>
+</div>
+<a href="/dashboard">Danh sách sự cố</a>
+<p>User · Product · Order</p>
+<p>Lưu kết quả trong 7 ngày</p>
+</aside>
+<main>
+<header>
+<div>
+<p class="eyebrow">MICROSERVICES / ĐIỀU TRA SỰ CỐ</p>
+<h1>Incident Dashboard</h1>
+</div>
+<button id="logout" hidden>Đăng xuất</button>
+</header>
+<p id="message" role="status">
+</p>
+<form id="login" hidden class="panel login">
+<h2>Đăng nhập để xem sự cố</h2>
+<label>Mật khẩu dashboard<input id="password" type="password" required autocomplete="current-password">
+</label>
+<button>Đăng nhập</button>
+</form>
+<section id="list" hidden>
+<form id="filters" class="panel filters">
+<label>Trace ID<input name="trace_id" placeholder="32 ký tự hex" maxlength="32">
+</label>
+<label>Trạng thái<select name="status">
+<option value="">Tất cả</option>
+<option>COMPLETED</option>
+<option>INSUFFICIENT_EVIDENCE</option>
+<option>VALIDATION_FAILED</option>
+<option>CONTEXT_UNAVAILABLE</option>
+<option>PROVIDER_UNAVAILABLE</option>
+<option>TIMEOUT</option>
+<option>INTERNAL_ERROR</option>
+</select>
+</label>
+<label>Chế độ<select name="mode">
+<option value="">Tất cả</option>
+<option value="cross_service">Cross-service</option>
+<option value="single_service">Single-service</option>
+</select>
+</label>
+<label>Service<select name="service">
+<option value="">Tất cả</option>
+<option>user</option>
+<option>product</option>
+<option>order</option>
+</select>
+</label>
+<label>Từ thời điểm<input name="since" type="datetime-local">
+</label>
+<label>Đến thời điểm<input name="until" type="datetime-local">
+</label>
+<button>Lọc sự cố</button>
+<button type="reset" class="secondary">Xóa bộ lọc</button>
+</form>
+<div class="list-title">
+<h2>Sự cố đã phân tích</h2>
+<span id="count">
+</span>
+</div>
+<div class="panel table-wrap">
+<table>
+<thead>
+<tr>
+<th>Thời điểm · Asia/Saigon</th>
+<th>Trace / Incident</th>
+<th>Service · Chế độ</th>
+<th>Trạng thái</th>
+<th>Dữ liệu</th>
+<th>
+</th>
+</tr>
+</thead>
+<tbody id="rows">
+</tbody>
+</table>
+</div>
+<nav>
+<button id="prev" class="secondary">Trang trước</button>
+<span id="page">
+</span>
+<button id="next" class="secondary">Trang sau</button>
+</nav>
+</section>
+<section id="detail" hidden>
+</section>
+</main>
+</body>
+</html>

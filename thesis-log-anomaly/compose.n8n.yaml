@@ -40,6 +40,8 @@ services:
       dockerfile: services/incident/Dockerfile
     environment:
       WORKFLOW_TRIGGER_TOKEN: "${WORKFLOW_TRIGGER_TOKEN:?configure .env.n8n}"
+      DASHBOARD_PASSWORD: "${DASHBOARD_PASSWORD:-}"
+    ports: ["127.0.0.1:8017:8000"]
     networks: [workflow, logging]
     volumes: [incident-data:/data]
     mem_limit: 128m
