@@ -158,7 +158,7 @@ def audit_config(config, *, fault=None):
             check(not spec.get("external") and spec["name"] == f"{PROJECT}_{key}"
                   and not spec.get("driver_opts"), "SHARED_RESOURCE")
             if kind == "networks":
-                check(spec.get("internal") is True, "NETWORK_NOT_INTERNAL")
+                check(not spec.get("internal"), "NETWORK_MUST_ALLOW_LOOPBACK_PUBLISH")
 
     for name, service in config["services"].items():
         env = service.get("environment", {})

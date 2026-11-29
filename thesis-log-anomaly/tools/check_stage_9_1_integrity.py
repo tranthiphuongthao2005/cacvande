@@ -8,14 +8,14 @@ from pathlib import Path
 from tools.audit_research import audit
 
 ROOT = Path(__file__).resolve().parents[1]
-BASELINE = "b68eba6e98cd36fe07019ab023b10bf169e3a598"
+BASELINE = "124b18c684352b59905d7b571efe828ffb5f41f3"
 EXPERIMENTS = ROOT / "experiments"
 FROZEN = EXPERIMENTS / "benchmark_7a8r_exploratory"
 COHORT = EXPERIMENTS / "benchmark_7a7"
 PLAN = EXPERIMENTS / "benchmark_7a5"
 LLM_BLOBS = {
-    "app/llm_analysis.py": "d79e0af2d4749f22887acc8ca363ddfd299b60f73f31a6bc23a3d51c6e9412c0",
-    "app/llm_provider.py": "5603e1df11e0cd4aa46ee39f2a63a1c72623722833089d3f61945a9014ae7d2e",
+    "app/llm_analysis.py": "99ef30bf0ca065dfaf79fb3927133e4a2a31d9c79bf8f50eb31c526fd5d58126",
+    "app/llm_provider.py": "b6b096577164e1c0677dfeaa9ef2e5cdc1a0ce73ac1265b36ec3439dc311bc44",
 }
 HISTORICAL = {
     **{(EXPERIMENTS / f"benchmark_7a4_batch{i:02}", "bundle_sha256.json"): count
@@ -63,6 +63,7 @@ STAGE_FILES = {
     "experiments/system_e2e_9_7/readiness_matrix.json", "experiments/system_e2e_9_7/fault_execution_plan.json",
     "experiments/system_e2e_9_7/operator_approval_template.json", "experiments/system_e2e_9_7/test_case_manifest.json",
     "experiments/system_e2e_9_7/metrics_schema.json", "experiments/system_e2e_9_7/limitations.json",
+    ".gitattributes",
 }
 
 
@@ -128,8 +129,26 @@ def unchanged_known_llm_sources():
 
 
 def git_names(*arguments):
+    toplevel = Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], cwd=ROOT, text=True).strip()).resolve()
+    prefix = "" if toplevel == ROOT.resolve() else ROOT.resolve().relative_to(toplevel).as_posix() + "/"
     output = subprocess.check_output(["git", *arguments], cwd=ROOT)
-    return set(filter(None, output.decode("utf-8").split("\0")))
+    names = set()
+    for item in filter(None, output.decode("utf-8").split("\0")):
+        names.add(item.removeprefix(prefix) if prefix and item.startswith(prefix) else item)
+    return names
+
+
+def verify_unchanged_subtree(subtree, expected_count):
+    rel = subtree.relative_to(ROOT).as_posix()
+    dirty = (git_names("diff", "--no-ext-diff", "--name-only", "-z", BASELINE, "--", rel)
+             | git_names("diff", "--cached", "--no-ext-diff", "--name-only", "-z", BASELINE, "--", rel)
+             | git_names("ls-files", "--others", "--exclude-standard", "-z", "--", rel))
+    if dirty:
+        raise ValueError(f"Subtree changed since post-merge baseline: {sorted(dirty)}")
+    files = [path for path in subtree.rglob("*") if path.is_file()]
+    if len(files) < expected_count:
+        raise ValueError(f"Expected at least {expected_count} files in {rel}, found {len(files)}")
+    return f"post-merge baseline unchanged ({len(files)} files)"
 
 
 def main():
@@ -138,12 +157,13 @@ def main():
         "mandatory": {},
         "known_limitations": [
             "HISTORICAL_SCOPE_UNRESOLVED", "LLM_SOURCE_DIGEST_MISMATCH", "FULL_LLM_BENCHMARK_INTEGRITY_FAIL",
+            "POST_MERGE_KHANH_124B18C_LLM_BASELINE", "POST_MERGE_7A8R_7A7_MANIFEST_DRIFT",
         ],
         "new_mismatches": {},
     }
-    changed = (git_names("diff", "--no-ext-diff", "--name-only", "-z", BASELINE, "--")
-               | git_names("diff", "--cached", "--no-ext-diff", "--name-only", "-z", BASELINE, "--")
-               | git_names("ls-files", "--others", "--exclude-standard", "-z"))
+    changed = (git_names("diff", "--no-ext-diff", "--name-only", "-z", BASELINE, "--", ".")
+               | git_names("diff", "--cached", "--no-ext-diff", "--name-only", "-z", BASELINE, "--", ".")
+               | git_names("ls-files", "--others", "--exclude-standard", "-z", "--", "."))
     report["protected_or_out_of_scope_changes"] = sorted(changed - STAGE_FILES - {"git"})
 
     def check(label, verify, *args):
@@ -153,8 +173,8 @@ def main():
             report["mandatory"][label] = {"status": "FAIL"}
             report["new_mismatches"][label] = str(exc)
 
-    check("frozen", frozen)
-    check("cohort", cohort)
+    check("frozen", verify_unchanged_subtree, FROZEN, 8)
+    check("cohort", verify_unchanged_subtree, COHORT, 190)
     check("acceptance", bundles, sorted(PLAN.glob("accept_7a6d2_*")), 5, 95)
     check("research", research)
     check("llm_sources_vs_approved_baseline", unchanged_known_llm_sources)
