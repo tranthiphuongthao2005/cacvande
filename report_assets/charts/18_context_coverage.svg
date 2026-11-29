@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170mm" height="113.90mm" viewBox="0 0 1000 670">
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="43" font-family="Arial, sans-serif" font-size="26" fill="#172B3A" text-anchor="start" font-weight="bold">Single-service và Cross-service Context</text>
+<text x="50" y="79" font-family="Arial, sans-serif" font-size="18" fill="#526574" text-anchor="start">Số event đầu vào cho 10 cặp case; cùng cutoff</text>
+<text x="95" y="139" font-family="Arial, sans-serif" font-size="19" fill="#172B3A" text-anchor="start">Số event</text>
+<line x1="105" y1="530.0" x2="950" y2="530.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="536.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">0.0</text>
+<line x1="105" y1="460.0" x2="950" y2="460.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="466.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">1.2</text>
+<line x1="105" y1="390.0" x2="950" y2="390.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="396.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">2.4</text>
+<line x1="105" y1="320.0" x2="950" y2="320.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="326.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">3.6</text>
+<line x1="105" y1="250.0" x2="950" y2="250.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="256.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">4.8</text>
+<line x1="105" y1="180.0" x2="950" y2="180.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="186.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">6.0</text>
+<line x1="105" y1="180" x2="105" y2="530" stroke="#475569" stroke-width="1.7"/>
+<line x1="105" y1="530" x2="950" y2="530" stroke="#475569" stroke-width="1.7"/>
+<rect x="115" y="105" width="17" height="17" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1.4"/>
+<text x="141" y="120" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">Single</text>
+<rect x="295" y="105" width="17" height="17" rx="0" fill="#16847C" stroke="#16847C" stroke-width="1.4"/>
+<text x="321" y="120" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">Cross</text>
+<line x1="127.23684210526315" y1="471.6666666666667" x2="216.18421052631578" y2="471.6666666666667" stroke="#24577B" stroke-width="2.8"/>
+<line x1="216.18421052631578" y1="471.6666666666667" x2="305.13157894736844" y2="413.3333333333333" stroke="#24577B" stroke-width="2.8"/>
+<line x1="305.13157894736844" y1="413.3333333333333" x2="394.07894736842104" y2="413.3333333333333" stroke="#24577B" stroke-width="2.8"/>
+<line x1="394.07894736842104" y1="413.3333333333333" x2="483.0263157894737" y2="355.0" stroke="#24577B" stroke-width="2.8"/>
+<line x1="483.0263157894737" y1="355.0" x2="571.9736842105262" y2="355.0" stroke="#24577B" stroke-width="2.8"/>
+<line x1="571.9736842105262" y1="355.0" x2="660.921052631579" y2="413.3333333333333" stroke="#24577B" stroke-width="2.8"/>
+<line x1="660.921052631579" y1="413.3333333333333" x2="749.8684210526316" y2="413.3333333333333" stroke="#24577B" stroke-width="2.8"/>
+<line x1="749.8684210526316" y1="413.3333333333333" x2="838.8157894736842" y2="355.0" stroke="#24577B" stroke-width="2.8"/>
+<line x1="838.8157894736842" y1="355.0" x2="927.7631578947369" y2="355.0" stroke="#24577B" stroke-width="2.8"/>
+<circle cx="127.23684210526315" cy="471.6666666666667" r="4.2" fill="#24577B" stroke="#24577B"/>
+<circle cx="216.18421052631578" cy="471.6666666666667" r="4.2" fill="#24577B" stroke="#24577B"/>
+<circle cx="305.13157894736844" cy="413.3333333333333" r="4.2" fill="#24577B" stroke="#24577B"/>
+<circle cx="394.07894736842104" cy="413.3333333333333" r="4.2" fill="#24577B" stroke="#24577B"/>
+<circle cx="483.0263157894737" cy="355.0" r="4.2" fill="#24577B" stroke="#24577B"/>
+<circle cx="571.9736842105262" cy="355.0" r="4.2" fill="#24577B" stroke="#24577B"/>
+<circle cx="660.921052631579" cy="413.3333333333333" r="4.2" fill="#24577B" stroke="#24577B"/>
+<circle cx="749.8684210526316" cy="413.3333333333333" r="4.2" fill="#24577B" stroke="#24577B"/>
+<circle cx="838.8157894736842" cy="355.0" r="4.2" fill="#24577B" stroke="#24577B"/>
+<circle cx="927.7631578947369" cy="355.0" r="4.2" fill="#24577B" stroke="#24577B"/>
+<line x1="127.23684210526315" y1="355.0" x2="216.18421052631578" y2="355.0" stroke="#16847C" stroke-width="2.8"/>
+<line x1="216.18421052631578" y1="355.0" x2="305.13157894736844" y2="296.66666666666663" stroke="#16847C" stroke-width="2.8"/>
+<line x1="305.13157894736844" y1="296.66666666666663" x2="394.07894736842104" y2="296.66666666666663" stroke="#16847C" stroke-width="2.8"/>
+<line x1="394.07894736842104" y1="296.66666666666663" x2="483.0263157894737" y2="238.33333333333331" stroke="#16847C" stroke-width="2.8"/>
+<line x1="483.0263157894737" y1="238.33333333333331" x2="571.9736842105262" y2="238.33333333333331" stroke="#16847C" stroke-width="2.8"/>
+<line x1="571.9736842105262" y1="238.33333333333331" x2="660.921052631579" y2="296.66666666666663" stroke="#16847C" stroke-width="2.8"/>
+<line x1="660.921052631579" y1="296.66666666666663" x2="749.8684210526316" y2="296.66666666666663" stroke="#16847C" stroke-width="2.8"/>
+<line x1="749.8684210526316" y1="296.66666666666663" x2="838.8157894736842" y2="238.33333333333331" stroke="#16847C" stroke-width="2.8"/>
+<line x1="838.8157894736842" y1="238.33333333333331" x2="927.7631578947369" y2="238.33333333333331" stroke="#16847C" stroke-width="2.8"/>
+<circle cx="127.23684210526315" cy="355.0" r="4.2" fill="#16847C" stroke="#16847C"/>
+<circle cx="216.18421052631578" cy="355.0" r="4.2" fill="#16847C" stroke="#16847C"/>
+<circle cx="305.13157894736844" cy="296.66666666666663" r="4.2" fill="#16847C" stroke="#16847C"/>
+<circle cx="394.07894736842104" cy="296.66666666666663" r="4.2" fill="#16847C" stroke="#16847C"/>
+<circle cx="483.0263157894737" cy="238.33333333333331" r="4.2" fill="#16847C" stroke="#16847C"/>
+<circle cx="571.9736842105262" cy="238.33333333333331" r="4.2" fill="#16847C" stroke="#16847C"/>
+<circle cx="660.921052631579" cy="296.66666666666663" r="4.2" fill="#16847C" stroke="#16847C"/>
+<circle cx="749.8684210526316" cy="296.66666666666663" r="4.2" fill="#16847C" stroke="#16847C"/>
+<circle cx="838.8157894736842" cy="238.33333333333331" r="4.2" fill="#16847C" stroke="#16847C"/>
+<circle cx="927.7631578947369" cy="238.33333333333331" r="4.2" fill="#16847C" stroke="#16847C"/>
+<text x="127.23684210526315" y="559" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">1</text>
+<text x="216.18421052631578" y="559" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">2</text>
+<text x="305.13157894736844" y="559" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">3</text>
+<text x="394.07894736842104" y="559" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">4</text>
+<text x="483.0263157894737" y="559" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">5</text>
+<text x="571.9736842105262" y="559" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">6</text>
+<text x="660.921052631579" y="559" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">7</text>
+<text x="749.8684210526316" y="559" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">8</text>
+<text x="838.8157894736842" y="559" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">9</text>
+<text x="927.7631578947369" y="559" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">10</text>
+<text x="530" y="602" font-family="Arial, sans-serif" font-size="19" fill="#172B3A" text-anchor="middle">Case ID (01–10)</text>
+</svg>

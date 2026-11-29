@@ -1,0 +1,12 @@
+flowchart TB
+  poll["Poll ES: PIT + overlap window + checkpoint"]
+  persist["SQLite accept_page: dedup event_id; version trace"]
+  claim["Chờ quiet period; claim có token / lease / version"]
+  detect["DetectionClient → Hybrid AUTO"]
+  save["Finish chỉ khi claim hợp lệ; idempotency theo trace/version"]
+  next["ANOMALY → detection_events / Context job<br/>Poll lỗi → DEGRADED; retry có giới hạn"]
+  poll --> persist
+  persist --> claim
+  claim --> detect
+  detect --> save
+  save --> next

@@ -1,0 +1,76 @@
+{
+  "participants": [
+    [
+      "a",
+      "App / ELK"
+    ],
+    [
+      "w",
+      "Worker"
+    ],
+    [
+      "d",
+      "Detection"
+    ],
+    [
+      "c",
+      "Context"
+    ],
+    [
+      "n",
+      "n8n / LLM"
+    ],
+    [
+      "i",
+      "Incident"
+    ]
+  ],
+  "messages": [
+    [
+      "a",
+      "w",
+      "Poll log và ổn định trace"
+    ],
+    [
+      "w",
+      "d",
+      "AUTO detect(trace_id)"
+    ],
+    [
+      "d",
+      "w",
+      "RULE_BASED + evidence; fallback domain"
+    ],
+    [
+      "w",
+      "c",
+      "Detection event → Context job"
+    ],
+    [
+      "c",
+      "n",
+      "Package immutable → Dispatcher / webhook"
+    ],
+    [
+      "w",
+      "i",
+      "Outbox Detection tạo incident sớm"
+    ],
+    [
+      "n",
+      "n",
+      "Gemini + evidence validation"
+    ],
+    [
+      "n",
+      "i",
+      "Workflow Result → Handoff"
+    ],
+    [
+      "i",
+      "i",
+      "Revision + dashboard projection"
+    ]
+  ],
+  "note": "Các worker bất đồng bộ dùng SQLite; không biểu diễn bằng một giao dịch xuyên hệ thống."
+}

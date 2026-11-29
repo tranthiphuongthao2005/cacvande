@@ -1,0 +1,123 @@
+{
+  "title": "Kiến trúc baseline MeCoLog kế thừa",
+  "chapter": 3,
+  "nodes": [
+    {
+      "id": "raw",
+      "text": "Raw log BGL / HDFS",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "parse",
+      "text": "Drain: template + tham số",
+      "x": 50.0,
+      "y": 279,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "sem",
+      "text": "Semantic Embedding\nSBERT 768D",
+      "x": 50.0,
+      "y": 433,
+      "width": 437.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "par",
+      "text": "Parameter Embedding\nkey + type + value",
+      "x": 513.0,
+      "y": 433,
+      "width": 437.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "enc",
+      "text": "Encoder: GKI → RoPE → Transformer → CLS",
+      "x": 50.0,
+      "y": 587,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "train",
+      "text": "Meta-training\nAPCL + cập nhật encoder",
+      "x": 50.0,
+      "y": 741,
+      "width": 437.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "test",
+      "text": "Meta-testing\nSupport → prototypes → score",
+      "x": 513.0,
+      "y": 741,
+      "width": 437.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "out",
+      "text": "Metric và predictions CSV / checkpoint",
+      "x": 50.0,
+      "y": 895,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    }
+  ],
+  "edges": [
+    [
+      "raw",
+      "parse"
+    ],
+    [
+      "parse",
+      "sem"
+    ],
+    [
+      "parse",
+      "par"
+    ],
+    [
+      "sem",
+      "enc"
+    ],
+    [
+      "par",
+      "enc"
+    ],
+    [
+      "enc",
+      "train"
+    ],
+    [
+      "enc",
+      "test"
+    ],
+    [
+      "train",
+      "out"
+    ],
+    [
+      "test",
+      "out"
+    ]
+  ],
+  "note": "",
+  "sources": [
+    "tuanmartin-MeCoLog-8c446ac/model.py",
+    "tuanmartin-MeCoLog-8c446ac/meta_train.py",
+    "tuanmartin-MeCoLog-8c446ac/meta_test.py",
+    "tuanmartin-MeCoLog-8c446ac/losses.py"
+  ]
+}

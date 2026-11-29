@@ -1,0 +1,14 @@
+flowchart TB
+  client["Client / Postman"]
+  order["Order API :8013<br/>POST /orders"]
+  user["User API :8011<br/>GET /users/{key}"]
+  product["Product API :8012<br/>GET /products/{key}"]
+  udb["users PostgreSQL<br/>records(id, payload, created_at)"]
+  pdb["products PostgreSQL<br/>records(id, payload, created_at)"]
+  odb["orders PostgreSQL<br/>Order ghi sau khi kiểm tra hai dependency"]
+  client --> order
+  order --> user
+  order --> product
+  user --> udb
+  product --> pdb
+  order --> odb

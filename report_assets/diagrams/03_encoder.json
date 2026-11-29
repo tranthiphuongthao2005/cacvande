@@ -1,0 +1,127 @@
+{
+  "title": "Encoder nhận biết tham số",
+  "chapter": 2,
+  "nodes": [
+    {
+      "id": "x",
+      "text": "x: B × L × 768",
+      "x": 50.0,
+      "y": 125,
+      "width": 437.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "p",
+      "text": "p_key, p_type, p_val, p_num",
+      "x": 513.0,
+      "y": 125,
+      "width": 437.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "qkv",
+      "text": "Q = Wq x; K₀ = Wk x; V = Wv x",
+      "x": 50.0,
+      "y": 279,
+      "width": 437.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "pe",
+      "text": "ParamEncoder\nEmbedding + CharCNN + numeric Linear",
+      "x": 513.0,
+      "y": 279,
+      "width": 437.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "gki",
+      "text": "GKI: K = K₀ + sigmoid(Wg p) ⊙ LN(Wp p)",
+      "x": 50.0,
+      "y": 433,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "rope",
+      "text": "RoPE áp dụng lên Q và K theo từng head",
+      "x": 50.0,
+      "y": 587,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "attention",
+      "text": "Softmax(QKᵀ / √d) V → residual + LayerNorm",
+      "x": 50.0,
+      "y": 741,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "ffn",
+      "text": "FFN: Linear → GELU → Linear; residual + LayerNorm",
+      "x": 50.0,
+      "y": 895,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "cls",
+      "text": "Embedding CLS → L2 normalize cho prototype",
+      "x": 50.0,
+      "y": 1049,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    }
+  ],
+  "edges": [
+    [
+      "x",
+      "qkv"
+    ],
+    [
+      "p",
+      "pe"
+    ],
+    [
+      "qkv",
+      "gki"
+    ],
+    [
+      "pe",
+      "gki"
+    ],
+    [
+      "gki",
+      "rope"
+    ],
+    [
+      "rope",
+      "attention"
+    ],
+    [
+      "attention",
+      "ffn"
+    ],
+    [
+      "ffn",
+      "cls"
+    ]
+  ],
+  "note": "Model.encode hiện không truyền padding mask. Zero padding vẫn tham gia attention.",
+  "sources": [
+    "tuanmartin-MeCoLog-8c446ac/model.py:84-117 (ParamEncoder)",
+    "tuanmartin-MeCoLog-8c446ac/model.py:120-204 (ParamAwareEncoderLayer)",
+    "tuanmartin-MeCoLog-8c446ac/model.py:229-249 (encode)"
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "title": "Quy trình Meta-testing đã khóa",
+  "chapter": 3,
+  "nodes": [
+    {
+      "id": "lock",
+      "text": "Protocol + checkpoint + feature hash đã khóa",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "pool",
+      "text": "Support pool 40; query pool 200 cố định / split",
+      "x": 50.0,
+      "y": 279,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "sample",
+      "text": "Mỗi seed 1000–1019: lấy 10 Normal + 10 Anomaly",
+      "x": 50.0,
+      "y": 433,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "encode",
+      "text": "Dùng cùng encoder và cùng support IDs cho hai phương pháp",
+      "x": 50.0,
+      "y": 587,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "single",
+      "text": "Một centroid Normal\nMột centroid Anomaly",
+      "x": 50.0,
+      "y": 741,
+      "width": 437.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "multi",
+      "text": "Một centroid Normal\nAnomaly theo ≤4 / >4",
+      "x": 513.0,
+      "y": 741,
+      "width": 437.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "score",
+      "text": "Score = max cosine Anomaly − cosine Normal; anomaly nếu > 0",
+      "x": 50.0,
+      "y": 895,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "metrics",
+      "text": "CSV predictions → P/R/F1, Macro F1, AUC, AP, FPR",
+      "x": 50.0,
+      "y": 1049,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    }
+  ],
+  "edges": [
+    [
+      "lock",
+      "pool"
+    ],
+    [
+      "pool",
+      "sample"
+    ],
+    [
+      "sample",
+      "encode"
+    ],
+    [
+      "encode",
+      "single"
+    ],
+    [
+      "encode",
+      "multi"
+    ],
+    [
+      "single",
+      "score"
+    ],
+    [
+      "multi",
+      "score"
+    ],
+    [
+      "score",
+      "metrics"
+    ]
+  ],
+  "note": "Sơ đồ protocol locked final khác vòng lặp tổng quát trong meta_test.py. Không chạy lại final.",
+  "sources": [
+    "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py",
+    "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit_seed123/frozen_protocol.json",
+    "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_runs.csv"
+  ]
+}

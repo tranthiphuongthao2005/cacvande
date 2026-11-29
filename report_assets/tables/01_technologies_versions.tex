@@ -1,0 +1,46 @@
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.2250\linewidth}>{\RaggedRight\arraybackslash}p{0.2250\linewidth}>{\RaggedRight\arraybackslash}p{0.2250\linewidth}>{\RaggedRight\arraybackslash}p{0.2250\linewidth}}
+\caption{Công nghệ và phiên bản}\label{tab:technologies-versions}\\
+\toprule
+Công nghệ & Phiên bản & Loại bằng chứng & Nguồn \\
+\midrule
+\endfirsthead
+\toprule
+Công nghệ & Phiên bản & Loại bằng chứng & Nguồn \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+torch & 2.7.1+cpu & PIN\_\allowbreak{}KHAI\_\allowbreak{}BÁO; chưa đo runtime hiện tại & tuanmartin-MeCoLog-8c446ac/\allowbreak{}requirements.txt:3 \\
+numpy & 1.26.4 & PIN\_\allowbreak{}KHAI\_\allowbreak{}BÁO; chưa đo runtime hiện tại & tuanmartin-MeCoLog-8c446ac/\allowbreak{}requirements.txt:4 \\
+pandas & 2.2.3 & PIN\_\allowbreak{}KHAI\_\allowbreak{}BÁO; chưa đo runtime hiện tại & tuanmartin-MeCoLog-8c446ac/\allowbreak{}requirements.txt:5 \\
+scikit-learn & 1.6.1 & PIN\_\allowbreak{}KHAI\_\allowbreak{}BÁO; chưa đo runtime hiện tại & tuanmartin-MeCoLog-8c446ac/\allowbreak{}requirements.txt:6 \\
+tqdm & 4.67.1 & PIN\_\allowbreak{}KHAI\_\allowbreak{}BÁO; chưa đo runtime hiện tại & tuanmartin-MeCoLog-8c446ac/\allowbreak{}requirements.txt:7 \\
+regex & 2024.11.6 & PIN\_\allowbreak{}KHAI\_\allowbreak{}BÁO; chưa đo runtime hiện tại & tuanmartin-MeCoLog-8c446ac/\allowbreak{}requirements.txt:8 \\
+matplotlib & 3.10.3 & PIN\_\allowbreak{}KHAI\_\allowbreak{}BÁO; chưa đo runtime hiện tại & tuanmartin-MeCoLog-8c446ac/\allowbreak{}requirements.txt:9 \\
+sentence-transformers & 4.1.0 & PIN\_\allowbreak{}KHAI\_\allowbreak{}BÁO; chưa đo runtime hiện tại & tuanmartin-MeCoLog-8c446ac/\allowbreak{}requirements.txt:11 \\
+transformers & 4.51.3 & PIN\_\allowbreak{}KHAI\_\allowbreak{}BÁO; chưa đo runtime hiện tại & tuanmartin-MeCoLog-8c446ac/\allowbreak{}requirements.txt:12 \\
+fastapi & 0.115.12 & PIN\_\allowbreak{}KHAI\_\allowbreak{}BÁO; chưa đo runtime hiện tại & thesis-log-anomaly/\allowbreak{}requirements.txt:1 \\
+uvicorn & 0.34.3 & PIN\_\allowbreak{}KHAI\_\allowbreak{}BÁO; chưa đo runtime hiện tại & thesis-log-anomaly/\allowbreak{}requirements.txt:2 \\
+psycopg[binary] & 3.2.9 & PIN\_\allowbreak{}KHAI\_\allowbreak{}BÁO; chưa đo runtime hiện tại & thesis-log-anomaly/\allowbreak{}requirements.txt:3 \\
+httpx & 0.28.1 & PIN\_\allowbreak{}KHAI\_\allowbreak{}BÁO; chưa đo runtime hiện tại & thesis-log-anomaly/\allowbreak{}requirements.txt:4 \\
+opentelemetry-sdk & 1.34.1 & PIN\_\allowbreak{}KHAI\_\allowbreak{}BÁO; chưa đo runtime hiện tại & thesis-log-anomaly/\allowbreak{}requirements.txt:5 \\
+email-validator & 2.2.0 & PIN\_\allowbreak{}KHAI\_\allowbreak{}BÁO; chưa đo runtime hiện tại & thesis-log-anomaly/\allowbreak{}requirements.txt:6 \\
+pytest & 8.3.5 & PIN\_\allowbreak{}KHAI\_\allowbreak{}BÁO; chưa đo runtime hiện tại & thesis-log-anomaly/\allowbreak{}requirements-dev.txt:2 \\
+openai & 2.8.1 & PIN\_\allowbreak{}KHAI\_\allowbreak{}BÁO; chưa đo runtime hiện tại & thesis-log-anomaly/\allowbreak{}requirements-llm.txt:2 \\
+google-genai & 1.68.0 & PIN\_\allowbreak{}KHAI\_\allowbreak{}BÁO; chưa đo runtime hiện tại & thesis-log-anomaly/\allowbreak{}requirements-llm.txt:3 \\
+Container image & python:3.11-slim & TAG\_\allowbreak{}KHAI\_\allowbreak{}BÁO; tag không phải immutable digest & thesis-log-anomaly/\allowbreak{}compose.logging.yaml:23 \\
+Container image & docker.elastic.co/\allowbreak{}elasticsearch/\allowbreak{}elasticsearch:8.19.25 & TAG\_\allowbreak{}KHAI\_\allowbreak{}BÁO; tag không phải immutable digest & thesis-log-anomaly/\allowbreak{}compose.logging.yaml:32 \\
+Container image & docker.elastic.co/\allowbreak{}kibana/\allowbreak{}kibana:8.19.25 & TAG\_\allowbreak{}KHAI\_\allowbreak{}BÁO; tag không phải immutable digest & thesis-log-anomaly/\allowbreak{}compose.logging.yaml:64 \\
+Container image & docker.elastic.co/\allowbreak{}beats/\allowbreak{}filebeat:8.19.25 & TAG\_\allowbreak{}KHAI\_\allowbreak{}BÁO; tag không phải immutable digest & thesis-log-anomaly/\allowbreak{}compose.logging.yaml:86 \\
+Container image & docker.n8n.io/\allowbreak{}n8nio/\allowbreak{}n8n:2.48.7 & TAG\_\allowbreak{}KHAI\_\allowbreak{}BÁO; tag không phải immutable digest & thesis-log-anomaly/\allowbreak{}compose.n8n.yaml:3 \\
+Container image & postgres:16-alpine & TAG\_\allowbreak{}KHAI\_\allowbreak{}BÁO; tag không phải immutable digest & thesis-log-anomaly/\allowbreak{}compose.yaml:3 \\
+Docker /\allowbreak{} Compose & 29.2.1 /\allowbreak{} v5.0.2 & RUNTIME\_\allowbreak{}LỊCH\_\allowbreak{}SỬ\_\allowbreak{}ĐƯỢC\_\allowbreak{}BÁO\_\allowbreak{}CÁO & thesis-log-anomaly/\allowbreak{}docs/\allowbreak{}STAGE\_\allowbreak{}9\_\allowbreak{}7\_\allowbreak{}READINESS.md \\
+Python nghiên cứu & 3.11 theo requirements; chưa có binary trong checkout & MỤC\_\allowbreak{}TIÊU\_\allowbreak{}MÔI\_\allowbreak{}TRƯỜNG & tuanmartin-MeCoLog-8c446ac/\allowbreak{}requirements.txt \\
+\end{longtable}
+\endgroup
+% Phân biệt version pin, image tag và runtime lịch sử. Không dùng runtime tạo tài nguyên để thay cấu hình thực nghiệm.
+% Sources: tuanmartin-MeCoLog-8c446ac/requirements.txt; thesis-log-anomaly/requirements.txt; thesis-log-anomaly/docs/STAGE_9_7_READINESS.md

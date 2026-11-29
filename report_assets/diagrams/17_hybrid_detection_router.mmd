@@ -1,0 +1,19 @@
+flowchart TB
+  request["POST /detect/hybrid: AUTO / RULE_BASED / MECOLOG_ONLY"]
+  mode["RULE_BASED: chọn rules ngay<br/>AUTO / MECOLOG_ONLY: kiểm readiness"]
+  ready["Model + domain + config + input có đủ điều kiện?"]
+  score["Đủ: adapter model → kiểm evidence IDs"]
+  fail["Chưa đủ / model lỗi<br/>Ghi fallback reason"]
+  auto["AUTO → Rule-based<br/>RULE_BASED → Rule-based"]
+  only["MECOLOG_ONLY bị chặn<br/>503 NOT_READY_FOR_SCORING"]
+  result["Kết quả: requested_mode, executed_mode, fallback_used, reason"]
+  request --> mode
+  mode --> ready
+  ready -->|"Có"| score
+  ready -->|"Không"| fail
+  score -->|"Model lỗi"| fail
+  fail -->|"AUTO"| auto
+  fail -->|"ONLY"| only
+  score --> result
+  auto --> result
+  only --> result

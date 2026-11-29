@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170mm" height="113.90mm" viewBox="0 0 1000 670">
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="43" font-family="Arial, sans-serif" font-size="26" fill="#172B3A" text-anchor="start" font-weight="bold">Các chặng latency của pipeline</text>
+<text x="50" y="79" font-family="Arial, sans-serif" font-size="18" fill="#526574" text-anchor="start">Từ log Order hoàn tất tới bản ghi được lưu</text>
+<text x="95" y="139" font-family="Arial, sans-serif" font-size="19" fill="#172B3A" text-anchor="start">Giây</text>
+<line x1="105" y1="530.0" x2="950" y2="530.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="536.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">0.0</text>
+<line x1="105" y1="460.0" x2="950" y2="460.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="466.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">11.0</text>
+<line x1="105" y1="390.0" x2="950" y2="390.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="396.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">22.0</text>
+<line x1="105" y1="320.0" x2="950" y2="320.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="326.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">33.0</text>
+<line x1="105" y1="250.0" x2="950" y2="250.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="256.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">44.0</text>
+<line x1="105" y1="180.0" x2="950" y2="180.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="186.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">55.0</text>
+<line x1="105" y1="180" x2="105" y2="530" stroke="#475569" stroke-width="1.7"/>
+<line x1="105" y1="530" x2="950" y2="530" stroke="#475569" stroke-width="1.7"/>
+<rect x="115" y="105" width="17" height="17" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1.4"/>
+<text x="141" y="120" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">Detection</text>
+<rect x="295" y="105" width="17" height="17" rx="0" fill="#16847C" stroke="#16847C" stroke-width="1.4"/>
+<text x="321" y="120" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">Incident</text>
+<rect x="475" y="105" width="17" height="17" rx="0" fill="#B57B28" stroke="#B57B28" stroke-width="1.4"/>
+<text x="501" y="120" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">Report</text>
+<rect x="140.13791666666668" y="343.9106509090909" width="42.39083333333333" height="186.08934909090908" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1"/>
+<text x="161.33333333333334" y="331.9106509090909" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">29.2</text>
+<rect x="189.42958333333334" y="343.35004636363635" width="42.39083333333333" height="186.64995363636365" rx="0" fill="#16847C" stroke="#16847C" stroke-width="1"/>
+<text x="210.625" y="331.35004636363635" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">29.3</text>
+<rect x="238.72125000000003" y="318.63378454545455" width="42.39083333333333" height="211.36621545454545" rx="0" fill="#B57B28" stroke="#B57B28" stroke-width="1"/>
+<text x="259.9166666666667" y="306.63378454545455" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">33.2</text>
+<text x="210.625" y="558" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="middle">processing</text>
+<rect x="351.3879166666666" y="330.02547000000004" width="42.39083333333333" height="199.97452999999996" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1"/>
+<text x="372.5833333333333" y="318.02547000000004" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">31.4</text>
+<rect x="400.6795833333333" y="324.38424636363635" width="42.39083333333333" height="205.61575363636365" rx="0" fill="#16847C" stroke="#16847C" stroke-width="1"/>
+<text x="421.875" y="312.38424636363635" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">32.3</text>
+<rect x="449.97125" y="296.76919545454547" width="42.39083333333333" height="233.23080454545453" rx="0" fill="#B57B28" stroke="#B57B28" stroke-width="1"/>
+<text x="471.1666666666667" y="284.76919545454547" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">36.7</text>
+<text x="421.875" y="558" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="middle">database</text>
+<rect x="562.6379166666667" y="380.36296636363636" width="42.39083333333333" height="149.63703363636364" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1"/>
+<text x="583.8333333333334" y="368.36296636363636" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">23.5</text>
+<rect x="611.9295833333333" y="378.61539090909093" width="42.39083333333333" height="151.38460909090907" rx="0" fill="#16847C" stroke="#16847C" stroke-width="1"/>
+<text x="633.125" y="366.61539090909093" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">23.8</text>
+<rect x="661.2212499999999" y="346.2507190909091" width="42.39083333333333" height="183.74928090909088" rx="0" fill="#B57B28" stroke="#B57B28" stroke-width="1"/>
+<text x="682.4166666666666" y="334.2507190909091" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">28.9</text>
+<text x="633.125" y="558" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="middle">timeout</text>
+<rect x="773.8879166666667" y="414.96769545454544" width="42.39083333333333" height="115.03230454545456" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1"/>
+<text x="795.0833333333334" y="402.96769545454544" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">18.1</text>
+<rect x="823.1795833333333" y="410.3214136363636" width="42.39083333333333" height="119.67858636363638" rx="0" fill="#16847C" stroke="#16847C" stroke-width="1"/>
+<text x="844.375" y="398.3214136363636" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">18.8</text>
+<rect x="872.4712499999999" y="240.50232363636366" width="42.39083333333333" height="289.49767636363634" rx="0" fill="#B57B28" stroke="#B57B28" stroke-width="1"/>
+<text x="893.6666666666666" y="228.50232363636366" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">45.5</text>
+<text x="844.375" y="558" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="middle">cascade</text>
+</svg>

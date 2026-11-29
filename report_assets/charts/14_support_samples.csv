@@ -1,0 +1,5 @@
+﻿method,shots_per_class,n_seeds,mean_f1,std_f1,source
+single,5,20,0.48277373186004763,0.048047118137209494,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/prototype_experiments_seed123/experiment_runs.csv
+single,10,20,0.48372039724980903,0.027105306213436056,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/prototype_experiments_seed123/experiment_runs.csv
+length_two,5,20,0.5955557818972393,0.15393249602139825,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/prototype_experiments_seed123/experiment_runs.csv
+length_two,10,20,0.6935223956103331,0.04460362240062289,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/prototype_experiments_seed123/experiment_runs.csv

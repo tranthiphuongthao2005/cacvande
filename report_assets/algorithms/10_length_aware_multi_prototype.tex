@@ -1,0 +1,12 @@
+\begin{algorithm}[htbp]
+\caption{Length-Aware Multi-Prototype (LA-MP)}\label{alg:length-aware-multi-prototype}
+\begin{algorithmic}[1]
+\State Chọn support10 mẫu mỗi lớp theo PCG64 seed1000–1019; hai phương pháp dùng cùng IDs.
+\State Chia Anomaly thành short(length≤4) và long(length>4); boundary đã chọn trên development.
+\State Nếu một nhóm có <2 mẫu, fallback một nhóm toàn Anomaly; nếu không giữ hai nhóm.
+\State Tạo normalized means cho Normal và các nhóm Anomaly.
+\State Score=max cosine tới Anomaly centroids−cosine tới Normal; query không được route bằng length/\allowbreak{}label.
+\State Anomaly nếu score>0; chấm metric bằng label sau inference, không dùng label query tạo prototype.
+\end{algorithmic}
+\end{algorithm}
+% Sources: tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py:35-38 (anomaly_partition); tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py:48-54 (score); thesis-log-anomaly/app/prototypes.py:30-62 (PrototypeScorer)

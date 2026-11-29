@@ -1,0 +1,1 @@
+{"collection_batches": {"normal-a": {"approval_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "expires_at": "2027-01-02T00:00:00Z", "campaign_id": "normal-a", "configuration_id": "processing-a", "decision_source": "OPERATOR", "output_directory": "run", "maximum_business_posts": 1, "retries": 0, "overall_seconds": 450}}}

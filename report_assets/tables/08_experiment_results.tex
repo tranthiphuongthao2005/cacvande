@@ -1,0 +1,34 @@
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.1800\linewidth}>{\RaggedRight\arraybackslash}p{0.1800\linewidth}>{\RaggedRight\arraybackslash}p{0.1800\linewidth}>{\RaggedRight\arraybackslash}p{0.1800\linewidth}>{\RaggedRight\arraybackslash}p{0.1800\linewidth}}
+\caption{Kết quả thực nghiệm HDFS final: Mean ± SD}\label{tab:experiment-results}\\
+\toprule
+Phương pháp & Metric & Mean ± SD (ddof=1) & n seed & Nguồn \\
+\midrule
+\endfirsthead
+\toprule
+Phương pháp & Metric & Mean ± SD (ddof=1) & n seed & Nguồn \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+single & binary\_\allowbreak{}precision & 0.960272 ± 0.097115 & 20 & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}final\_\allowbreak{}recovery\_\allowbreak{}seed123/\allowbreak{}final\_\allowbreak{}predictions.csv \\
+single & binary\_\allowbreak{}recall & 0.490000 ± 0.000000 & 20 & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}final\_\allowbreak{}recovery\_\allowbreak{}seed123/\allowbreak{}final\_\allowbreak{}predictions.csv \\
+single & binary\_\allowbreak{}f1 & 0.647263 ± 0.025568 & 20 & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}final\_\allowbreak{}recovery\_\allowbreak{}seed123/\allowbreak{}final\_\allowbreak{}predictions.csv \\
+single & macro\_\allowbreak{}f1 & 0.715204 ± 0.029507 & 20 & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}final\_\allowbreak{}recovery\_\allowbreak{}seed123/\allowbreak{}final\_\allowbreak{}predictions.csv \\
+single & roc\_\allowbreak{}auc & 0.610388 ± 0.027943 & 20 & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}final\_\allowbreak{}recovery\_\allowbreak{}seed123/\allowbreak{}final\_\allowbreak{}predictions.csv \\
+single & average\_\allowbreak{}precision & 0.747874 ± 0.015473 & 20 & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}final\_\allowbreak{}recovery\_\allowbreak{}seed123/\allowbreak{}final\_\allowbreak{}predictions.csv \\
+single & fpr & 0.026500 ± 0.064830 & 20 & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}final\_\allowbreak{}recovery\_\allowbreak{}seed123/\allowbreak{}final\_\allowbreak{}predictions.csv \\
+length\_\allowbreak{}two & binary\_\allowbreak{}precision & 0.734683 ± 0.128983 & 20 & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}final\_\allowbreak{}recovery\_\allowbreak{}seed123/\allowbreak{}final\_\allowbreak{}predictions.csv \\
+length\_\allowbreak{}two & binary\_\allowbreak{}recall & 0.867500 ± 0.085216 & 20 & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}final\_\allowbreak{}recovery\_\allowbreak{}seed123/\allowbreak{}final\_\allowbreak{}predictions.csv \\
+length\_\allowbreak{}two & binary\_\allowbreak{}f1 & 0.789659 ± 0.089109 & 20 & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}final\_\allowbreak{}recovery\_\allowbreak{}seed123/\allowbreak{}final\_\allowbreak{}predictions.csv \\
+length\_\allowbreak{}two & macro\_\allowbreak{}f1 & 0.756585 ± 0.115516 & 20 & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}final\_\allowbreak{}recovery\_\allowbreak{}seed123/\allowbreak{}final\_\allowbreak{}predictions.csv \\
+length\_\allowbreak{}two & roc\_\allowbreak{}auc & 0.911620 ± 0.044384 & 20 & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}final\_\allowbreak{}recovery\_\allowbreak{}seed123/\allowbreak{}final\_\allowbreak{}predictions.csv \\
+length\_\allowbreak{}two & average\_\allowbreak{}precision & 0.936257 ± 0.029334 & 20 & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}final\_\allowbreak{}recovery\_\allowbreak{}seed123/\allowbreak{}final\_\allowbreak{}predictions.csv \\
+length\_\allowbreak{}two & fpr & 0.341500 ± 0.192389 & 20 & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}final\_\allowbreak{}recovery\_\allowbreak{}seed123/\allowbreak{}final\_\allowbreak{}predictions.csv \\
+\end{longtable}
+\endgroup
+% Tính lại từ 8.000 predictions đã lưu, 40 run, cùng 200 query; không chạy inference. Final lấy recovery; initial final lỗi serialization. FPR là tỷ lệ 0–1.
+% Sources: tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv; tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_summary.json

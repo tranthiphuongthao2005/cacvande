@@ -1,0 +1,23 @@
+erDiagram
+  producer_accounting {
+    text events_PK_run_trace_sequence_
+    text UNIQUE_run_trace_event_id_
+    text seals_PK_run_trace_
+  }
+  scenario_store {
+    text incidents_PK_request_digest
+    text UNIQUE_incident_id__signature
+    text incident_views_PK_incident_id
+  }
+  monitoring_control_tables {
+    text checkpoint_PK_id_1
+    text failures_FK_trace_id
+    text metrics_PK_name__worker_status_PK_id
+  }
+  outbox___settings___counters {
+    text incident_outbox_PK_id
+    text incident_outbox_source_PK_id_1
+    text context_settings_status_PK_id_1
+    text context_counters___incident_metrics
+  }
+  traces ||--o{ failures : "trace_id FK"

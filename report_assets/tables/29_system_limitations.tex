@@ -1,0 +1,38 @@
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.2250\linewidth}>{\RaggedRight\arraybackslash}p{0.2250\linewidth}>{\RaggedRight\arraybackslash}p{0.2250\linewidth}>{\RaggedRight\arraybackslash}p{0.2250\linewidth}}
+\caption{Hạn chế kỹ thuật và tính hợp lệ}\label{tab:system-limitations}\\
+\toprule
+Mã & Phạm vi & Hạn chế & Nguồn \\
+\midrule
+\endfirsthead
+\toprule
+Mã & Phạm vi & Hạn chế & Nguồn \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+L01 & Domain Microservices & MeCoLog scoring chưa sẵn sàng: DOMAIN\_\allowbreak{}NOT\_\allowbreak{}VALIDATED; chưa có approved snapshot adapter. & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}hybrid\_\allowbreak{}detection.py \\
+L02 & FPR LA-MP & HDFS final FPR tăng 31,50 điểm phần trăm ở ngưỡng 0; Precision giảm. & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}final\_\allowbreak{}recovery\_\allowbreak{}seed123/\allowbreak{}final\_\allowbreak{}summary.json \\
+L03 & Thống kê HDFS & 20 seed dùng chung checkpoint/\allowbreak{}query cân bằng 100/\allowbreak{}100; không phải 20 dataset độc lập; chưa kiểm prevalence tự nhiên. & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}pre\_\allowbreak{}final\_\allowbreak{}audit\_\allowbreak{}seed123/\allowbreak{}frozen\_\allowbreak{}protocol.json \\
+L04 & Padding encoder & Model.encode không truyền padding mask; p\_\allowbreak{}type=0 cũng là NUM; vị trí pad không được chứng minh trung tính. & tuanmartin-MeCoLog-8c446ac/\allowbreak{}model.py \\
+L05 & Domain shift & Pilot 62/\allowbreak{}62 HDFS fallback; 638/\allowbreak{}700 pad; split thiếu Normal ở development/\allowbreak{}evaluation. & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}micro\_\allowbreak{}compatibility\_\allowbreak{}seed123.json \\
+L06 & Nhãn LLM & 10 case reference DERIVED\_\allowbreak{}UNVERIFIED; formal split BLOCKED\_\allowbreak{}PROTOCOL\_\allowbreak{}MISMATCH; chưa chấm RCA độc lập. & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}benchmark\_\allowbreak{}7a8/\allowbreak{}benchmark\_\allowbreak{}lock\_\allowbreak{}readiness.json \\
+L07 & Độ đầy đủ context & Single UNKNOWN /\allowbreak{} Cross PARTIAL; chưa chứng minh source coverage và transport handoff; không suy vắng event là không có lỗi. & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}context.py \\
+L08 & Evidence Validation & Kiểm ID/\allowbreak{}fact cấu trúc; chưa xác nhận ý nghĩa supports\_\allowbreak{}claim hoặc quan hệ nhân quả. & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}llm\_\allowbreak{}analysis.py \\
+L09 & LLM latency/\allowbreak{}chi phí & Latency development là attempt cuối hợp lệ; token coverage thiếu billing toàn attempt; estimated\_\allowbreak{}cost=null. & thesis-log-anomaly/\allowbreak{}docs/\allowbreak{}BENCHMARK\_\allowbreak{}7A8R\_\allowbreak{}V4\_\allowbreak{}DEVELOPMENT\_\allowbreak{}RESULTS.md \\
+L10 & E2E mẫu nhỏ & Local live chỉ 5 trace, mỗi scenario 1 mẫu; service-match 2/\allowbreak{}4 là đối chiếu kỹ thuật, không phải accuracy RCA được review. & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}pipeline\_\allowbreak{}evaluation\_\allowbreak{}001/\allowbreak{}summary.json \\
+L11 & Clock/\allowbreak{}tài nguyên & Clock log/\allowbreak{}API chưa hiệu chuẩn; 6 mẫu docker stats rời rạc không đại diện peak. & thesis-log-anomaly/\allowbreak{}docs/\allowbreak{}AUTOMATIC\_\allowbreak{}PIPELINE\_\allowbreak{}EVALUATION.md \\
+L12 & Consistency & Không có transaction/\allowbreak{}FK xuyên service; check dependency rồi insert Order có race. & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}api.py \\
+L13 & Incident identity & Một operator credential nội bộ; human verification chưa bật; không auto-remediation. & thesis-log-anomaly/\allowbreak{}docs/\allowbreak{}INCIDENT\_\allowbreak{}API\_\allowbreak{}CONTRACT.md \\
+L14 & Integrity lịch sử & Digest code LLM khác plan cũ; plan Stage 9.7 và raw capture smoke có lệch byte. Phải giữ FAIL theo phạm vi. & report\_\allowbreak{}assets/\allowbreak{}evidence/\allowbreak{}historical\_\allowbreak{}integrity\_\allowbreak{}checks.csv \\
+L15 & Phạm vi kiểm thử & Campaign/\allowbreak{}suite chồng lấn; có 10 PostgreSQL SKIP trong Stage 9.7; không cộng tổng các mốc. & thesis-log-anomaly/\allowbreak{}docs/\allowbreak{}STAGE\_\allowbreak{}9\_\allowbreak{}7\_\allowbreak{}READINESS.md \\
+L16 & Tái lập final & Final ban đầu lỗi serialize NumPy int32; số liệu hợp lệ lấy từ recovery riêng, không bỏ qua sự cố. & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}final\_\allowbreak{}recovery\_\allowbreak{}seed123/\allowbreak{}RECOVERY\_\allowbreak{}REPORT.md \\
+L17 & OpenAI & Có adapter và fixture SDK; chưa có bằng chứng OpenAI live. Gemini live có artifact riêng. & thesis-log-anomaly/\allowbreak{}docs/\allowbreak{}LLM\_\allowbreak{}VERIFICATION.md \\
+L18 & Tài liệu cũ & README tham chiếu baseline/\allowbreak{} và preprocess\_\allowbreak{}hdfs.py không có trong checkout; không thể coi mọi hướng dẫn cũ là khả dụng. & tuanmartin-MeCoLog-8c446ac/\allowbreak{}README.md \\
+\end{longtable}
+\endgroup
+% 
+% Sources: thesis-log-anomaly/app/hybrid_detection.py; tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_summary.json; tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit_seed123/frozen_protocol.json; tuanmartin-MeCoLog-8c446ac/model.py; thesis-log-anomaly/experiments/micro_compatibility_seed123.json; thesis-log-anomaly/experiments/benchmark_7a8/benchmark_lock_readiness.json; thesis-log-anomaly/app/incident_context.py; thesis-log-anomaly/app/llm_analysis.py; thesis-log-anomaly/docs/BENCHMARK_7A8R_V4_DEVELOPMENT_RESULTS.md; thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json; thesis-log-anomaly/docs/AUTOMATIC_PIPELINE_EVALUATION.md; thesis-log-anomaly/app/api.py; thesis-log-anomaly/docs/INCIDENT_API_CONTRACT.md; report_assets/evidence/historical_integrity_checks.csv; thesis-log-anomaly/docs/STAGE_9_7_READINESS.md; tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/RECOVERY_REPORT.md; thesis-log-anomaly/docs/LLM_VERIFICATION.md; tuanmartin-MeCoLog-8c446ac/README.md

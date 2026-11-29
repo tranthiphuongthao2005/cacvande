@@ -1,0 +1,119 @@
+[
+  {
+    "id": "S09",
+    "title": "Monitoring Dashboard ELK",
+    "file": "screenshots/S09_monitoring_dashboard.png",
+    "source": "pictures/monitoring dashboard.png",
+    "sha256": "dd0d37c8171b22965d74ce8037a42c63673c101cd072269f9bc69333bf25d21e",
+    "caption": "Dashboard monitoring đã lưu; lưu ý cửa sổ thời gian trong ảnh.",
+    "status": "SAVED_ORIGINAL_BYTE_IDENTICAL; VISUAL_REVIEWED; NO_NEW_CAPTURE"
+  },
+  {
+    "id": "S10",
+    "title": "Trace cascade trên Kibana",
+    "file": "screenshots/S10_monitoring-03-trace-discover.png",
+    "source": "pictures/monitoring-03-trace-discover.png",
+    "sha256": "559b906c2dc8ef1f4a63b23df671ac6a7bd1ff00cea1a356cd40d4e970c44588",
+    "caption": "Log cùng trace: User200,Product503,Order502; thứ tự hiển thị giảm dần theo thời gian.",
+    "status": "SAVED_ORIGINAL_BYTE_IDENTICAL; VISUAL_REVIEWED; NO_NEW_CAPTURE"
+  },
+  {
+    "id": "S13",
+    "title": "Workflow Detection Gemini Published",
+    "file": "screenshots/S13_01-n8n-detection-gemini.jpg",
+    "source": "pictures/automatic-pipeline/01-n8n-detection-gemini.jpg",
+    "sha256": "ceeed35351929c1352443ef8164dfe10175392e892da7ce0f3bd300d584f9a9b",
+    "caption": "Workflow tự động đã Published trong artifact ảnh; file export source vẫn active=false.",
+    "status": "SAVED_ORIGINAL_BYTE_IDENTICAL; VISUAL_REVIEWED; NO_NEW_CAPTURE"
+  },
+  {
+    "id": "S14",
+    "title": "Bốn incident tự động",
+    "file": "screenshots/S14_02-automatic-incidents.jpg",
+    "source": "pictures/automatic-pipeline/02-automatic-incidents.jpg",
+    "sha256": "1b15828e5455a76469913888daf89ea13fcb776ce7bc6aaca22001bcc6f8d74b",
+    "caption": "Dashboard Gemini có bốn incident tự động; đây là campaign local pipeline.",
+    "status": "SAVED_ORIGINAL_BYTE_IDENTICAL; VISUAL_REVIEWED; NO_NEW_CAPTURE"
+  },
+  {
+    "id": "S15",
+    "title": "Gemini phân tích database fault",
+    "file": "screenshots/S15_03-database-analysis.jpg",
+    "source": "pictures/automatic-pipeline/03-database-analysis.jpg",
+    "sha256": "efe736b48aa76645085d04a3fef42b974a016928092d14bad544621d0cbd1569",
+    "caption": "Báo cáo database có cause dự kiến Order, warnings và giới hạn completeness.",
+    "status": "SAVED_ORIGINAL_BYTE_IDENTICAL; VISUAL_REVIEWED; NO_NEW_CAPTURE"
+  },
+  {
+    "id": "S16",
+    "title": "Evidence database fault",
+    "file": "screenshots/S16_04-database-evidence.jpg",
+    "source": "pictures/automatic-pipeline/04-database-evidence.jpg",
+    "sha256": "2ba14ba2c2d554c90c4062e5bf047bce90fa33b7595d0cb37c30af4143a9cce5",
+    "caption": "Timeline có database_connection_failed và Order503; không chứng minh DB thật dừng.",
+    "status": "SAVED_ORIGINAL_BYTE_IDENTICAL; VISUAL_REVIEWED; NO_NEW_CAPTURE"
+  },
+  {
+    "id": "S17",
+    "title": "Timeout cần review",
+    "file": "screenshots/S17_05-timeout-review-required.jpg",
+    "source": "pictures/automatic-pipeline/05-timeout-review-required.jpg",
+    "sha256": "968c8823451eb01f4b7bb98d7d7409f73ce2612e1371c29e022e18e475dda143",
+    "caption": "Ca timeout model chọn Order trong khi fault gây chậm ở Product; cần review root service.",
+    "status": "SAVED_ORIGINAL_BYTE_IDENTICAL; VISUAL_REVIEWED; NO_NEW_CAPTURE"
+  },
+  {
+    "id": "S18",
+    "title": "Single/Cross scenario Gemini",
+    "file": "screenshots/S18_02-cascade-single-cross.jpg",
+    "source": "pictures/incident-gemini/02-cascade-single-cross.jpg",
+    "sha256": "fe0311ed8ae1851fee3a1b614e9d689b30dfddac97057a61ec3daadeedfb8162",
+    "caption": "Ảnh scenario Gemini khác campaign automatic pipeline; Single thiếu evidence, Cross có phân tích.",
+    "status": "SAVED_ORIGINAL_BYTE_IDENTICAL; VISUAL_REVIEWED; NO_NEW_CAPTURE"
+  },
+  {
+    "id": "S19",
+    "title": "Nhận định cascade scenario",
+    "file": "screenshots/S19_03-cascade-gemini-analysis.jpg",
+    "source": "pictures/incident-gemini/03-cascade-gemini-analysis.jpg",
+    "sha256": "6c0039824a4409b3b1dde332dfb63480cffc6958b00a088bc8fee921ef86bb7a",
+    "caption": "Nhận định Product liên quan Order; không dùng status để khẳng định causal accuracy.",
+    "status": "SAVED_ORIGINAL_BYTE_IDENTICAL; VISUAL_REVIEWED; NO_NEW_CAPTURE"
+  },
+  {
+    "id": "S20",
+    "title": "Evidence cascade scenario",
+    "file": "screenshots/S20_04-cascade-evidence.jpg",
+    "source": "pictures/incident-gemini/04-cascade-evidence.jpg",
+    "sha256": "1bc066a46a16b02f7d6f899aea43a2424582770d7f78eba6262b217dbb0777a4",
+    "caption": "Product503 và Orderdependency502 cùng trace trong ảnh đã lưu.",
+    "status": "SAVED_ORIGINAL_BYTE_IDENTICAL; VISUAL_REVIEWED; NO_NEW_CAPTURE"
+  },
+  {
+    "id": "S21",
+    "title": "Single-service insufficient evidence",
+    "file": "screenshots/S21_05-single-missing-evidence.jpg",
+    "source": "pictures/incident-gemini/05-single-missing-evidence.jpg",
+    "sha256": "719be45884d69f889b8dc1a04b2dd52c3e00590693cbb8e8e731f027ac241294",
+    "caption": "Ảnh cho thấy model từ chối kết luận khi scope hạn chế.",
+    "status": "SAVED_ORIGINAL_BYTE_IDENTICAL; VISUAL_REVIEWED; NO_NEW_CAPTURE"
+  },
+  {
+    "id": "S22",
+    "title": "Normal không gán root cause",
+    "file": "screenshots/S22_06-normal-no-cause.jpg",
+    "source": "pictures/incident-gemini/06-normal-no-cause.jpg",
+    "sha256": "a4eb05a374bb549170d8e62f7c3057f7fd77898f0ba7fa34587eedb938f7a83e",
+    "caption": "Scenario Normal có suspectedcause null trong ảnh lịch sử.",
+    "status": "SAVED_ORIGINAL_BYTE_IDENTICAL; VISUAL_REVIEWED; NO_NEW_CAPTURE"
+  },
+  {
+    "id": "S23",
+    "title": "Output không qua validation",
+    "file": "screenshots/S23_07-timeout-validation-failed.jpg",
+    "source": "pictures/incident-gemini/07-timeout-validation-failed.jpg",
+    "sha256": "9a9f74ecc777d5f1aa826264bca4f1f87fe561c21b5602dd3b0a0fc6fafa7eaa",
+    "caption": "Giữ VALIDATION_FAILED như bằng chứng lỗi, không che giấu để chọn kết quả thuận lợi.",
+    "status": "SAVED_ORIGINAL_BYTE_IDENTICAL; VISUAL_REVIEWED; NO_NEW_CAPTURE"
+  }
+]

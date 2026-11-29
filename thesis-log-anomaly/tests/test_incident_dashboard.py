@@ -11,6 +11,7 @@ def test_dashboard_auth_filters_legacy_and_retention(tmp_path, monkeypatch):
     monkeypatch.setenv("DASHBOARD_PASSWORD", "reader-password")
     path = tmp_path / "incidents.db"
     with TestClient(create_app(path, "token-" * 8)) as api:
+        assert api.get("/", follow_redirects=False).headers["location"] == "/dashboard"
         with sqlite3.connect(path) as db:
             for identity, created, service in (("new", time(), "order"), ("old", time() - 8 * 86400, "product")):
                 result = {"incident_id": identity, "trace_id": "a" * 32, "analysis_mode": "cross_service",
@@ -26,6 +27,7 @@ def test_dashboard_auth_filters_legacy_and_retention(tmp_path, monkeypatch):
         assert api.get("/incidents?service=order").json()["total"] == 1
         assert api.get("/incidents?service=product").json()["total"] == 0
         assert api.get("/incidents?mode=single_service").json()["total"] == 0
+        assert api.get("/incidents?provider=gemini").json()["total"] == 0
         assert api.get("/incidents?page_size=1&page=2").json()["items"] == []
         assert api.get("/incidents?trace_id=bad").status_code == 422
         assert api.get("/incidents?since=2026-11-29T00:00:00").status_code == 422

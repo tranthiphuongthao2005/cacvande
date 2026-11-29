@@ -1,0 +1,31 @@
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.1800\linewidth}>{\RaggedRight\arraybackslash}p{0.1800\linewidth}>{\RaggedRight\arraybackslash}p{0.1800\linewidth}>{\RaggedRight\arraybackslash}p{0.1800\linewidth}>{\RaggedRight\arraybackslash}p{0.1800\linewidth}}
+\caption{Thống kê dataset và cohort}\label{tab:dataset-statistics}\\
+\toprule
+Dataset/\allowbreak{}split & Normal & Anomaly & Đơn vị & Nguồn \\
+\midrule
+\endfirsthead
+\toprule
+Dataset/\allowbreak{}split & Normal & Anomaly & Đơn vị & Nguồn \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+BGL training & 104 & 100 & session subset & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}preprocessed\_\allowbreak{}data/\allowbreak{}manifest.json \\
+BGL testing & 38 & 14 & session subset & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}preprocessed\_\allowbreak{}data/\allowbreak{}manifest.json \\
+HDFS training & 102 & 102 & session subset & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}preprocessed\_\allowbreak{}data/\allowbreak{}manifest.json \\
+HDFS testing & 26 & 26 & session subset & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}preprocessed\_\allowbreak{}data/\allowbreak{}manifest.json \\
+HDFS development\_\allowbreak{}support & 20 & 20 & locked session pool & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}hdfs\_\allowbreak{}protocol\_\allowbreak{}seed123.json \\
+HDFS development\_\allowbreak{}query & 100 & 100 & locked session pool & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}hdfs\_\allowbreak{}protocol\_\allowbreak{}seed123.json \\
+HDFS final\_\allowbreak{}support & 20 & 20 & locked session pool & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}hdfs\_\allowbreak{}protocol\_\allowbreak{}seed123.json \\
+HDFS final\_\allowbreak{}query & 100 & 100 & locked session pool & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}hdfs\_\allowbreak{}protocol\_\allowbreak{}seed123.json \\
+Microservices pilot & 2 & 12 & 14 trace /\allowbreak{} 62 event & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}micro\_\allowbreak{}compatibility\_\allowbreak{}seed123.json \\
+LLM development cohort & 2 & 8 & 10 case /\allowbreak{} 20 paired contexts & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}benchmark\_\allowbreak{}7a8r\_\allowbreak{}v4\_\allowbreak{}development\_\allowbreak{}20\_\allowbreak{}timeout\_\allowbreak{}retry/\allowbreak{}reference\_\allowbreak{}labels.json \\
+Local pipeline evaluation & 1 & 4 & 5 business trace & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}pipeline\_\allowbreak{}evaluation\_\allowbreak{}001/\allowbreak{}plan.json \\
+\end{longtable}
+\endgroup
+% Các cohort là chiến dịch khác nhau, có thể liên quan nguồn; không cộng thành một dataset. Không dùng số subset thay thống kê toàn HDFS/BGL.
+% Sources: tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/preprocessed_data/manifest.json; tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/hdfs_protocol_seed123.json; thesis-log-anomaly/experiments/micro_compatibility_seed123.json

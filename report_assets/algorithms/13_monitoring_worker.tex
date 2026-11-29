@@ -1,0 +1,12 @@
+\begin{algorithm}[htbp]
+\caption{Monitoring Worker}\label{alg:monitoring-worker}
+\begin{algorithmic}[1]
+\State Lấy cửa sổ lower/\allowbreak{}cursor từ store và upper clock; poll PIT pages với overlap.
+\State accept\_\allowbreak{}page lưu observed event với dedup/\allowbreak{}conflict và tăng trace version; advance cursor sau poll hoàn tất.
+\State Chờ quiet period; claims dùng token, version và lease để xử lý concurrency/\allowbreak{}stale completion.
+\State Gọi Hybrid AUTO; make\_\allowbreak{}event kiểm eligibility và giữ worker evidence IDs.
+\State finish commit result idempotent theo trace/\allowbreak{}version hoặc failure/\allowbreak{}retry; trigger context/\allowbreak{}outbox xử lý tiếp.
+\State Restart dùng checkpoint và SQLite đã lưu; lỗi poll đánh dấu DEGRADED, không xóa dữ liệu.
+\end{algorithmic}
+\end{algorithm}
+% Sources: thesis-log-anomaly/app/monitoring_worker.py:23-114 (Worker); thesis-log-anomaly/app/monitoring_store.py:67-320 (MonitoringStore); thesis-log-anomaly/app/monitoring_models.py:53-66 (make_event)

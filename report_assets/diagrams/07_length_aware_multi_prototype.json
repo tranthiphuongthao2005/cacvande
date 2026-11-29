@@ -1,0 +1,141 @@
+{
+  "title": "Length-Aware Multi-Prototype",
+  "chapter": 4,
+  "nodes": [
+    {
+      "id": "support",
+      "text": "Support: embedding + label + true length",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 1
+    },
+    {
+      "id": "normal",
+      "text": "Normal → centroid cN",
+      "x": 50.0,
+      "y": 279,
+      "width": 282.6666666666667,
+      "height": 100,
+      "color": 1
+    },
+    {
+      "id": "short",
+      "text": "Anomaly: length ≤ 4",
+      "x": 358.6666666666667,
+      "y": 279,
+      "width": 282.6666666666667,
+      "height": 100,
+      "color": 1
+    },
+    {
+      "id": "long",
+      "text": "Anomaly: length > 4",
+      "x": 667.3333333333334,
+      "y": 279,
+      "width": 282.6666666666667,
+      "height": 100,
+      "color": 1
+    },
+    {
+      "id": "gate",
+      "text": "Cả hai nhóm Anomaly có ít nhất 2 mẫu?",
+      "x": 50.0,
+      "y": 433,
+      "width": 900.0,
+      "height": 100,
+      "color": 1
+    },
+    {
+      "id": "two",
+      "text": "Có: centroid cA₁ và cA₂",
+      "x": 50.0,
+      "y": 587,
+      "width": 437.0,
+      "height": 100,
+      "color": 1
+    },
+    {
+      "id": "fallback",
+      "text": "Không: một centroid từ toàn bộ Anomaly",
+      "x": 513.0,
+      "y": 587,
+      "width": 437.0,
+      "height": 100,
+      "color": 1
+    },
+    {
+      "id": "score",
+      "text": "s = maxⱼ cosine(z, cAⱼ) − cosine(z, cN)",
+      "x": 50.0,
+      "y": 741,
+      "width": 900.0,
+      "height": 100,
+      "color": 1
+    },
+    {
+      "id": "label",
+      "text": "Ngưỡng 0; query không được route theo độ dài",
+      "x": 50.0,
+      "y": 895,
+      "width": 900.0,
+      "height": 100,
+      "color": 1
+    }
+  ],
+  "edges": [
+    [
+      "support",
+      "normal"
+    ],
+    [
+      "support",
+      "short"
+    ],
+    [
+      "support",
+      "long"
+    ],
+    [
+      "short",
+      "gate"
+    ],
+    [
+      "long",
+      "gate"
+    ],
+    [
+      "gate",
+      "two",
+      "Có"
+    ],
+    [
+      "gate",
+      "fallback",
+      "Không"
+    ],
+    [
+      "two",
+      "score"
+    ],
+    [
+      "fallback",
+      "score"
+    ],
+    [
+      "normal",
+      "score"
+    ],
+    [
+      "score",
+      "label"
+    ]
+  ],
+  "note": "Độ dài support quyết định phân nhóm; không thay encoder, checkpoint hoặc threshold.",
+  "sources": [
+    "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py:35-38 (anomaly_partition)",
+    "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py:48-54 (score)",
+    "thesis-log-anomaly/app/prototypes.py"
+  ]
+}

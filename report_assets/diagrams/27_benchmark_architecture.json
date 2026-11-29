@@ -1,0 +1,114 @@
+{
+  "title": "Kiến trúc ba nhóm Benchmark",
+  "chapter": 7,
+  "nodes": [
+    {
+      "id": "a",
+      "text": "A. BGL → HDFS\nSingle / LA-MP",
+      "x": 50.0,
+      "y": 125,
+      "width": 282.6666666666667,
+      "height": 100,
+      "color": 1
+    },
+    {
+      "id": "b",
+      "text": "B. LLM Single / Cross\n10 cặp development",
+      "x": 358.6666666666667,
+      "y": 125,
+      "width": 282.6666666666667,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "c",
+      "text": "C. Pipeline tự động\n5 trace lab live",
+      "x": 667.3333333333334,
+      "y": 125,
+      "width": 282.6666666666667,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "ad",
+      "text": "Frozen protocol + predictions CSV",
+      "x": 50.0,
+      "y": 279,
+      "width": 282.6666666666667,
+      "height": 100,
+      "color": 1
+    },
+    {
+      "id": "bd",
+      "text": "Snapshot + reference + prompt + output",
+      "x": 358.6666666666667,
+      "y": 279,
+      "width": 282.6666666666667,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "cd",
+      "text": "Plan + runtime receipt + results",
+      "x": 667.3333333333334,
+      "y": 279,
+      "width": 282.6666666666667,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "metric",
+      "text": "Metrics theo mẫu số riêng; không trộn offline / mock / live",
+      "x": 50.0,
+      "y": 433,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "report",
+      "text": "Report assets + provenance + integrity + limitations",
+      "x": 50.0,
+      "y": 587,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    }
+  ],
+  "edges": [
+    [
+      "a",
+      "ad"
+    ],
+    [
+      "b",
+      "bd"
+    ],
+    [
+      "c",
+      "cd"
+    ],
+    [
+      "ad",
+      "metric"
+    ],
+    [
+      "bd",
+      "metric"
+    ],
+    [
+      "cd",
+      "metric"
+    ],
+    [
+      "metric",
+      "report"
+    ]
+  ],
+  "note": "A là locked final recovery; B không phải blind benchmark; C là local evaluation mẫu nhỏ.",
+  "sources": [
+    "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit_seed123/frozen_protocol.json",
+    "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/summary.json",
+    "thesis-log-anomaly/experiments/pipeline_evaluation_001/plan.json"
+  ]
+}

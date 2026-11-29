@@ -1,0 +1,11 @@
+\begin{algorithm}[htbp]
+\caption{Parameter Embedding}\label{alg:parameter-embedding}
+\begin{algorithmic}[1]
+\State Extract explicit assignments; phần wildcard không overlap dùng key pos:index; lấy tối đa 8 tham số.
+\State Phân loại theo thứ tự IP → HEX → NUM → PATH → STR; PAD=0 và UNK=1 cho key/\allowbreak{}char.
+\State NUM dùng signed log1p; PATH chuẩn hóa volatile segment; STR/\allowbreak{}PATH cắt 16 ký tự.
+\State ParamEncoder cộng key embedding, type embedding, Linear số và CharCNN value theo mask kiểu.
+\State Sum trên trục parameter để nhận một vector mỗi event.
+\end{algorithmic}
+\end{algorithm}
+% Sources: tuanmartin-MeCoLog-8c446ac/model.py:84-117 (ParamEncoder); tuanmartin-MeCoLog-8c446ac/preprocess/parameters.py:108-121 (encode_parameters); tuanmartin-MeCoLog-8c446ac/preprocess/parameters.py:60-81 (extract_parameters)

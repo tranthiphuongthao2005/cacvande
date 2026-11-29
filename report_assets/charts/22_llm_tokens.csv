@@ -1,0 +1,3 @@
+﻿mode,input_tokens,output_tokens,coverage,source
+single_service,7656,7270,final valid outputs only,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/*.json
+cross_service,10152,9256,final valid outputs only,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/*.json

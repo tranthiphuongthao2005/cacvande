@@ -1,0 +1,72 @@
+{
+  "participants": [
+    [
+      "c",
+      "Client"
+    ],
+    [
+      "o",
+      "Order"
+    ],
+    [
+      "u",
+      "User"
+    ],
+    [
+      "p",
+      "Product"
+    ],
+    [
+      "r",
+      "Rules / RCA"
+    ]
+  ],
+  "messages": [
+    [
+      "c",
+      "o",
+      "POST /orders"
+    ],
+    [
+      "o",
+      "u",
+      "GET User → 200"
+    ],
+    [
+      "o",
+      "p",
+      "GET Product → 503"
+    ],
+    [
+      "o",
+      "o",
+      "dependency_attempt_failed; retry"
+    ],
+    [
+      "o",
+      "p",
+      "GET Product → 503"
+    ],
+    [
+      "o",
+      "o",
+      "dependency_exhausted"
+    ],
+    [
+      "o",
+      "c",
+      "502 + x-trace-id"
+    ],
+    [
+      "o",
+      "r",
+      "Trace logs: R01 / R05 / R06 / R07"
+    ],
+    [
+      "r",
+      "r",
+      "Context + Gemini: Product suspected"
+    ]
+  ],
+  "note": "R07 yêu cầu chuỗi evidence đúng thời gian và endpoint; HTTP 502 đơn lẻ không đủ để kết luận cascade."
+}

@@ -1,0 +1,11 @@
+\begin{algorithm}[htbp]
+\caption{Meta-learning theo episode trong mã nguồn}\label{alg:meta-learning}
+\begin{algorithmic}[1]
+\State sample\_\allowbreak{}episode chọn support của mỗi lớp; query lấy từ pool không trùng support khi đủ mẫu.
+\State Encode support và query với cùng model.
+\State Chọn loss APCL/\allowbreak{}proto/\allowbreak{}supcon; baseline100 dùng APCL.
+\State optimizer.zero\_\allowbreak{}grad; loss.backward; clip\_\allowbreak{}grad\_\allowbreak{}norm\_\allowbreak{}(0.5); Adam.step.
+\State Lặp số episode đã cấu hình và lưu state\_\allowbreak{}dict net/\allowbreak{}optimizer.
+\end{algorithmic}
+\end{algorithm}
+% Sources: tuanmartin-MeCoLog-8c446ac/meta_train.py:28-60 (sample_episode); tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/baseline100.py:34-116 (main)

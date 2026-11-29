@@ -1,0 +1,27 @@
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.3000\linewidth}>{\RaggedRight\arraybackslash}p{0.3000\linewidth}>{\RaggedRight\arraybackslash}p{0.3000\linewidth}}
+\caption{Cấu trúc dữ liệu Benchmark}\label{tab:benchmark-dataset-structure}\\
+\toprule
+Artifact & Cấu trúc & Nguồn \\
+\midrule
+\endfirsthead
+\toprule
+Artifact & Cấu trúc & Nguồn \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+HDFS NPZ & x, y, p\_\allowbreak{}key, p\_\allowbreak{}type, p\_\allowbreak{}val, p\_\allowbreak{}num; metadata vocab & tuanmartin-MeCoLog-8c446ac/\allowbreak{}preprocess/\allowbreak{}npz\_\allowbreak{}io.py \\
+HDFS predictions & seed, method, block\_\allowbreak{}id, length, label, score, prediction & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}final\_\allowbreak{}recovery\_\allowbreak{}seed123/\allowbreak{}final\_\allowbreak{}predictions.csv \\
+LLM observation snapshot & trace\_\allowbreak{}id, mode, events, timeline, dependencies, completeness\_\allowbreak{}status & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}context.py \\
+LLM evaluation manifest & case\_\allowbreak{}id, cutoff, pairing, snapshots.path/\allowbreak{}sha256 & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}benchmark\_\allowbreak{}7a8r\_\allowbreak{}v4\_\allowbreak{}development\_\allowbreak{}20\_\allowbreak{}timeout\_\allowbreak{}retry/\allowbreak{}evaluation\_\allowbreak{}manifest.json \\
+Reference labels & candidate mechanism/\allowbreak{}service/\allowbreak{}handling/\allowbreak{}group, event IDs, source, status & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}benchmark\_\allowbreak{}7a8r\_\allowbreak{}v4\_\allowbreak{}development\_\allowbreak{}20\_\allowbreak{}timeout\_\allowbreak{}retry/\allowbreak{}reference\_\allowbreak{}labels.json \\
+LLM output & case\_\allowbreak{}id, mode, attempt, source\_\allowbreak{}snapshot, parsed\_\allowbreak{}output, usage, latency & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}benchmark\_\allowbreak{}7a8r\_\allowbreak{}v4\_\allowbreak{}development\_\allowbreak{}timeout\_\allowbreak{}retry\_\allowbreak{}run\_\allowbreak{}001/\allowbreak{}results/\allowbreak{}*.json \\
+Pipeline results & cases, detections, jobs, revisions, evidence, resources, mechanisms & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}pipeline\_\allowbreak{}evaluation\_\allowbreak{}001/\allowbreak{}results.json \\
+\end{longtable}
+\endgroup
+% 
+% Sources: tuanmartin-MeCoLog-8c446ac/preprocess/npz_io.py; thesis-log-anomaly/app/incident_context.py; thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/*.json; thesis-log-anomaly/experiments/pipeline_evaluation_001/results.json

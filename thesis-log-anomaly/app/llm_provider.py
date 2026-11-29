@@ -105,7 +105,7 @@ class GeminiProvider:
     name = "gemini"
     free_tier_model = "gemini-3.1-flash-lite"
 
-    def __init__(self, key, model, max_output_tokens, trace_id):
+    def __init__(self, key, model, max_output_tokens, trace_id, timeout_ms=60000):
         from google import genai
         from google.genai import types
 
@@ -123,7 +123,7 @@ class GeminiProvider:
             api_key=key, vertexai=False,
             http_options=types.HttpOptions(
                 base_url="https://generativelanguage.googleapis.com", api_version="v1beta",
-                timeout=60000, retry_options=types.HttpRetryOptions(attempts=1),
+                timeout=timeout_ms, retry_options=types.HttpRetryOptions(attempts=1),
                 client_args={"trust_env": False, "follow_redirects": False},
             ),
         )

@@ -1,0 +1,167 @@
+[
+  {
+    "entity": "monitoring_context_settings",
+    "source": "thesis-log-anomaly/app/context_integration_store.py",
+    "range": "12-53"
+  },
+  {
+    "entity": "monitoring_context_jobs",
+    "source": "thesis-log-anomaly/app/context_integration_store.py",
+    "range": "12-53"
+  },
+  {
+    "entity": "monitoring_context_packages",
+    "source": "thesis-log-anomaly/app/context_integration_store.py",
+    "range": "12-53"
+  },
+  {
+    "entity": "monitoring_context_attempts",
+    "source": "thesis-log-anomaly/app/context_integration_store.py",
+    "range": "12-53"
+  },
+  {
+    "entity": "monitoring_context_status",
+    "source": "thesis-log-anomaly/app/context_integration_store.py",
+    "range": "12-53"
+  },
+  {
+    "entity": "monitoring_context_counters",
+    "source": "thesis-log-anomaly/app/context_integration_store.py",
+    "range": "12-53"
+  },
+  {
+    "entity": "monitoring_gemini_generation_attempts",
+    "source": "thesis-log-anomaly/app/gemini_package_api.py",
+    "range": "28-29"
+  },
+  {
+    "entity": "monitoring_incident_outbox_source",
+    "source": "thesis-log-anomaly/app/incident_handoff.py",
+    "range": "15-65"
+  },
+  {
+    "entity": "monitoring_incident_outbox",
+    "source": "thesis-log-anomaly/app/incident_handoff.py",
+    "range": "15-65"
+  },
+  {
+    "entity": "incident_managed_incidents",
+    "source": "thesis-log-anomaly/app/incident_store.py",
+    "range": "20-50"
+  },
+  {
+    "entity": "incident_incident_revisions",
+    "source": "thesis-log-anomaly/app/incident_store.py",
+    "range": "20-50"
+  },
+  {
+    "entity": "incident_incident_timeline",
+    "source": "thesis-log-anomaly/app/incident_store.py",
+    "range": "20-50"
+  },
+  {
+    "entity": "incident_incident_status_history",
+    "source": "thesis-log-anomaly/app/incident_store.py",
+    "range": "20-50"
+  },
+  {
+    "entity": "incident_incident_receipts",
+    "source": "thesis-log-anomaly/app/incident_store.py",
+    "range": "20-50"
+  },
+  {
+    "entity": "incident_incident_metrics",
+    "source": "thesis-log-anomaly/app/incident_store.py",
+    "range": "20-50"
+  },
+  {
+    "entity": "monitoring_checkpoint",
+    "source": "thesis-log-anomaly/app/monitoring_store.py",
+    "range": "17-50"
+  },
+  {
+    "entity": "monitoring_traces",
+    "source": "thesis-log-anomaly/app/monitoring_store.py",
+    "range": "17-50"
+  },
+  {
+    "entity": "monitoring_observed",
+    "source": "thesis-log-anomaly/app/monitoring_store.py",
+    "range": "17-50"
+  },
+  {
+    "entity": "monitoring_results",
+    "source": "thesis-log-anomaly/app/monitoring_store.py",
+    "range": "17-50"
+  },
+  {
+    "entity": "monitoring_failures",
+    "source": "thesis-log-anomaly/app/monitoring_store.py",
+    "range": "17-50"
+  },
+  {
+    "entity": "monitoring_metrics",
+    "source": "thesis-log-anomaly/app/monitoring_store.py",
+    "range": "17-50"
+  },
+  {
+    "entity": "monitoring_worker_status",
+    "source": "thesis-log-anomaly/app/monitoring_store.py",
+    "range": "17-50"
+  },
+  {
+    "entity": "producer_events",
+    "source": "thesis-log-anomaly/app/producer_accounting.py",
+    "range": "30-37"
+  },
+  {
+    "entity": "producer_seals",
+    "source": "thesis-log-anomaly/app/producer_accounting.py",
+    "range": "30-37"
+  },
+  {
+    "entity": "incident_incidents",
+    "source": "thesis-log-anomaly/app/scenario_incident_store.py",
+    "range": "17-19"
+  },
+  {
+    "entity": "incident_incident_views",
+    "source": "thesis-log-anomaly/app/scenario_incident_store.py",
+    "range": "20-22"
+  },
+  {
+    "entity": "users_records",
+    "source": "thesis-log-anomaly/app/storage.py",
+    "range": "23-26"
+  },
+  {
+    "entity": "products_records",
+    "source": "thesis-log-anomaly/app/storage.py",
+    "range": "23-26"
+  },
+  {
+    "entity": "orders_records",
+    "source": "thesis-log-anomaly/app/storage.py",
+    "range": "23-26"
+  },
+  {
+    "entity": "monitoring_workflow_jobs",
+    "source": "thesis-log-anomaly/app/workflow_store.py",
+    "range": "13-50"
+  },
+  {
+    "entity": "monitoring_workflow_attempts",
+    "source": "thesis-log-anomaly/app/workflow_store.py",
+    "range": "13-50"
+  },
+  {
+    "entity": "monitoring_workflow_results",
+    "source": "thesis-log-anomaly/app/workflow_store.py",
+    "range": "13-50"
+  },
+  {
+    "entity": "monitoring_workflow_status",
+    "source": "thesis-log-anomaly/app/workflow_store.py",
+    "range": "13-50"
+  }
+]

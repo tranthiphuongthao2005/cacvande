@@ -1,0 +1,4 @@
+﻿service,log_count,source
+user,178,thesis-log-anomaly/experiments/elk_verification.json
+product,49,thesis-log-anomaly/experiments/elk_verification.json
+order,43,thesis-log-anomaly/experiments/elk_verification.json

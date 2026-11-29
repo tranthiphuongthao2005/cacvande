@@ -1,0 +1,408 @@
+[
+  {
+    "id": "T01",
+    "stem": "01_technologies_versions",
+    "title": "Công nghệ và phiên bản",
+    "chapter": 6,
+    "label": "tab:technologies-versions",
+    "rows": 26,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/requirements.txt",
+      "thesis-log-anomaly/requirements.txt",
+      "thesis-log-anomaly/docs/STAGE_9_7_READINESS.md"
+    ],
+    "notes": "Phân biệt version pin, image tag và runtime lịch sử. Không dùng runtime tạo tài nguyên để thay cấu hình thực nghiệm."
+  },
+  {
+    "id": "T02",
+    "stem": "02_experiment_environment",
+    "title": "Cấu hình môi trường thực nghiệm",
+    "chapter": 7,
+    "label": "tab:experiment-environment",
+    "rows": 7,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/baseline100_seed123/training_audit.json",
+      "thesis-log-anomaly/docs/STAGE_9_7_READINESS.md"
+    ],
+    "notes": "Thông tin host là snapshot lịch sử; không đo lại máy hay Docker trong nhiệm vụ này."
+  },
+  {
+    "id": "T03",
+    "stem": "03_mecolog_files",
+    "title": "Chức năng các file MeCoLog",
+    "chapter": 3,
+    "label": "tab:mecolog-files",
+    "rows": 18,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/README.md",
+      "thesis-log-anomaly/docs/MECOLOG_HANDOFF.md"
+    ],
+    "notes": "Danh mục đầy đủ 191 file Python và 1.383 symbol nằm trong evidence/source_symbols.json; bảng này chọn các file liên quan thuật toán."
+  },
+  {
+    "id": "T04",
+    "stem": "04_dataset_statistics",
+    "title": "Thống kê dataset và cohort",
+    "chapter": 7,
+    "label": "tab:dataset-statistics",
+    "rows": 11,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/preprocessed_data/manifest.json",
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/hdfs_protocol_seed123.json",
+      "thesis-log-anomaly/experiments/micro_compatibility_seed123.json"
+    ],
+    "notes": "Các cohort là chiến dịch khác nhau, có thể liên quan nguồn; không cộng thành một dataset. Không dùng số subset thay thống kê toàn HDFS/BGL."
+  },
+  {
+    "id": "T05",
+    "stem": "05_preprocessing_config",
+    "title": "Cấu hình tiền xử lý",
+    "chapter": 3,
+    "label": "tab:preprocessing-config",
+    "rows": 8,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/preprocess/__main__.py",
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/preprocessed_data/manifest.json"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "T06",
+    "stem": "06_training_hyperparameters",
+    "title": "Hyperparameter huấn luyện đã lưu",
+    "chapter": 3,
+    "label": "tab:training-hyperparameters",
+    "rows": 15,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/baseline100_seed123/training_audit.json",
+      "tuanmartin-MeCoLog-8c446ac/meta_train.py"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "T07",
+    "stem": "07_single_vs_lamp",
+    "title": "So sánh Single-Prototype và LA-MP",
+    "chapter": 4,
+    "label": "tab:single-vs-lamp",
+    "rows": 9,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py",
+      "thesis-log-anomaly/app/prototypes.py"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "T08",
+    "stem": "08_experiment_results",
+    "title": "Kết quả thực nghiệm HDFS final: Mean ± SD",
+    "chapter": 8,
+    "label": "tab:experiment-results",
+    "rows": 14,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv",
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_summary.json"
+    ],
+    "notes": "Tính lại từ 8.000 predictions đã lưu, 40 run, cùng 200 query; không chạy inference. Final lấy recovery; initial final lỗi serialization. FPR là tỷ lệ 0–1."
+  },
+  {
+    "id": "T09",
+    "stem": "09_confusion_matrices",
+    "title": "Confusion Matrix trung bình mỗi seed",
+    "chapter": 8,
+    "label": "tab:confusion-matrices",
+    "rows": 2,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv"
+    ],
+    "notes": "Các ô là trung bình count, có thể không nguyên; mỗi seed 100 Normal/100 Anomaly."
+  },
+  {
+    "id": "T10",
+    "stem": "10_length_results",
+    "title": "Kết quả theo độ dài session",
+    "chapter": 8,
+    "label": "tab:length-results",
+    "rows": 16,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv"
+    ],
+    "notes": "Phân tích hậu kiểm; không điều chỉnh protocol bằng final. Nhóm không có mẫu của lớp không có metric."
+  },
+  {
+    "id": "T11",
+    "stem": "11_seed_results",
+    "title": "Kết quả theo từng random seed",
+    "chapter": 8,
+    "label": "tab:seed-results",
+    "rows": 40,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_runs.csv"
+    ],
+    "notes": "Cùng support hash/query hash theo từng cặp seed đã đối chiếu. Không chọn seed tốt nhất."
+  },
+  {
+    "id": "T12",
+    "stem": "12_microservices",
+    "title": "Danh sách dịch vụ và process",
+    "chapter": 5,
+    "label": "tab:microservices",
+    "rows": 15,
+    "sources": [
+      "thesis-log-anomaly/compose.yaml",
+      "thesis-log-anomaly/compose.pipeline-gemini.yaml"
+    ],
+    "notes": "Cổng phụ thuộc compose overlay. Bảng phân biệt app service, worker và hạ tầng; không gọi mọi container là nghiệp vụ."
+  },
+  {
+    "id": "T13",
+    "stem": "13_api_endpoints",
+    "title": "Danh sách API và webhook",
+    "chapter": 6,
+    "label": "tab:api-endpoints",
+    "rows": 63,
+    "sources": [
+      "thesis-log-anomaly/app/api.py",
+      "thesis-log-anomaly/app/detection_api.py",
+      "thesis-log-anomaly/app/incident_api.py",
+      "thesis-log-anomaly/workflows/detection-gemini-incident.json"
+    ],
+    "notes": "Endpoint FastAPI /docs và /openapi.json là tự động; không đếm trong danh sách decorator. Tất cả route ở đây được trích AST và mở rộng factory CRUD."
+  },
+  {
+    "id": "T14",
+    "stem": "14_database_schema",
+    "title": "Danh sách database và bảng SQL",
+    "chapter": 5,
+    "label": "tab:database-schema",
+    "rows": 31,
+    "sources": [
+      "thesis-log-anomaly/app/storage.py",
+      "thesis-log-anomaly/app/monitoring_store.py",
+      "thesis-log-anomaly/app/context_integration_store.py",
+      "thesis-log-anomaly/app/workflow_store.py",
+      "thesis-log-anomaly/app/incident_store.py"
+    ],
+    "notes": "Schema từ CREATE TABLE trong source; chưa introspect DB live. Cùng tên records dùng ở 3 PostgreSQL database. Payload JSONB không phải các cột SQL name/email/price. SQL trích xuất chỉ để đọc, chứa trigger placeholders."
+  },
+  {
+    "id": "T15",
+    "stem": "15_detection_rules",
+    "title": "Danh sách Detection Rule",
+    "chapter": 6,
+    "label": "tab:detection-rules",
+    "rows": 8,
+    "sources": [
+      "thesis-log-anomaly/app/rule_detection.py"
+    ],
+    "notes": "R07 không chạy khi truncated/invalid/conflicting. Rule có bằng chứng và severity; không xác nhận causal ground truth."
+  },
+  {
+    "id": "T16",
+    "stem": "16_hybrid_modes",
+    "title": "Các chế độ Hybrid Detection",
+    "chapter": 6,
+    "label": "tab:hybrid-modes",
+    "rows": 5,
+    "sources": [
+      "thesis-log-anomaly/app/hybrid_detection.py"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "T17",
+    "stem": "17_incident_states",
+    "title": "Trạng thái và chuyển trạng thái Incident",
+    "chapter": 6,
+    "label": "tab:incident-states",
+    "rows": 11,
+    "sources": [
+      "thesis-log-anomaly/app/incident_models.py",
+      "thesis-log-anomaly/app/incident_api.py"
+    ],
+    "notes": "PATCH cần reason và expected_version. ANALYZED không tự resolve; workflow COMPLETED không thay lifecycle."
+  },
+  {
+    "id": "T18",
+    "stem": "18_llm_configuration",
+    "title": "Cấu hình LLM theo từng nhánh",
+    "chapter": 6,
+    "label": "tab:llm-configuration",
+    "rows": 10,
+    "sources": [
+      "thesis-log-anomaly/app/llm_provider.py",
+      "thesis-log-anomaly/app/gemini_package_api.py",
+      "thesis-log-anomaly/docs/BENCHMARK_7A8R_V4_DEVELOPMENT_RESULTS.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "T19",
+    "stem": "19_prompt_output_schema",
+    "title": "Cấu trúc prompt và Output Schema",
+    "chapter": 6,
+    "label": "tab:prompt-output-schema",
+    "rows": 41,
+    "sources": [
+      "thesis-log-anomaly/app/llm_analysis.py"
+    ],
+    "notes": "Prompt: chỉ evidence, log không tin cậy, facts/hypotheses tách biệt, event IDs bắt buộc, abstention được phép. Xem algorithms/15_llm_analysis.md để đọc prompt chính xác."
+  },
+  {
+    "id": "T20",
+    "stem": "20_benchmark_scenarios",
+    "title": "Danh sách Benchmark Scenario",
+    "chapter": 7,
+    "label": "tab:benchmark-scenarios",
+    "rows": 7,
+    "sources": [
+      "thesis-log-anomaly/experiments/ground_truth.json",
+      "thesis-log-anomaly/experiments/run_scenario.py"
+    ],
+    "notes": "Normal/Processing/Database/Timeout/Cascade có thêm campaign pipeline live; Unavailable/Retry có scenario/collection evidence, không tự nhận có full pipeline live."
+  },
+  {
+    "id": "T21",
+    "stem": "21_benchmark_dataset_structure",
+    "title": "Cấu trúc dữ liệu Benchmark",
+    "chapter": 7,
+    "label": "tab:benchmark-dataset-structure",
+    "rows": 7,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/preprocess/npz_io.py",
+      "thesis-log-anomaly/app/incident_context.py",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/*.json",
+      "thesis-log-anomaly/experiments/pipeline_evaluation_001/results.json"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "T22",
+    "stem": "22_ground_truth_labeling",
+    "title": "Phương pháp gán nhãn Ground Truth",
+    "chapter": 7,
+    "label": "tab:ground-truth-labeling",
+    "rows": 5,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/preprocess/datasets.py",
+      "thesis-log-anomaly/docs/GROUND_TRUTH_PROTOCOL.md",
+      "thesis-log-anomaly/docs/BENCHMARK_7A8R_REFERENCE_LABELS.md"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "T23",
+    "stem": "23_benchmark_metrics",
+    "title": "Các chỉ số đánh giá Benchmark",
+    "chapter": 7,
+    "label": "tab:benchmark-metrics",
+    "rows": 23,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/support_stability.py",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_20_timeout_retry/scoring_protocol.json",
+      "thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json"
+    ],
+    "notes": "Primary B: paired exact RCA trên fault pair hai output valid ANALYZED và reference resolved. Sensitivity: exact /8 planned faults; null nếu mẫu số scorable bằng 0."
+  },
+  {
+    "id": "T24",
+    "stem": "24_llm_evaluation_results",
+    "title": "Kết quả LLM development đã lưu",
+    "chapter": 8,
+    "label": "tab:llm-evaluation-results",
+    "rows": 2,
+    "sources": [
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/*.json",
+      "thesis-log-anomaly/docs/BENCHMARK_7A8R_V4_DEVELOPMENT_RESULTS.md"
+    ],
+    "notes": "20 outputs hợp lệ ≠20 RCA đúng. Latency/usage chỉ attempt cuối. Không trộn mock. Cost NOT_AVAILABLE. Scoring formal chưa có."
+  },
+  {
+    "id": "T25",
+    "stem": "25_module_test_results",
+    "title": "Kết quả kiểm thử theo module/campaign",
+    "chapter": 8,
+    "label": "tab:module-test-results",
+    "rows": 8,
+    "sources": [
+      "thesis-log-anomaly/docs/VERIFICATION.md",
+      "thesis-log-anomaly/docs/LLM_VERIFICATION.md",
+      "thesis-log-anomaly/docs/SCORING_READINESS.md",
+      "thesis-log-anomaly/docs/STAGE_9_2_HYBRID_DETECTION_ROUTER.md",
+      "thesis-log-anomaly/docs/STAGE_9_6_INCIDENT_MANAGEMENT.md",
+      "thesis-log-anomaly/docs/STAGE_9_7_READINESS.md",
+      "thesis-log-anomaly/docs/AUTOMATIC_PIPELINE_EVALUATION.md",
+      "thesis-log-anomaly/experiments/benchmark_7a8/benchmark_lock_readiness.json"
+    ],
+    "notes": "Không chạy pytest trong nhiệm vụ này. Test source inventory riêng không phải kết quả thực thi; các suite chồng lấn nên không cộng."
+  },
+  {
+    "id": "T26",
+    "stem": "26_end_to_end_results",
+    "title": "Kết quả End-to-End live local",
+    "chapter": 8,
+    "label": "tab:end-to-end-results",
+    "rows": 5,
+    "sources": [
+      "thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json",
+      "thesis-log-anomaly/experiments/pipeline_evaluation_001/results.json"
+    ],
+    "notes": "Đợt riêng LOCAL_AUTOMATIC_PIPELINE_EVALUATION: Normal0generation;4fault4reports;service-reference match2/4 chưa chấm độc lập. Replay/restart giữ4 generation. Full Stage9.7 campaign NOT_TESTED_LIVE."
+  },
+  {
+    "id": "T27",
+    "stem": "27_implementation_status",
+    "title": "Tổng hợp trạng thái triển khai",
+    "chapter": 9,
+    "label": "tab:implementation-status",
+    "rows": 18,
+    "sources": [
+      "thesis-log-anomaly/docs/PROJECT_PROGRESS.md",
+      "thesis-log-anomaly/app/hybrid_detection.py",
+      "thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json"
+    ],
+    "notes": "LIVE_SAVED là bằng chứng quá khứ trong workspace; không xác nhận hệ thống đang chạy ở thời điểm tạo tài nguyên."
+  },
+  {
+    "id": "T28",
+    "stem": "28_contributions",
+    "title": "Phần kế thừa, cải tiến và xây dựng mới",
+    "chapter": 1,
+    "label": "tab:contributions",
+    "rows": 7,
+    "sources": [
+      "thesis-log-anomaly/docs/MECOLOG_HANDOFF.md",
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/thesis_results/METHODOLOGY.md"
+    ],
+    "notes": "Phân loại dựa tài liệu handoff và fingerprint 9 nguồn gốc; chưa đối chiếu authorship lịch sử upstream đầy đủ. Không suy tác giả từ tên thư mục."
+  },
+  {
+    "id": "T29",
+    "stem": "29_system_limitations",
+    "title": "Hạn chế kỹ thuật và tính hợp lệ",
+    "chapter": 9,
+    "label": "tab:system-limitations",
+    "rows": 18,
+    "sources": [
+      "thesis-log-anomaly/app/hybrid_detection.py",
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_summary.json",
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit_seed123/frozen_protocol.json",
+      "tuanmartin-MeCoLog-8c446ac/model.py",
+      "thesis-log-anomaly/experiments/micro_compatibility_seed123.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8/benchmark_lock_readiness.json",
+      "thesis-log-anomaly/app/incident_context.py",
+      "thesis-log-anomaly/app/llm_analysis.py",
+      "thesis-log-anomaly/docs/BENCHMARK_7A8R_V4_DEVELOPMENT_RESULTS.md",
+      "thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json",
+      "thesis-log-anomaly/docs/AUTOMATIC_PIPELINE_EVALUATION.md",
+      "thesis-log-anomaly/app/api.py",
+      "thesis-log-anomaly/docs/INCIDENT_API_CONTRACT.md",
+      "report_assets/evidence/historical_integrity_checks.csv",
+      "thesis-log-anomaly/docs/STAGE_9_7_READINESS.md",
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/RECOVERY_REPORT.md",
+      "thesis-log-anomaly/docs/LLM_VERIFICATION.md",
+      "tuanmartin-MeCoLog-8c446ac/README.md"
+    ],
+    "notes": ""
+  }
+]

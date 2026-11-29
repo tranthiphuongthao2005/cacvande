@@ -1,0 +1,16 @@
+flowchart TB
+  a["A. BGL → HDFS<br/>Single / LA-MP"]
+  b["B. LLM Single / Cross<br/>10 cặp development"]
+  c["C. Pipeline tự động<br/>5 trace lab live"]
+  ad["Frozen protocol + predictions CSV"]
+  bd["Snapshot + reference + prompt + output"]
+  cd["Plan + runtime receipt + results"]
+  metric["Metrics theo mẫu số riêng; không trộn offline / mock / live"]
+  report["Report assets + provenance + integrity + limitations"]
+  a --> ad
+  b --> bd
+  c --> cd
+  ad --> metric
+  bd --> metric
+  cd --> metric
+  metric --> report

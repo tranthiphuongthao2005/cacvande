@@ -39,6 +39,17 @@ def test_missing_configuration_blocks_provider(authorized, monkeypatch, missing)
         assert client.get("/ready").status_code == 503
 
 
+def test_bounded_workflow_authorization_keeps_expiry_gate(authorized, monkeypatch):
+    monkeypatch.delenv("LLM_GEMINI_FREE_TIER_CONFIRMED")
+    monkeypatch.setenv("LLM_GEMINI_WORKFLOW_ALLOWED", "1")
+    with TestClient(create_app()) as client:
+        ready = client.get("/ready").json()
+        assert ready["provider"] == "gemini" and ready["call_cap"] <= 2
+        monkeypatch.setenv("LLM_GEMINI_SMOKE_EXPIRES_UTC",
+                           (datetime.now(timezone.utc) - timedelta(minutes=1)).isoformat())
+        assert client.get("/ready").status_code == 503
+
+
 @pytest.fixture
 def offline_sdk(monkeypatch):
     from google import genai

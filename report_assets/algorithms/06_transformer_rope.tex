@@ -1,0 +1,11 @@
+\begin{algorithm}[htbp]
+\caption{Transformer và RoPE}\label{alg:transformer-rope}
+\begin{algorithmic}[1]
+\State RoPE tạo inverse frequencies theo base 10000 và vị trí sequence; head\_\allowbreak{}dim phải chẵn.
+\State rotate\_\allowbreak{}half chia đôi vector rồi ghép [-x2,x1]; Q và K xoay bằng cos/\allowbreak{}sin cache.
+\State Attention dùng softmax(QKᵀ/\allowbreak{}sqrt(head\_\allowbreak{}dim)); dropout rồi nhân V và out\_\allowbreak{}proj.
+\State Residual + LayerNorm; FFN Linear → GELU → Linear, dropout, residual + LayerNorm.
+\State Model.encode lặp layers và trả x[:,0,:].
+\end{algorithmic}
+\end{algorithm}
+% Sources: tuanmartin-MeCoLog-8c446ac/model.py:31-81 (RotaryEmbedding); tuanmartin-MeCoLog-8c446ac/model.py:21-28 (apply_rotary_pos_emb); tuanmartin-MeCoLog-8c446ac/model.py:120-204 (ParamAwareEncoderLayer); tuanmartin-MeCoLog-8c446ac/model.py:207-252 (Model)

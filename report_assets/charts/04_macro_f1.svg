@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170mm" height="113.90mm" viewBox="0 0 1000 670">
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="43" font-family="Arial, sans-serif" font-size="26" fill="#172B3A" text-anchor="start" font-weight="bold">Macro F1</text>
+<text x="50" y="79" font-family="Arial, sans-serif" font-size="18" fill="#526574" text-anchor="start">HDFS final; mean ± SD mẫu trên 20 seed support</text>
+<text x="95" y="139" font-family="Arial, sans-serif" font-size="19" fill="#172B3A" text-anchor="start">Giá trị chỉ số</text>
+<line x1="105" y1="530.0" x2="950" y2="530.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="536.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">0.00</text>
+<line x1="105" y1="460.0" x2="950" y2="460.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="466.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">0.20</text>
+<line x1="105" y1="390.0" x2="950" y2="390.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="396.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">0.40</text>
+<line x1="105" y1="320.0" x2="950" y2="320.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="326.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">0.60</text>
+<line x1="105" y1="250.0" x2="950" y2="250.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="256.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">0.80</text>
+<line x1="105" y1="180.0" x2="950" y2="180.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="186.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">1.00</text>
+<line x1="105" y1="180" x2="105" y2="530" stroke="#475569" stroke-width="1.7"/>
+<line x1="105" y1="530" x2="950" y2="530" stroke="#475569" stroke-width="1.7"/>
+<rect x="115" y="105" width="17" height="17" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1.4"/>
+<text x="141" y="120" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">Single-Prototype</text>
+<rect x="310" y="105" width="17" height="17" rx="0" fill="#16847C" stroke="#16847C" stroke-width="1.4"/>
+<text x="336" y="120" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">LA-MP</text>
+<rect x="457.75" y="279.6785974403539" width="64.5" height="250.32140255964612" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1"/>
+<line x1="490.0" y1="269.3511972363339" x2="490.0" y2="290.00599764437385" stroke="#253848" stroke-width="1.5"/>
+<line x1="482.0" y1="269.3511972363339" x2="498.0" y2="269.3511972363339" stroke="#475569" stroke-width="1.7"/>
+<line x1="482.0" y1="290.00599764437385" x2="498.0" y2="290.00599764437385" stroke="#475569" stroke-width="1.7"/>
+<text x="490.0" y="257.3511972363339" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">0.715</text>
+<rect x="532.75" y="265.19528090658656" width="64.5" height="264.80471909341344" rx="0" fill="#16847C" stroke="#16847C" stroke-width="1"/>
+<line x1="565.0" y1="224.76484447129974" x2="565.0" y2="305.6257173418733" stroke="#253848" stroke-width="1.5"/>
+<line x1="557.0" y1="224.76484447129974" x2="573.0" y2="224.76484447129974" stroke="#475569" stroke-width="1.7"/>
+<line x1="557.0" y1="305.6257173418733" x2="573.0" y2="305.6257173418733" stroke="#475569" stroke-width="1.7"/>
+<text x="565.0" y="212.76484447129974" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">0.757</text>
+<text x="527.5" y="558" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="middle">Macro F1</text>
+<text x="70" y="626.0" font-family="Arial, sans-serif" font-size="16" fill="#526574" text-anchor="start">Thanh sai số là SD (ddof=1), không phải khoảng tin cậy.</text>
+</svg>

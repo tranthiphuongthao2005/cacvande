@@ -1,0 +1,10 @@
+\begin{algorithm}[htbp]
+\caption{Gated Key Injection (GKI)}\label{alg:gki}
+\begin{algorithmic}[1]
+\State Tính q=q\_\allowbreak{}proj(src), k\_\allowbreak{}base=k\_\allowbreak{}proj(src), v=v\_\allowbreak{}proj(src).
+\State Tính p\_\allowbreak{}proj=LayerNorm(p\_\allowbreak{}proj(params)); gate=sigmoid(gate\_\allowbreak{}proj(params)).
+\State Cộng k=k\_\allowbreak{}base+gate*p\_\allowbreak{}proj.
+\State Chia heads và áp RoPE lên Q/\allowbreak{}K trước attention.
+\end{algorithmic}
+\end{algorithm}
+% Sources: tuanmartin-MeCoLog-8c446ac/model.py:120-204 (ParamAwareEncoderLayer)

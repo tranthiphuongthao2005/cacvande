@@ -1,0 +1,88 @@
+{
+  "title": "Quy trình thu thập log",
+  "chapter": 6,
+  "nodes": [
+    {
+      "id": "request",
+      "text": "HTTP request → W3C Trace Context",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "event",
+      "text": "telemetry.py: event_id + UTC + service + span/request ID",
+      "x": 50.0,
+      "y": 279,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "files",
+      "text": "Ứng dụng ghi JSONL file và stderr",
+      "x": 50.0,
+      "y": 433,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "beat",
+      "text": "Filebeat filestream + ndjson + allowlist",
+      "x": 50.0,
+      "y": 587,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "pipeline",
+      "text": "Ingest pipeline thesis-app-v1; event_id → document ID",
+      "x": 50.0,
+      "y": 741,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "es",
+      "text": "Index thesis-logs-*; retention / mapping; Kibana",
+      "x": 50.0,
+      "y": 895,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    }
+  ],
+  "edges": [
+    [
+      "request",
+      "event"
+    ],
+    [
+      "event",
+      "files"
+    ],
+    [
+      "files",
+      "beat"
+    ],
+    [
+      "beat",
+      "pipeline"
+    ],
+    [
+      "pipeline",
+      "es"
+    ]
+  ],
+  "note": "Không suy ra đầy đủ trace từ số log; parent span không nằm trong index ứng dụng.",
+  "sources": [
+    "thesis-log-anomaly/app/telemetry.py",
+    "thesis-log-anomaly/logging/filebeat.yml",
+    "thesis-log-anomaly/logging/bootstrap.py"
+  ]
+}

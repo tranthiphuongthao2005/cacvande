@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170mm" height="193.63mm" viewBox="0 0 1000 1139">
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="43" font-family="Arial, sans-serif" font-size="26" fill="#172B3A" text-anchor="start" font-weight="bold">D07  |  Length-Aware Multi-Prototype</text>
+<text x="50" y="79" font-family="Arial, sans-serif" font-size="18" fill="#526574" text-anchor="start">Kiến trúc / quy trình theo mã nguồn đã lưu</text>
+<line x1="500.0" y1="225" x2="500.0" y2="252.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="252.0" x2="191.33333333333334" y2="252.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="191.33333333333334" y1="252.0" x2="191.33333333333334" y2="276" stroke="#475569" stroke-width="1.7"/>
+<line x1="191.33333333333334" y1="276" x2="187.0185034858955" y2="268.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="191.33333333333334" y1="276" x2="195.64816318077118" y2="268.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="227" x2="500.0" y2="276" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="276" x2="495.6851701525622" y2="268.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="276" x2="504.3148298474378" y2="268.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="225" x2="500.0" y2="252.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="252.0" x2="808.6666666666667" y2="252.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="808.6666666666667" y1="252.0" x2="808.6666666666667" y2="276" stroke="#475569" stroke-width="1.7"/>
+<line x1="808.6666666666667" y1="276" x2="804.3518368192289" y2="268.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="808.6666666666667" y1="276" x2="812.9814965141046" y2="268.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="381" x2="500.0" y2="430" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="430" x2="495.6851701525622" y2="422.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="430" x2="504.3148298474378" y2="422.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="808.6666666666667" y1="379" x2="808.6666666666667" y2="406.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="808.6666666666667" y1="406.0" x2="500.0" y2="406.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="406.0" x2="500.0" y2="430" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="430" x2="495.6851701525622" y2="422.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="430" x2="504.3148298474378" y2="422.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="533" x2="500.0" y2="560.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="560.0" x2="268.5" y2="560.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="268.5" y1="560.0" x2="268.5" y2="584" stroke="#475569" stroke-width="1.7"/>
+<line x1="268.5" y1="584" x2="264.1851701525622" y2="576.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<line x1="268.5" y1="584" x2="272.8148298474378" y2="576.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<rect x="279.25" y="536.0" width="210" height="27" rx="0" fill="white" stroke="white" stroke-width="0.1"/>
+<text x="384.25" y="557.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">Có</text>
+<line x1="500.0" y1="533" x2="500.0" y2="560.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="560.0" x2="731.5" y2="560.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="731.5" y1="560.0" x2="731.5" y2="584" stroke="#475569" stroke-width="1.7"/>
+<line x1="731.5" y1="584" x2="727.1851701525621" y2="576.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<line x1="731.5" y1="584" x2="735.8148298474379" y2="576.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<rect x="510.75" y="536.0" width="210" height="27" rx="0" fill="white" stroke="white" stroke-width="0.1"/>
+<text x="615.75" y="557.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">Không</text>
+<line x1="268.5" y1="687" x2="268.5" y2="714.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="268.5" y1="714.0" x2="500.0" y2="714.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="714.0" x2="500.0" y2="738" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="738" x2="495.6851701525622" y2="730.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="738" x2="504.3148298474378" y2="730.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<line x1="731.5" y1="687" x2="731.5" y2="714.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="731.5" y1="714.0" x2="500.0" y2="714.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="714.0" x2="500.0" y2="738" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="738" x2="495.6851701525622" y2="730.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="738" x2="504.3148298474378" y2="730.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<line x1="191.33333333333334" y1="379" x2="191.33333333333334" y2="399" stroke="#475569" stroke-width="1.7"/>
+<line x1="191.33333333333334" y1="399" x2="25" y2="399" stroke="#475569" stroke-width="1.7"/>
+<line x1="25" y1="399" x2="25" y2="724" stroke="#475569" stroke-width="1.7"/>
+<line x1="25" y1="724" x2="500.0" y2="724" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="724" x2="500.0" y2="738" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="738" x2="495.6851701525622" y2="730.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="738" x2="504.3148298474378" y2="730.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="843" x2="500.0" y2="892" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="892" x2="495.6851701525622" y2="884.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="892" x2="504.3148298474378" y2="884.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<rect x="50.0" y="125" width="900.0" height="100" rx="9" fill="#E5F3EF" stroke="#16847C" stroke-width="1.7"/>
+<text x="500.0" y="181.5" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">Support: embedding + label + true length</text>
+<rect x="50.0" y="279" width="282.6666666666667" height="100" rx="9" fill="#E5F3EF" stroke="#16847C" stroke-width="1.7"/>
+<text x="191.33333333333334" y="335.5" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">Normal → centroid cN</text>
+<rect x="358.6666666666667" y="279" width="282.6666666666667" height="100" rx="9" fill="#E5F3EF" stroke="#16847C" stroke-width="1.7"/>
+<text x="500.0" y="335.5" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">Anomaly: length ≤ 4</text>
+<rect x="667.3333333333334" y="279" width="282.6666666666667" height="100" rx="9" fill="#E5F3EF" stroke="#16847C" stroke-width="1.7"/>
+<text x="808.6666666666667" y="335.5" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">Anomaly: length &gt; 4</text>
+<rect x="50.0" y="433" width="900.0" height="100" rx="9" fill="#E5F3EF" stroke="#16847C" stroke-width="1.7"/>
+<text x="500.0" y="489.5" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">Cả hai nhóm Anomaly có ít nhất 2 mẫu?</text>
+<rect x="50.0" y="587" width="437.0" height="100" rx="9" fill="#E5F3EF" stroke="#16847C" stroke-width="1.7"/>
+<text x="268.5" y="643.5" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">Có: centroid cA₁ và cA₂</text>
+<rect x="513.0" y="587" width="437.0" height="100" rx="9" fill="#E5F3EF" stroke="#16847C" stroke-width="1.7"/>
+<text x="731.5" y="643.5" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">Không: một centroid từ toàn bộ Anomaly</text>
+<rect x="50.0" y="741" width="900.0" height="100" rx="9" fill="#E5F3EF" stroke="#16847C" stroke-width="1.7"/>
+<text x="500.0" y="797.5" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">s = maxⱼ cosine(z, cAⱼ) − cosine(z, cN)</text>
+<rect x="50.0" y="895" width="900.0" height="100" rx="9" fill="#E5F3EF" stroke="#16847C" stroke-width="1.7"/>
+<text x="500.0" y="951.5" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">Ngưỡng 0; query không được route theo độ dài</text>
+<text x="50" y="1079.0" font-family="Arial, sans-serif" font-size="17" fill="#526574" text-anchor="start">Độ dài support quyết định phân nhóm; không thay encoder, checkpoint hoặc threshold.</text>
+</svg>

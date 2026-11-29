@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170mm" height="141.27mm" viewBox="0 0 1000 831">
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="43" font-family="Arial, sans-serif" font-size="26" fill="#172B3A" text-anchor="start" font-weight="bold">D27  |  Kiến trúc ba nhóm Benchmark</text>
+<text x="50" y="79" font-family="Arial, sans-serif" font-size="18" fill="#526574" text-anchor="start">Kiến trúc / quy trình theo mã nguồn đã lưu</text>
+<line x1="191.33333333333334" y1="227" x2="191.33333333333334" y2="276" stroke="#475569" stroke-width="1.7"/>
+<line x1="191.33333333333334" y1="276" x2="187.0185034858955" y2="268.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="191.33333333333334" y1="276" x2="195.64816318077118" y2="268.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="227" x2="500.0" y2="276" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="276" x2="495.6851701525622" y2="268.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="276" x2="504.3148298474378" y2="268.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="808.6666666666667" y1="227" x2="808.6666666666667" y2="276" stroke="#475569" stroke-width="1.7"/>
+<line x1="808.6666666666667" y1="276" x2="804.3518368192289" y2="268.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="808.6666666666667" y1="276" x2="812.9814965141046" y2="268.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="191.33333333333334" y1="379" x2="191.33333333333334" y2="406.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="191.33333333333334" y1="406.0" x2="500.0" y2="406.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="406.0" x2="500.0" y2="430" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="430" x2="495.6851701525622" y2="422.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="430" x2="504.3148298474378" y2="422.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="381" x2="500.0" y2="430" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="430" x2="495.6851701525622" y2="422.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="430" x2="504.3148298474378" y2="422.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="808.6666666666667" y1="379" x2="808.6666666666667" y2="406.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="808.6666666666667" y1="406.0" x2="500.0" y2="406.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="406.0" x2="500.0" y2="430" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="430" x2="495.6851701525622" y2="422.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="430" x2="504.3148298474378" y2="422.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="535" x2="500.0" y2="584" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="584" x2="495.6851701525622" y2="576.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="584" x2="504.3148298474378" y2="576.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<rect x="50.0" y="125" width="282.6666666666667" height="100" rx="9" fill="#E5F3EF" stroke="#16847C" stroke-width="1.7"/>
+<text x="191.33333333333334" y="169.0" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">A. BGL → HDFS</text>
+<text x="191.33333333333334" y="194.0" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">Single / LA-MP</text>
+<rect x="358.6666666666667" y="125" width="282.6666666666667" height="100" rx="9" fill="#FCF2DC" stroke="#B57B28" stroke-width="1.7"/>
+<text x="500.0" y="169.0" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">B. LLM Single / Cross</text>
+<text x="500.0" y="194.0" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">10 cặp development</text>
+<rect x="667.3333333333334" y="125" width="282.6666666666667" height="100" rx="9" fill="#FCF2DC" stroke="#B57B28" stroke-width="1.7"/>
+<text x="808.6666666666667" y="169.0" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">C. Pipeline tự động</text>
+<text x="808.6666666666667" y="194.0" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">5 trace lab live</text>
+<rect x="50.0" y="279" width="282.6666666666667" height="100" rx="9" fill="#E5F3EF" stroke="#16847C" stroke-width="1.7"/>
+<text x="191.33333333333334" y="323.0" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">Frozen protocol + predictions</text>
+<text x="191.33333333333334" y="348.0" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">CSV</text>
+<rect x="358.6666666666667" y="279" width="282.6666666666667" height="100" rx="9" fill="#FCF2DC" stroke="#B57B28" stroke-width="1.7"/>
+<text x="500.0" y="323.0" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">Snapshot + reference +</text>
+<text x="500.0" y="348.0" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">prompt + output</text>
+<rect x="667.3333333333334" y="279" width="282.6666666666667" height="100" rx="9" fill="#FCF2DC" stroke="#B57B28" stroke-width="1.7"/>
+<text x="808.6666666666667" y="323.0" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">Plan + runtime receipt +</text>
+<text x="808.6666666666667" y="348.0" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">results</text>
+<rect x="50.0" y="433" width="900.0" height="100" rx="9" fill="#FCF2DC" stroke="#B57B28" stroke-width="1.7"/>
+<text x="500.0" y="489.5" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">Metrics theo mẫu số riêng; không trộn offline / mock / live</text>
+<rect x="50.0" y="587" width="900.0" height="100" rx="9" fill="#FCF2DC" stroke="#B57B28" stroke-width="1.7"/>
+<text x="500.0" y="643.5" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">Report assets + provenance + integrity + limitations</text>
+<text x="50" y="771.0" font-family="Arial, sans-serif" font-size="17" fill="#526574" text-anchor="start">A là locked final recovery; B không phải blind benchmark; C là local evaluation mẫu nhỏ.</text>
+</svg>

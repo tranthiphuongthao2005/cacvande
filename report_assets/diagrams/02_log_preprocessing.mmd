@@ -1,0 +1,17 @@
+flowchart TB
+  input["Raw log + label sidecar"]
+  sessions["BGL: window 20 / stride 20<br/>HDFS: session theo BlockId"]
+  split["Tách train / test; kiểm tra overlap"]
+  drain["Fit Drain trên training; transform với cây đã freeze"]
+  templates["Template → SBERT 768D"]
+  params["Tham số → key / type / char / signed log1p"]
+  arrays["Pad / truncate; NPZ x, y, p_key, p_type, p_val, p_num"]
+  manifest["Manifest: lineage, vocabulary, class counts, SHA-256"]
+  input --> sessions
+  sessions --> split
+  split --> drain
+  drain --> templates
+  drain --> params
+  templates --> arrays
+  params --> arrays
+  arrays --> manifest

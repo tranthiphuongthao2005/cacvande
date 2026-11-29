@@ -1,0 +1,38 @@
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.1500\linewidth}>{\RaggedRight\arraybackslash}p{0.1500\linewidth}>{\RaggedRight\arraybackslash}p{0.1500\linewidth}>{\RaggedRight\arraybackslash}p{0.1500\linewidth}>{\RaggedRight\arraybackslash}p{0.1500\linewidth}>{\RaggedRight\arraybackslash}p{0.1500\linewidth}}
+\caption{Tổng hợp trạng thái triển khai}\label{tab:implementation-status}\\
+\toprule
+Thành phần & Nguồn đóng góp & Triển khai & Offline/\allowbreak{}mock & Live/\allowbreak{}xác minh & Nguồn \\
+\midrule
+\endfirsthead
+\toprule
+Thành phần & Nguồn đóng góp & Triển khai & Offline/\allowbreak{}mock & Live/\allowbreak{}xác minh & Nguồn \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+MeCoLog Encoder/\allowbreak{}GKI/\allowbreak{}RoPE/\allowbreak{}APCL & Kế thừa & IMPLEMENTED & OFFLINE\_\allowbreak{}SAVED & NOT\_\allowbreak{}TESTED\_\allowbreak{}LIVE trên Microservices & tuanmartin-MeCoLog-8c446ac/\allowbreak{}model.py; tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}baseline100\_\allowbreak{}seed123/\allowbreak{}training\_\allowbreak{}audit.json \\
+LA-MP & Cải tiến & IMPLEMENTED & OFFLINE\_\allowbreak{}LOCKED\_\allowbreak{}FINAL\_\allowbreak{}RECOVERY & NOT\_\allowbreak{}READY\_\allowbreak{}FOR\_\allowbreak{}SCORING trên Microservices & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}pre\_\allowbreak{}final\_\allowbreak{}audit.py; tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}final\_\allowbreak{}recovery\_\allowbreak{}seed123/\allowbreak{}final\_\allowbreak{}predictions.csv \\
+User/\allowbreak{}Product/\allowbreak{}Order + PostgreSQL & Xây dựng mới & IMPLEMENTED & UNIT + INTEGRATION\_\allowbreak{}SAVED & LIVE\_\allowbreak{}SAVED & thesis-log-anomaly/\allowbreak{}docs/\allowbreak{}VERIFICATION.md \\
+ELK + Kibana & Xây dựng mới & IMPLEMENTED & CONFIG + SAVED\_\allowbreak{}VERIFICATION & LIVE\_\allowbreak{}SAVED & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}elk\_\allowbreak{}verification.json \\
+Rule R01–R08 & Xây dựng mới & IMPLEMENTED & UNIT/\allowbreak{}MOCK\_\allowbreak{}SAVED & LIVE\_\allowbreak{}SAVED: 5 trace & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}pipeline\_\allowbreak{}evaluation\_\allowbreak{}001/\allowbreak{}summary.json \\
+Hybrid AUTO /\allowbreak{} RULE\_\allowbreak{}BASED & Xây dựng mới & IMPLEMENTED & UNIT/\allowbreak{}MOCK\_\allowbreak{}MODEL\_\allowbreak{}READY\_\allowbreak{}SAVED & LIVE\_\allowbreak{}SAVED: fallback DOMAIN\_\allowbreak{}NOT\_\allowbreak{}VALIDATED & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}hybrid\_\allowbreak{}detection.py; thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}pipeline\_\allowbreak{}runtime\_\allowbreak{}001.json \\
+Hybrid MECOLOG\_\allowbreak{}ONLY & Xây dựng mới & IMPLEMENTED\_\allowbreak{}GATE & MOCK\_\allowbreak{}ROUTING\_\allowbreak{}SAVED & 503 NOT\_\allowbreak{}READY\_\allowbreak{}FOR\_\allowbreak{}SCORING & thesis-log-anomaly/\allowbreak{}docs/\allowbreak{}STAGE\_\allowbreak{}9\_\allowbreak{}2\_\allowbreak{}HYBRID\_\allowbreak{}DETECTION\_\allowbreak{}ROUTER.md \\
+Monitoring Worker & Xây dựng mới & IMPLEMENTED & OFFLINE/\allowbreak{}MOCK\_\allowbreak{}SAVED & LIVE\_\allowbreak{}SAVED + replay/\allowbreak{}restart & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}pipeline\_\allowbreak{}evaluation\_\allowbreak{}001/\allowbreak{}results.json \\
+Context Retrieval/\allowbreak{}Integration & Xây dựng mới & IMPLEMENTED & OFFLINE/\allowbreak{}MOCK\_\allowbreak{}SAVED & LIVE\_\allowbreak{}SAVED; completeness PARTIAL/\allowbreak{}UNKNOWN & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}context\_\allowbreak{}integration\_\allowbreak{}models.py; thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}context\_\allowbreak{}verification.json \\
+LLM mock & Xây dựng mới & IMPLEMENTED & MOCK\_\allowbreak{}PROVIDER; HTTP local & LIVE\_\allowbreak{}LOCAL\_\allowbreak{}WITH\_\allowbreak{}MOCK, không phải real LLM & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}llm\_\allowbreak{}mock\_\allowbreak{}verification.json \\
+Gemini LLM & Xây dựng mới & IMPLEMENTED & 20 development outputs + 4 pipeline reports & LIVE\_\allowbreak{}SAVED; causal quality UNVERIFIED & thesis-log-anomaly/\allowbreak{}docs/\allowbreak{}BENCHMARK\_\allowbreak{}7A8R\_\allowbreak{}V4\_\allowbreak{}DEVELOPMENT\_\allowbreak{}RESULTS.md; thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}pipeline\_\allowbreak{}evaluation\_\allowbreak{}001/\allowbreak{}summary.json \\
+OpenAI adapter & Xây dựng mới & IMPLEMENTED & SDK\_\allowbreak{}FIXTURE\_\allowbreak{}SAVED & NOT\_\allowbreak{}TESTED\_\allowbreak{}LIVE & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}llm\_\allowbreak{}provider.py; thesis-log-anomaly/\allowbreak{}docs/\allowbreak{}LLM\_\allowbreak{}VERIFICATION.md \\
+Evidence Validation & Xây dựng mới & IMPLEMENTED & FACT/\allowbreak{}SCHEMA\_\allowbreak{}SAVED & LIVE\_\allowbreak{}SAVED; semantic claim review missing & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}llm\_\allowbreak{}analysis.py \\
+n8n + Dispatcher & Xây dựng mới & IMPLEMENTED & STUB/\allowbreak{}LOCAL\_\allowbreak{}MOCK\_\allowbreak{}SAVED & LIVE\_\allowbreak{}SAVED; execution 25–28 & thesis-log-anomaly/\allowbreak{}workflows/\allowbreak{}detection-gemini-incident.json; thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}pipeline\_\allowbreak{}evaluation\_\allowbreak{}001/\allowbreak{}summary.json \\
+Incident/\allowbreak{}Dashboard & Xây dựng mới & IMPLEMENTED & UNIT/\allowbreak{}INTEGRATION\_\allowbreak{}SAVED & LIVE\_\allowbreak{}SAVED; 4 automatic incidents & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}store.py; thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}pipeline\_\allowbreak{}evaluation\_\allowbreak{}001/\allowbreak{}summary.json \\
+LLM benchmark formal & Xây dựng mới & PREPARED\_\allowbreak{}NOT\_\allowbreak{}FORMALLY\_\allowbreak{}LOCKED & FROZEN\_\allowbreak{}EXPLORATORY; DERIVED\_\allowbreak{}UNVERIFIED & BLOCKED\_\allowbreak{}PROTOCOL\_\allowbreak{}MISMATCH & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}benchmark\_\allowbreak{}7a8/\allowbreak{}benchmark\_\allowbreak{}lock\_\allowbreak{}readiness.json \\
+Stage 9.7 isolated full campaign & Xây dựng mới & PREPARATION\_\allowbreak{}ONLY & 303 PASS /\allowbreak{} 10 SKIP documented & NOT\_\allowbreak{}TESTED\_\allowbreak{}LIVE theo campaign cũ & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}system\_\allowbreak{}e2e\_\allowbreak{}9\_\allowbreak{}7/\allowbreak{}limitations.json \\
+Local automatic pipeline evaluation & Xây dựng mới & EXECUTED\_\allowbreak{}SAVED & 5 business cases + replay/\allowbreak{}restart & LIVE\_\allowbreak{}SAVED; scope riêng Stage 9.7 & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}pipeline\_\allowbreak{}evaluation\_\allowbreak{}001/\allowbreak{}summary.json \\
+\end{longtable}
+\endgroup
+% LIVE_SAVED là bằng chứng quá khứ trong workspace; không xác nhận hệ thống đang chạy ở thời điểm tạo tài nguyên.
+% Sources: thesis-log-anomaly/docs/PROJECT_PROGRESS.md; thesis-log-anomaly/app/hybrid_detection.py; thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json

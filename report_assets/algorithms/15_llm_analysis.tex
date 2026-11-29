@@ -1,0 +1,11 @@
+\begin{algorithm}[htbp]
+\caption{LLM Analysis}\label{alg:llm-analysis}
+\begin{algorithmic}[1]
+\State prepare validate trace/\allowbreak{}scope/\allowbreak{}event IDs/\allowbreak{}timestamps/\allowbreak{}completeness; tạo JSON evidence theo allowlist và byte budget.
+\State Provider gửi PROMPT riêng khỏi evidence; Gemini JSON schema, candidate\_\allowbreak{}count1, thinkingMINIMAL, không auto function call.
+\State validate\_\allowbreak{}model kiểm strict schema và fact references; rejected output không được lưu như thành công.
+\State Tạo analysis metadata gồm model/\allowbreak{}prompt/\allowbreak{}config, input/\allowbreak{}omitted IDs, processing time và token usage.
+\State Trace API lưu bounded memory; package adapter dùng durable workflow result và generation budget riêng.
+\end{algorithmic}
+\end{algorithm}
+% Sources: thesis-log-anomaly/app/llm_analysis.py:121-157 (prepare); thesis-log-anomaly/app/llm_provider.py:104-218 (GeminiProvider); thesis-log-anomaly/app/gemini_package_api.py:45-84 (create_gemini_app)

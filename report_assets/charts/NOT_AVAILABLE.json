@@ -1,0 +1,32 @@
+[
+  {
+    "requested": "Root Cause Accuracy LLM Single/Cross",
+    "status": "NOT_AVAILABLE",
+    "reason": "Reference labels DERIVED_UNVERIFIED; chưa có independent review/scoring."
+  },
+  {
+    "requested": "Evidence Support Rate",
+    "status": "NOT_AVAILABLE",
+    "reason": "Chưa có claim-level human scoring."
+  },
+  {
+    "requested": "Unsupported Claim Rate",
+    "status": "NOT_AVAILABLE",
+    "reason": "Chưa có claim-level human scoring."
+  },
+  {
+    "requested": "Chi phí LLM thực trả",
+    "status": "NOT_AVAILABLE",
+    "reason": "estimated_cost=null; thiếu billing receipt/pricing snapshot cho mọi attempt."
+  },
+  {
+    "requested": "Stage 9.7 campaign đầy đủ",
+    "status": "NOT_TESTED_LIVE",
+    "reason": "Campaign cũ PREPARATION_ONLY; đợt pipeline_evaluation_001 là campaign riêng."
+  },
+  {
+    "requested": "ROC curve từ AUC tổng hợp",
+    "status": "NOT_GENERATED",
+    "reason": "Không suy ROC curve từ một AUC; C05 chỉ vẽ AUC/AP."
+  }
+]

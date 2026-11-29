@@ -1,0 +1,11 @@
+\begin{algorithm}[htbp]
+\caption{Drain và DrainAdapter}\label{alg:drain}
+\begin{algorithmic}[1]
+\State Parse header bằng regex của domain và lấy Content; sai format hoặc Content rỗng thì dừng.
+\State Mask explicit assignments, token có kiểu và regex domain; tokenize.
+\State Fit: treeSearch; nếu chưa match thì tạo Logcluster và thêm prefix tree; nếu match thì getTemplate merge wildcard.
+\State Transform: dùng training cluster hoặc treeSearch trên cây freeze; không cập nhật tree.
+\State Nếu không match: dùng chuỗi tokens làm fallback template; extract parameters từ Content/\allowbreak{}template.
+\end{algorithmic}
+\end{algorithm}
+% Sources: tuanmartin-MeCoLog-8c446ac/preprocess/parsing.py:39-99 (DrainAdapter); tuanmartin-MeCoLog-8c446ac/Drain.py:32-350 (LogParser)

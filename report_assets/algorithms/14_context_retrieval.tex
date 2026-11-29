@@ -1,0 +1,12 @@
+\begin{algorithm}[htbp]
+\caption{Context Retrieval}\label{alg:context-retrieval}
+\begin{algorithmic}[1]
+\State ContextStore dùng term trace\_\allowbreak{}id và optional term service; PIT/\allowbreak{}search\_\allowbreak{}after theo timestamp,event\_\allowbreak{}id,shard\_\allowbreak{}doc.
+\State Đọc tối đa513hit để trả tối đa512rawdocuments và phát hiện truncation; project trường công khai.
+\State build\_\allowbreak{}context kiểm event contract/\allowbreak{}IDs; dedup; loại conflict; sort timestamp+event\_\allowbreak{}id; lập timeline.
+\State Dependency chỉ là caller failure\_\allowbreak{}reported có event evidence, không suy parent-child từ timestamp.
+\State Completeness COMPLETE chỉ khi trusted proof/\allowbreak{}watermark đủ và không damaged; Single thêm scope warning.
+\State Context Integration reconcile evidence IDs; canonical/\allowbreak{}hash package; đánh dấu ready/\allowbreak{}more evidence/\allowbreak{}review.
+\end{algorithmic}
+\end{algorithm}
+% Sources: thesis-log-anomaly/app/incident_context.py:63-151 (build_context); thesis-log-anomaly/app/context_store.py:28-103 (ContextStore); thesis-log-anomaly/app/context_integration_models.py:198-241 (build_package)

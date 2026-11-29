@@ -1,0 +1,88 @@
+{
+  "title": "Kiến trúc trước và sau mở rộng",
+  "chapter": 5,
+  "nodes": [
+    {
+      "id": "before",
+      "text": "Trước: raw log → MeCoLog offline → metrics",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "method",
+      "text": "Cải tiến: LA-MP trên inference đã khóa",
+      "x": 50.0,
+      "y": 279,
+      "width": 900.0,
+      "height": 100,
+      "color": 1
+    },
+    {
+      "id": "after",
+      "text": "Sau: User / Product / Order → Filebeat → Elasticsearch",
+      "x": 50.0,
+      "y": 433,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "router",
+      "text": "Monitoring → Hybrid AUTO → Rule-based fallback",
+      "x": 50.0,
+      "y": 587,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "analysis",
+      "text": "Context Package → n8n → Gemini + validation",
+      "x": 50.0,
+      "y": 741,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "incident",
+      "text": "Incident Management → read projection → dashboard",
+      "x": 50.0,
+      "y": 895,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    }
+  ],
+  "edges": [
+    [
+      "before",
+      "method"
+    ],
+    [
+      "method",
+      "after"
+    ],
+    [
+      "after",
+      "router"
+    ],
+    [
+      "router",
+      "analysis"
+    ],
+    [
+      "analysis",
+      "incident"
+    ]
+  ],
+  "note": "Đây là quan hệ phát triển hệ thống, không phải pipeline online chạy LA-MP.",
+  "sources": [
+    "thesis-log-anomaly/docs/MECOLOG_HANDOFF.md",
+    "thesis-log-anomaly/app/hybrid_detection.py",
+    "thesis-log-anomaly/docs/AUTOMATIC_PIPELINE_EVALUATION.md"
+  ]
+}

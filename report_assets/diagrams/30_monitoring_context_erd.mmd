@@ -1,0 +1,34 @@
+erDiagram
+  traces {
+    text PK_trace_id
+    text version__status__window_start
+    text token__claimed_version__lease_until
+  }
+  observed {
+    text PK_event_id__FK_trace_id___traces
+    text payload__event_time__conflicted
+  }
+  results {
+    text PK_idempotency_key__FK_trace_id
+    text UNIQUE_trace_id__trace_version_
+    text document__detected_at
+  }
+  context_jobs {
+    text PK_event_id__trace_id__trace_version
+    text UNIQUE_trace_id__trace_version_
+    text state__attempts__token__lease_until
+  }
+  context_packages {
+    text PK_package_id__UNIQUE_event_id
+    text FK_event_id___context_jobs
+    text trace_id__trace_version__document
+  }
+  context_attempts {
+    text PK_id__FK_event_id___context_jobs
+    text attempted_at__attempt__code
+    text retrieval_ms__processing_ms
+  }
+  traces ||--o{ observed : "trace_id FK"
+  traces ||--o{ results : "trace_id FK"
+  context_jobs ||--o{ context_packages : "event_id FK"
+  context_jobs ||--o{ context_attempts : "event_id FK"

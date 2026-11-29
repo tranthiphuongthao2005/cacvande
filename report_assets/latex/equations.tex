@@ -1,0 +1,48 @@
+% Các công thức đối chiếu trực tiếp mã; compile XeLaTeX.
+% model.py / preprocess/parameters.py
+\begin{equation}\label{eq:parameter-number}
+g(v)=\operatorname{sign}(v)\log(1+|v|).
+\end{equation}
+\begin{equation}\label{eq:gki}
+K=W_Kx+b_K+\sigma(W_gp+b_g)\odot\operatorname{LN}(W_pp+b_p).
+\end{equation}
+\begin{equation}\label{eq:rope}
+R_t(q)=q\odot\cos\phi_t+\operatorname{rotateHalf}(q)\odot\sin\phi_t,
+\quad \phi_{t,j}=t\,10000^{-2j/d_h}.
+\end{equation}
+% losses.py:asymmetric_prototype_contrastive_loss
+\begin{equation}\label{eq:apcl}
+\begin{aligned}
+a_q&=z_q^\top c_N,\quad b_q=z_q^\top c_A,\\
+\delta_q&=\lambda\mathbf1_{\{y_q=1\}}\max(0,a_q),\\
+\mathcal L&=-\frac1{|Q|}\sum_{q\in Q}\Bigg[
+\frac{\mathbf1_{\{y_q=0\}}a_q+\mathbf1_{\{y_q=1\}}b_q}{\tau}\\
+&\hspace{28mm}-\log\!\left(e^{(a_q+\delta_q)/\tau}+e^{b_q/\tau}\right)\Bigg].
+\end{aligned}
+\end{equation}
+% real_smoke_cpu/pre_final_audit.py:unit_mean / anomaly_partition / score
+\begin{equation}\label{eq:centroid}
+z_i=\frac{f_\theta(x_i,p_i)}{\|f_\theta(x_i,p_i)\|_2},\qquad
+c(S)=\frac{|S|^{-1}\sum_{i\in S}z_i}{\left\||S|^{-1}\sum_{i\in S}z_i\right\|_2}.
+\end{equation}
+\begin{equation}\label{eq:prototype-score}
+s_{\mathrm{single}}(z)=z^\top c(A)-z^\top c(N),\quad\widehat y=\mathbf1_{\{s>0\}}.
+\end{equation}
+\begin{equation}\label{eq:lamp-partition}
+\begin{aligned}
+A_s&=\{i\in A:\ell_i\le4\},\quad A_l=\{i\in A:\ell_i>4\},\\
+\mathcal G&=\begin{cases}\{A_s,A_l\},&\min(|A_s|,|A_l|)\ge2,\\\{A\},&\text{ngược lại.}\end{cases}
+\end{aligned}
+\end{equation}
+\begin{equation}\label{eq:lamp-score}
+s_{\mathrm{LA\text{-}MP}}(z)=\max_{G\in\mathcal G}z^\top c(G)-z^\top c(N).
+\end{equation}
+% Context integration models: canonical/digest
+\begin{equation}\label{eq:context-hash}
+h=\operatorname{SHA256}\bigl(\operatorname{CanonicalJSON}(\text{context payload})\bigr).
+\end{equation}
+% Saved binary metrics, positive class=Anomaly. Zero division follows source convention.
+\begin{equation}\label{eq:precision}P=\frac{TP}{TP+FP}.\end{equation}
+\begin{equation}\label{eq:recall}R=\frac{TP}{TP+FN}.\end{equation}
+\begin{equation}\label{eq:f1}F_1=\frac{2TP}{2TP+FP+FN}.\end{equation}
+\begin{equation}\label{eq:fpr}\operatorname{FPR}=\frac{FP}{FP+TN}.\end{equation}

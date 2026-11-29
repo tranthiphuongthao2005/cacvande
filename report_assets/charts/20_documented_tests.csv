@@ -1,0 +1,4 @@
+﻿suite,pass,skip,source
+Stage 9.6,284,10,thesis-log-anomaly/docs/STAGE_9_6_INCIDENT_MANAGEMENT.md
+Stage 9.7 offline,303,10,thesis-log-anomaly/docs/STAGE_9_7_READINESS.md
+Pipeline regression,247,NOT_REPORTED,thesis-log-anomaly/docs/AUTOMATIC_PIPELINE_EVALUATION.md

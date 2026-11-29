@@ -1,0 +1,5 @@
+﻿method,metric,n_seeds,mean,std_ddof1,source
+single,roc_auc,20,0.6103875000000001,0.0279431748328074,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+single,average_precision,20,0.7478744868732166,0.01547300283829365,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+length_two,roc_auc,20,0.9116200000000001,0.04438391837733928,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+length_two,average_precision,20,0.9362570060069375,0.029333759934041432,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv

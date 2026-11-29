@@ -1,0 +1,55 @@
+{
+  "business_denominator": 5,
+  "cases": [
+    {
+      "detection": "NO_ANOMALY_DETECTED",
+      "http_status": 201,
+      "scenario": "normal"
+    },
+    {
+      "detection": "ANOMALY",
+      "http_status": 500,
+      "scenario": "processing"
+    },
+    {
+      "detection": "ANOMALY",
+      "http_status": 503,
+      "scenario": "database"
+    },
+    {
+      "detection": "ANOMALY",
+      "http_status": 504,
+      "scenario": "timeout"
+    },
+    {
+      "detection": "ANOMALY",
+      "http_status": 502,
+      "scenario": "cascade"
+    }
+  ],
+  "created_at": "2026-11-29T11:15:03.321341+00:00",
+  "criteria": [
+    "HTTP matches scenario",
+    "AUTO detection agrees with RULE_BASED on the same trace",
+    "normal has no incident and no generation",
+    "fault context reconciles detection evidence",
+    "n8n execution reference recorded",
+    "Gemini report validates or failure remains explicit",
+    "incident and dashboard agree",
+    "replay does not generate again",
+    "restart preserves state"
+  ],
+  "fault_denominator": 4,
+  "generation_budget": 6,
+  "independent_rca_review": false,
+  "latency_scope": "first indexed detection and managed incident observation includes polling delay",
+  "purpose": "LOCAL_AUTOMATIC_PIPELINE_EVALUATION",
+  "source_sha256": {
+    "app/gemini_package_api.py": "ae5f30b56d1b3511cb23d5694391c042ff273226e5e0242629bed0ed8be5162c",
+    "app/incident_store.py": "818181d3864d431e01cf5a85f12fe189708f918c90728ced804d96c8acf5ed04",
+    "app/workflow_gemini.py": "e5194c48a32d0757109070a9e9d74e87d672ba35de6dbaf5a3bdd5c52a717d8e",
+    "app/workflow_models.py": "a937a8e8510a1d37025814a29e5880fa4792cd6f68ad4a4783ad3afe9b6c5251",
+    "compose.pipeline-gemini.yaml": "bfe71aa0b2d706ef622973df6f66bb7486881e8e9d19bbd7a4b9edee81ff3329",
+    "workflows/detection-gemini-incident.json": "043ddfa1270342fdf1b4898eb231ec90e5aaffc49a9e537ea61e8f42631ee923"
+  }
+}

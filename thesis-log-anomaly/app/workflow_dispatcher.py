@@ -14,7 +14,7 @@ from app.context_integration_models import canonical
 from app.context_integration_store import ContextPackageStore
 from app.monitoring_worker import report
 from app.workflow_config import WEBHOOK_PATH, Settings
-from app.workflow_models import AnalysisResult, validate_result, verify_request
+from app.workflow_models import parse_result, validate_result, verify_request
 from app.workflow_store import Store
 
 
@@ -45,7 +45,8 @@ class Client:
         try:
             async with asyncio.timeout(self.settings.timeout_seconds):
                 async with self.client.stream(
-                    "POST", WEBHOOK_PATH, content=payload,
+                    "POST", "/webhook/detection-gemini-incident" if self.settings.analysis_provider == "gemini" else WEBHOOK_PATH,
+                    content=payload,
                     headers={"Authorization": f"Bearer {self.settings.secret()}", "Content-Type": "application/json"},
                 ) as response:
                     status = response.status_code
@@ -60,7 +61,7 @@ class Client:
                         if len(received) + len(chunk) > self.settings.max_payload_bytes:
                             return Outcome("OUTCOME_UNKNOWN", "WEBHOOK_RESPONSE_TOO_LARGE")
                         received.extend(chunk)
-            result = AnalysisResult.model_validate_json(received)
+            result = parse_result(received)
             validate_result(envelope, result)
             # Only the adapter transaction can commit COMPLETED.
             return Outcome("OUTCOME_UNKNOWN", "WEBHOOK_RESULT_NOT_COMMITTED")

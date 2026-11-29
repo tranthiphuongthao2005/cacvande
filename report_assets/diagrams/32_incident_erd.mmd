@@ -1,0 +1,33 @@
+erDiagram
+  managed_incidents {
+    text PK_id__UNIQUE_correlation
+    text UNIQUE_namespace__trace_id_
+    text trace_version__phase_rank__document
+  }
+  incident_revisions {
+    text FK_incident_id___managed_incidents
+    text PK_incident_id__kind__source_id_
+    text trace_version__payload_sha256
+  }
+  incident_timeline {
+    text PK_id__FK_incident_id
+    text UNIQUE_incident_id__event_key_
+    text event__occurred_at__source
+  }
+  incident_status_history {
+    text PK_id__incident_id_logical_reference
+    text previous_status__new_status
+    text actor_id__reason__changed_at
+    text Kh_ng_khai_b_o_FK_trong_SQL
+  }
+  incident_receipts {
+    text PK_source_id__outbox_id_
+    text incident_id_logical__outcome
+    text processed_at__latency_ms
+  }
+  incident_metrics {
+    text PK_name
+    text value_INTEGER_NOT_NULL
+  }
+  managed_incidents ||--o{ incident_revisions : "incident_id FK"
+  managed_incidents ||--o{ incident_timeline : "incident_id FK"

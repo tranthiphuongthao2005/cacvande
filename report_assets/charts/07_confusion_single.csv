@@ -1,0 +1,5 @@
+﻿method,true_label,predicted_label,mean_count_per_seed,source
+single,Normal,Normal,97.35,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+single,Normal,Anomaly,2.65,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+single,Anomaly,Normal,51.0,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+single,Anomaly,Anomaly,49.0,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv

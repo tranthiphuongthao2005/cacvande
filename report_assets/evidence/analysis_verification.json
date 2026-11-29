@@ -1,0 +1,45 @@
+{
+  "final_rows": 8000,
+  "final_runs": 40,
+  "recomputed_runs": 40,
+  "metric_mismatches": [],
+  "llm_slots": 20,
+  "llm_modes": [
+    {
+      "mode": "single_service",
+      "n": 10,
+      "valid_outputs": 10,
+      "analyzed": 2,
+      "insufficient": 8,
+      "median_final_attempt_ms": 3212.5725,
+      "input_tokens": 7656,
+      "output_tokens": 7270,
+      "scope": "DEVELOPMENT_RERUN_NOT_BLIND_BENCHMARK"
+    },
+    {
+      "mode": "cross_service",
+      "n": 10,
+      "valid_outputs": 10,
+      "analyzed": 6,
+      "insufficient": 4,
+      "median_final_attempt_ms": 3681.4210000000003,
+      "input_tokens": 10152,
+      "output_tokens": 9256,
+      "scope": "DEVELOPMENT_RERUN_NOT_BLIND_BENCHMARK"
+    }
+  ],
+  "integrity_status_counts": {
+    "PASS": 2443,
+    "MISMATCH": 16
+  },
+  "status": "PASS_SAVED_METRICS",
+  "not_executed": [
+    "model loading",
+    "model forward",
+    "HDFS final evaluation",
+    "training",
+    "Docker",
+    "external APIs",
+    "system tests"
+  ]
+}

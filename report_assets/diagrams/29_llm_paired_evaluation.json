@@ -1,0 +1,100 @@
+{
+  "title": "Đánh giá LLM Single-service / Cross-service",
+  "chapter": 7,
+  "nodes": [
+    {
+      "id": "pair",
+      "text": "Cùng case / trace → Single và Cross snapshots",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "prompt",
+      "text": "Cùng prompt v4 + model + cấu hình 1200 output token",
+      "x": 50.0,
+      "y": 279,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "generate",
+      "text": "20 slot đã lưu; 25 attempts, 5 retries",
+      "x": 50.0,
+      "y": 433,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "validate",
+      "text": "Schema + evidence facts; VALID_OUTPUT ≠ RCA đúng",
+      "x": 50.0,
+      "y": 587,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "review",
+      "text": "Review độc lập mechanism / root service / claim support",
+      "x": 50.0,
+      "y": 741,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "score",
+      "text": "Primary: paired exact RCA trên eligible fault pairs\nSensitivity: exact / 8 fault planned",
+      "x": 50.0,
+      "y": 895,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "report",
+      "text": "Coverage + abstention + provider failures + latency / tokens",
+      "x": 50.0,
+      "y": 1049,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    }
+  ],
+  "edges": [
+    [
+      "pair",
+      "prompt"
+    ],
+    [
+      "prompt",
+      "generate"
+    ],
+    [
+      "generate",
+      "validate"
+    ],
+    [
+      "validate",
+      "review"
+    ],
+    [
+      "review",
+      "score"
+    ],
+    [
+      "score",
+      "report"
+    ]
+  ],
+  "note": "Bước review/scoring độc lập chưa hoàn tất. Không vẽ accuracy, Evidence Support Rate hay Unsupported Claim Rate giả.",
+  "sources": [
+    "thesis-log-anomaly/docs/BENCHMARK_7A8R_SCORING_PROTOCOL.md",
+    "thesis-log-anomaly/docs/BENCHMARK_7A8R_V4_DEVELOPMENT_RESULTS.md"
+  ]
+}

@@ -1,0 +1,4 @@
+﻿pool,normal,anomaly,source
+development,0,2,thesis-log-anomaly/experiments/micro_compatibility_seed123.json
+evaluation,0,8,thesis-log-anomaly/experiments/micro_compatibility_seed123.json
+support,2,2,thesis-log-anomaly/experiments/micro_compatibility_seed123.json

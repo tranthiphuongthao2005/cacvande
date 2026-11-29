@@ -11,6 +11,7 @@ class Settings(StrictRecord):
     model_config = ConfigDict(hide_input_in_errors=True)
 
     management_enabled: bool = False
+    dashboard_projection_enabled: bool = False
     handoff_enabled: bool = False
     storage_path: str = Field(default="incidents.sqlite", min_length=1)
     source_storage_path: str | None = None

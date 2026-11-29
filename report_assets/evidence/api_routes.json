@@ -1,0 +1,354 @@
+[
+  {
+    "path": "thesis-log-anomaly/app/api.py",
+    "function": "health",
+    "line": 175,
+    "method": "GET",
+    "route": "/health",
+    "decorator": "app.get('/health')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/api.py",
+    "function": "ready",
+    "line": 179,
+    "method": "GET",
+    "route": "/ready",
+    "decorator": "app.get('/ready')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/api.py",
+    "function": "create",
+    "line": 228,
+    "method": "POST",
+    "route": "app.post(f'/{resource}', status_code=201, response_model=output)",
+    "decorator": "app.post(f'/{resource}', status_code=201, response_model=output)"
+  },
+  {
+    "path": "thesis-log-anomaly/app/api.py",
+    "function": "list_records",
+    "line": 233,
+    "method": "GET",
+    "route": "app.get(f'/{resource}', response_model=list[output])",
+    "decorator": "app.get(f'/{resource}', response_model=list[output])"
+  },
+  {
+    "path": "thesis-log-anomaly/app/api.py",
+    "function": "get_record",
+    "line": 238,
+    "method": "GET",
+    "route": "app.get(f'/{resource}/{{key}}', response_model=output)",
+    "decorator": "app.get(f'/{resource}/{{key}}', response_model=output)"
+  },
+  {
+    "path": "thesis-log-anomaly/app/api.py",
+    "function": "replace",
+    "line": 249,
+    "method": "PUT",
+    "route": "app.put(f'/{resource}/{{key}}', response_model=output)",
+    "decorator": "app.put(f'/{resource}/{{key}}', response_model=output)"
+  },
+  {
+    "path": "thesis-log-anomaly/app/api.py",
+    "function": "delete",
+    "line": 259,
+    "method": "DELETE",
+    "route": "app.delete(f'/{resource}/{{key}}', status_code=204)",
+    "decorator": "app.delete(f'/{resource}/{{key}}', status_code=204)"
+  },
+  {
+    "path": "thesis-log-anomaly/app/context_api.py",
+    "function": "health",
+    "line": 46,
+    "method": "GET",
+    "route": "/health",
+    "decorator": "app.get('/health')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/context_api.py",
+    "function": "ready",
+    "line": 50,
+    "method": "GET",
+    "route": "/ready",
+    "decorator": "app.get('/ready')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/context_api.py",
+    "function": "get_context",
+    "line": 60,
+    "method": "GET",
+    "route": "/context/trace/{trace_id}",
+    "decorator": "app.get('/context/trace/{trace_id}', response_model=IncidentContext)"
+  },
+  {
+    "path": "thesis-log-anomaly/app/context_api.py",
+    "function": "get_context_v2",
+    "line": 79,
+    "method": "GET",
+    "route": "/context/v2/trace/{trace_id}",
+    "decorator": "app.get('/context/v2/trace/{trace_id}')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/detection_api.py",
+    "function": "health",
+    "line": 93,
+    "method": "GET",
+    "route": "/health",
+    "decorator": "app.get('/health')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/detection_api.py",
+    "function": "readiness",
+    "line": 97,
+    "method": "GET",
+    "route": "/ready",
+    "decorator": "app.get('/ready')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/detection_api.py",
+    "function": "detect_session",
+    "line": 122,
+    "method": "POST",
+    "route": "/detect/session",
+    "decorator": "app.post('/detect/session')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/detection_api.py",
+    "function": "detect_trace",
+    "line": 126,
+    "method": "POST",
+    "route": "/detect/trace",
+    "decorator": "app.post('/detect/trace')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/detection_api.py",
+    "function": "detect_rule_based",
+    "line": 153,
+    "method": "POST",
+    "route": "/detect/rule-based",
+    "decorator": "app.post('/detect/rule-based', response_model=DetectionResult, responses={422: {'model': InvalidRuleRequest, 'description': 'Invalid trace request'}, 502: {'model': DetectionResult, 'description': 'Invalid Elasticsearch response'}, 503: {'model': DetectionResult, 'description': 'Trace store unavailable'}, 504: {'model': DetectionResult, 'description': 'Timeout or incomplete search'}}, summary='Detect anomalies using structured telemetry rules')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/detection_api.py",
+    "function": "detection_capabilities",
+    "line": 185,
+    "method": "GET",
+    "route": "/detect/capabilities",
+    "decorator": "app.get('/detect/capabilities', response_model=DetectionCapabilities)"
+  },
+  {
+    "path": "thesis-log-anomaly/app/detection_api.py",
+    "function": "detect_hybrid",
+    "line": 204,
+    "method": "POST",
+    "route": "/detect/hybrid",
+    "decorator": "app.post('/detect/hybrid', response_model=HybridResult, responses={422: {'model': InvalidRuleRequest | HybridResult, 'description': 'Invalid request or model input'}, 500: {'model': HybridResult, 'description': 'Rule execution error'}, 502: {'model': HybridResult, 'description': 'Invalid search response'}, 503: {'model': HybridResult, 'description': 'Scoring or trace store unavailable'}, 504: {'model': HybridResult, 'description': 'Detection deadline or backend timeout'}})"
+  },
+  {
+    "path": "thesis-log-anomaly/app/incident_api.py",
+    "function": "health",
+    "line": 156,
+    "method": "GET",
+    "route": "/health",
+    "decorator": "app.get('/health')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/incident_api.py",
+    "function": "ready",
+    "line": 160,
+    "method": "GET",
+    "route": "/ready",
+    "decorator": "app.get('/ready')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/incident_api.py",
+    "function": "statistics",
+    "line": 170,
+    "method": "GET",
+    "route": "/incidents/statistics",
+    "decorator": "app.get('/incidents/statistics', dependencies=[Depends(authorize)])"
+  },
+  {
+    "path": "thesis-log-anomaly/app/incident_api.py",
+    "function": "incidents",
+    "line": 177,
+    "method": "GET",
+    "route": "/incidents",
+    "decorator": "app.get('/incidents', response_model=IncidentPage, dependencies=[Depends(authorize)])"
+  },
+  {
+    "path": "thesis-log-anomaly/app/incident_api.py",
+    "function": "detail",
+    "line": 183,
+    "method": "GET",
+    "route": "/incidents/{incident_id}",
+    "decorator": "app.get('/incidents/{incident_id}', response_model=Incident | dict, dependencies=[Depends(authorize)])"
+  },
+  {
+    "path": "thesis-log-anomaly/app/incident_api.py",
+    "function": "timeline",
+    "line": 192,
+    "method": "GET",
+    "route": "/incidents/{incident_id}/timeline",
+    "decorator": "app.get('/incidents/{incident_id}/timeline', dependencies=[Depends(authorize)])"
+  },
+  {
+    "path": "thesis-log-anomaly/app/incident_api.py",
+    "function": "status_history",
+    "line": 198,
+    "method": "GET",
+    "route": "/incidents/{incident_id}/history",
+    "decorator": "app.get('/incidents/{incident_id}/history', dependencies=[Depends(authorize)])"
+  },
+  {
+    "path": "thesis-log-anomaly/app/incident_api.py",
+    "function": "revisions",
+    "line": 204,
+    "method": "GET",
+    "route": "/incidents/{incident_id}/revisions",
+    "decorator": "app.get('/incidents/{incident_id}/revisions', dependencies=[Depends(authorize)])"
+  },
+  {
+    "path": "thesis-log-anomaly/app/incident_api.py",
+    "function": "evidence",
+    "line": 210,
+    "method": "GET",
+    "route": "/incidents/{incident_id}/evidence",
+    "decorator": "app.get('/incidents/{incident_id}/evidence', dependencies=[Depends(authorize)])"
+  },
+  {
+    "path": "thesis-log-anomaly/app/incident_api.py",
+    "function": "update_status",
+    "line": 219,
+    "method": "PATCH",
+    "route": "/incidents/{incident_id}/status",
+    "decorator": "app.patch('/incidents/{incident_id}/status', response_model=Incident, openapi_extra={'requestBody': {'required': True, 'content': {'application/json': {'schema': StatusChange.model_json_schema()}}}})"
+  },
+  {
+    "path": "thesis-log-anomaly/app/incident_dashboard.py",
+    "function": "dashboard",
+    "line": 43,
+    "method": "GET",
+    "route": "/dashboard",
+    "decorator": "api.get('/dashboard')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/incident_dashboard.py",
+    "function": "home",
+    "line": 47,
+    "method": "GET",
+    "route": "/",
+    "decorator": "api.get('/')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/incident_dashboard.py",
+    "function": "asset",
+    "line": 51,
+    "method": "GET",
+    "route": "/dashboard/assets/{name}",
+    "decorator": "api.get('/dashboard/assets/{name}')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/incident_dashboard.py",
+    "function": "login",
+    "line": 55,
+    "method": "POST",
+    "route": "/dashboard/login",
+    "decorator": "api.post('/dashboard/login')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/incident_dashboard.py",
+    "function": "logout",
+    "line": 72,
+    "method": "POST",
+    "route": "/dashboard/logout",
+    "decorator": "api.post('/dashboard/logout')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/incident_dashboard.py",
+    "function": "listing",
+    "line": 79,
+    "method": "GET",
+    "route": "/incidents",
+    "decorator": "api.get('/incidents')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/incident_dashboard.py",
+    "function": "detail",
+    "line": 126,
+    "method": "GET",
+    "route": "/dashboard/incidents/{identity}",
+    "decorator": "api.get('/dashboard/incidents/{identity}')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/incident_workflow.py",
+    "function": "health",
+    "line": 148,
+    "method": "GET",
+    "route": "/health",
+    "decorator": "api.get('/health')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/incident_workflow.py",
+    "function": "read",
+    "line": 152,
+    "method": "GET",
+    "route": "/incidents/{identity}",
+    "decorator": "api.get('/incidents/{identity}')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/incident_workflow.py",
+    "function": "trigger",
+    "line": 159,
+    "method": "POST",
+    "route": "/trigger",
+    "decorator": "api.post('/trigger')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/llm_api.py",
+    "function": "health",
+    "line": 145,
+    "method": "GET",
+    "route": "/health",
+    "decorator": "app.get('/health')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/llm_api.py",
+    "function": "ready",
+    "line": 149,
+    "method": "GET",
+    "route": "/ready",
+    "decorator": "app.get('/ready')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/llm_api.py",
+    "function": "get_analysis",
+    "line": 168,
+    "method": "GET",
+    "route": "/analysis/{analysis_id}",
+    "decorator": "app.get('/analysis/{analysis_id}', response_model=IncidentAnalysis)"
+  },
+  {
+    "path": "thesis-log-anomaly/app/llm_api.py",
+    "function": "analyze",
+    "line": 174,
+    "method": "POST",
+    "route": "/analyze/trace",
+    "decorator": "app.post('/analyze/trace', response_model=IncidentAnalysis)"
+  },
+  {
+    "path": "thesis-log-anomaly/app/mock_analysis_api.py",
+    "function": "health",
+    "line": 42,
+    "method": "GET",
+    "route": "/health",
+    "decorator": "app.get('/health')"
+  },
+  {
+    "path": "thesis-log-anomaly/app/mock_analysis_api.py",
+    "function": "execute",
+    "line": 48,
+    "method": "POST",
+    "route": "/analyze/package",
+    "decorator": "app.post('/analyze/package')"
+  }
+]

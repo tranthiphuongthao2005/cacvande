@@ -1,0 +1,101 @@
+{
+  "title": "Quy trình xây dựng Benchmark LLM",
+  "chapter": 7,
+  "nodes": [
+    {
+      "id": "plan",
+      "text": "Thiết kế scenario + cấu hình + repetitions + quyền chạy",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "collect",
+      "text": "Thu request / activation / receipt / snapshot đã lưu",
+      "x": 50.0,
+      "y": 279,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "integrity",
+      "text": "Reconcile ID / checksum / snapshot pairing",
+      "x": 50.0,
+      "y": 433,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "label",
+      "text": "Reference labels từ fault/runtime\nDERIVED_UNVERIFIED",
+      "x": 50.0,
+      "y": 587,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "group",
+      "text": "Review nhóm độc lập + signature overlap + eligibility",
+      "x": 50.0,
+      "y": 741,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "freeze",
+      "text": "Exploratory freeze đã có\nFormal split: BLOCKED_PROTOCOL_MISMATCH",
+      "x": 50.0,
+      "y": 895,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "run",
+      "text": "Development outputs đã có; formal scoring chờ review",
+      "x": 50.0,
+      "y": 1049,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    }
+  ],
+  "edges": [
+    [
+      "plan",
+      "collect"
+    ],
+    [
+      "collect",
+      "integrity"
+    ],
+    [
+      "integrity",
+      "label"
+    ],
+    [
+      "label",
+      "group"
+    ],
+    [
+      "group",
+      "freeze"
+    ],
+    [
+      "freeze",
+      "run"
+    ]
+  ],
+  "note": "Đóng băng byte không đồng nghĩa nhãn đã được xác minh độc lập hoặc protocol formal đã đạt.",
+  "sources": [
+    "thesis-log-anomaly/docs/BENCHMARK_7A8R_DATASET_FREEZE.md",
+    "thesis-log-anomaly/docs/BENCHMARK_7A8R_REFERENCE_LABELS.md",
+    "thesis-log-anomaly/experiments/benchmark_7a8/benchmark_lock_readiness.json"
+  ]
+}

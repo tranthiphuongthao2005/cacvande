@@ -6,7 +6,7 @@ from pydantic import Field, SecretStr, model_validator
 
 from app.contracts import StrictRecord
 
-ORIGINS = {"http://workflow-n8n:5678", "http://127.0.0.1:15678"}
+ORIGINS = {"http://workflow-n8n:5678", "http://127.0.0.1:15678", "http://n8n:5678"}
 WEBHOOK_PATH = "/webhook/detection-incident"
 
 
@@ -28,8 +28,8 @@ class Settings(StrictRecord):
 
     @model_validator(mode="after")
     def scope(self):
-        if self.external_allowed or self.analysis_provider != "mock":
-            raise ValueError("Only isolated mock execution is permitted")
+        if self.analysis_provider not in {"mock", "gemini"} or self.external_allowed != (self.analysis_provider == "gemini"):
+            raise ValueError("Provider and external execution permission must agree")
         if self.n8n_url is not None and self.n8n_url not in ORIGINS:
             raise ValueError("Unapproved n8n origin")
         if self.dispatch_enabled and not self.dispatch_dry_run and (not self.n8n_url or not self.secret()):

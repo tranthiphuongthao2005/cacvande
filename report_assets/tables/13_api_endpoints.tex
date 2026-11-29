@@ -1,0 +1,83 @@
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.1500\linewidth}>{\RaggedRight\arraybackslash}p{0.1500\linewidth}>{\RaggedRight\arraybackslash}p{0.1500\linewidth}>{\RaggedRight\arraybackslash}p{0.1500\linewidth}>{\RaggedRight\arraybackslash}p{0.1500\linewidth}>{\RaggedRight\arraybackslash}p{0.1500\linewidth}}
+\caption{Danh sách API và webhook}\label{tab:api-endpoints}\\
+\toprule
+Service & Method & Endpoint & Hàm & Phạm vi & Nguồn \\
+\midrule
+\endfirsthead
+\toprule
+Service & Method & Endpoint & Hàm & Phạm vi & Nguồn \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+user & GET & /\allowbreak{}health & health & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}api.py:175 \\
+product & GET & /\allowbreak{}health & health & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}api.py:175 \\
+order & GET & /\allowbreak{}health & health & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}api.py:175 \\
+user & GET & /\allowbreak{}ready & ready & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}api.py:179 \\
+product & GET & /\allowbreak{}ready & ready & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}api.py:179 \\
+order & GET & /\allowbreak{}ready & ready & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}api.py:179 \\
+user & POST & /\allowbreak{}users & create & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}api.py:228 \\
+product & POST & /\allowbreak{}products & create & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}api.py:228 \\
+order & POST & /\allowbreak{}orders & create & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}api.py:228 \\
+user & GET & /\allowbreak{}users & list\_\allowbreak{}records & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}api.py:233 \\
+product & GET & /\allowbreak{}products & list\_\allowbreak{}records & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}api.py:233 \\
+order & GET & /\allowbreak{}orders & list\_\allowbreak{}records & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}api.py:233 \\
+user & GET & /\allowbreak{}users/\allowbreak{}\{key\} & get\_\allowbreak{}record & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}api.py:238 \\
+product & GET & /\allowbreak{}products/\allowbreak{}\{key\} & get\_\allowbreak{}record & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}api.py:238 \\
+order & GET & /\allowbreak{}orders/\allowbreak{}\{key\} & get\_\allowbreak{}record & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}api.py:238 \\
+user & PUT & /\allowbreak{}users/\allowbreak{}\{key\} & replace & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}api.py:249 \\
+product & PUT & /\allowbreak{}products/\allowbreak{}\{key\} & replace & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}api.py:249 \\
+order & PUT & /\allowbreak{}orders/\allowbreak{}\{key\} & replace & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}api.py:249 \\
+user & DELETE & /\allowbreak{}users/\allowbreak{}\{key\} & delete & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}api.py:259 \\
+product & DELETE & /\allowbreak{}products/\allowbreak{}\{key\} & delete & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}api.py:259 \\
+order & DELETE & /\allowbreak{}orders/\allowbreak{}\{key\} & delete & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}api.py:259 \\
+context\_\allowbreak{}api & GET & /\allowbreak{}health & health & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}context\_\allowbreak{}api.py:46 \\
+context\_\allowbreak{}api & GET & /\allowbreak{}ready & ready & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}context\_\allowbreak{}api.py:50 \\
+context\_\allowbreak{}api & GET & /\allowbreak{}context/\allowbreak{}trace/\allowbreak{}\{trace\_\allowbreak{}id\} & get\_\allowbreak{}context & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}context\_\allowbreak{}api.py:60 \\
+context\_\allowbreak{}api & GET & /\allowbreak{}context/\allowbreak{}v2/\allowbreak{}trace/\allowbreak{}\{trace\_\allowbreak{}id\} & get\_\allowbreak{}context\_\allowbreak{}v2 & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}context\_\allowbreak{}api.py:79 \\
+detection\_\allowbreak{}api & GET & /\allowbreak{}health & health & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}detection\_\allowbreak{}api.py:93 \\
+detection\_\allowbreak{}api & GET & /\allowbreak{}ready & readiness & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}detection\_\allowbreak{}api.py:97 \\
+detection\_\allowbreak{}api & POST & /\allowbreak{}detect/\allowbreak{}session & detect\_\allowbreak{}session & Gate: 503 NOT\_\allowbreak{}READY\_\allowbreak{}FOR\_\allowbreak{}SCORING nếu chưa ready & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}detection\_\allowbreak{}api.py:122 \\
+detection\_\allowbreak{}api & POST & /\allowbreak{}detect/\allowbreak{}trace & detect\_\allowbreak{}trace & Gate: 503 NOT\_\allowbreak{}READY\_\allowbreak{}FOR\_\allowbreak{}SCORING nếu chưa ready & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}detection\_\allowbreak{}api.py:126 \\
+detection\_\allowbreak{}api & POST & /\allowbreak{}detect/\allowbreak{}rule-based & detect\_\allowbreak{}rule\_\allowbreak{}based & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}detection\_\allowbreak{}api.py:153 \\
+detection\_\allowbreak{}api & GET & /\allowbreak{}detect/\allowbreak{}capabilities & detection\_\allowbreak{}capabilities & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}detection\_\allowbreak{}api.py:185 \\
+detection\_\allowbreak{}api & POST & /\allowbreak{}detect/\allowbreak{}hybrid & detect\_\allowbreak{}hybrid & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}detection\_\allowbreak{}api.py:204 \\
+incident\_\allowbreak{}api & GET & /\allowbreak{}health & health & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}api.py:156 \\
+incident\_\allowbreak{}api & GET & /\allowbreak{}ready & ready & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}api.py:160 \\
+incident\_\allowbreak{}api & GET & /\allowbreak{}incidents/\allowbreak{}statistics & statistics & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}api.py:170 \\
+incident\_\allowbreak{}api & GET & /\allowbreak{}incidents & incidents & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}api.py:177 \\
+incident\_\allowbreak{}api & GET & /\allowbreak{}incidents/\allowbreak{}\{incident\_\allowbreak{}id\} & detail & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}api.py:183 \\
+incident\_\allowbreak{}api & GET & /\allowbreak{}incidents/\allowbreak{}\{incident\_\allowbreak{}id\}/\allowbreak{}timeline & timeline & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}api.py:192 \\
+incident\_\allowbreak{}api & GET & /\allowbreak{}incidents/\allowbreak{}\{incident\_\allowbreak{}id\}/\allowbreak{}history & status\_\allowbreak{}history & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}api.py:198 \\
+incident\_\allowbreak{}api & GET & /\allowbreak{}incidents/\allowbreak{}\{incident\_\allowbreak{}id\}/\allowbreak{}revisions & revisions & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}api.py:204 \\
+incident\_\allowbreak{}api & GET & /\allowbreak{}incidents/\allowbreak{}\{incident\_\allowbreak{}id\}/\allowbreak{}evidence & evidence & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}api.py:210 \\
+incident\_\allowbreak{}api & PATCH & /\allowbreak{}incidents/\allowbreak{}\{incident\_\allowbreak{}id\}/\allowbreak{}status & update\_\allowbreak{}status & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}api.py:219 \\
+incident\_\allowbreak{}dashboard & GET & /\allowbreak{}dashboard & dashboard & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}dashboard.py:43 \\
+incident\_\allowbreak{}dashboard & GET & /\allowbreak{} & home & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}dashboard.py:47 \\
+incident\_\allowbreak{}dashboard & GET & /\allowbreak{}dashboard/\allowbreak{}assets/\allowbreak{}\{name\} & asset & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}dashboard.py:51 \\
+incident\_\allowbreak{}dashboard & POST & /\allowbreak{}dashboard/\allowbreak{}login & login & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}dashboard.py:55 \\
+incident\_\allowbreak{}dashboard & POST & /\allowbreak{}dashboard/\allowbreak{}logout & logout & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}dashboard.py:72 \\
+incident\_\allowbreak{}dashboard & GET & /\allowbreak{}incidents & listing & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}dashboard.py:79 \\
+incident\_\allowbreak{}dashboard & GET & /\allowbreak{}dashboard/\allowbreak{}incidents/\allowbreak{}\{identity\} & detail & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}dashboard.py:126 \\
+incident\_\allowbreak{}workflow & GET & /\allowbreak{}health & health & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}workflow.py:148 \\
+incident\_\allowbreak{}workflow & GET & /\allowbreak{}incidents/\allowbreak{}\{identity\} & read & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}workflow.py:152 \\
+incident\_\allowbreak{}workflow & POST & /\allowbreak{}trigger & trigger & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}workflow.py:159 \\
+llm\_\allowbreak{}api & GET & /\allowbreak{}health & health & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}llm\_\allowbreak{}api.py:145 \\
+llm\_\allowbreak{}api & GET & /\allowbreak{}ready & ready & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}llm\_\allowbreak{}api.py:149 \\
+llm\_\allowbreak{}api & GET & /\allowbreak{}analysis/\allowbreak{}\{analysis\_\allowbreak{}id\} & get\_\allowbreak{}analysis & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}llm\_\allowbreak{}api.py:168 \\
+llm\_\allowbreak{}api & POST & /\allowbreak{}analyze/\allowbreak{}trace & analyze & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}llm\_\allowbreak{}api.py:174 \\
+mock\_\allowbreak{}analysis\_\allowbreak{}api & GET & /\allowbreak{}health & health & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}mock\_\allowbreak{}analysis\_\allowbreak{}api.py:42 \\
+mock\_\allowbreak{}analysis\_\allowbreak{}api & POST & /\allowbreak{}analyze/\allowbreak{}package & execute & Declared route; source verified & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}mock\_\allowbreak{}analysis\_\allowbreak{}api.py:48 \\
+gemini-analysis & GET & /\allowbreak{}health & create\_\allowbreak{}gemini\_\allowbreak{}app → mock\_\allowbreak{}analysis\_\allowbreak{}api.create\_\allowbreak{}app & Real analyze callable injected; route factory reused & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}gemini\_\allowbreak{}package\_\allowbreak{}api.py:45-84 (create\_\allowbreak{}gemini\_\allowbreak{}app) \\
+gemini-analysis & POST & /\allowbreak{}analyze/\allowbreak{}package & create\_\allowbreak{}gemini\_\allowbreak{}app → mock\_\allowbreak{}analysis\_\allowbreak{}api.create\_\allowbreak{}app & Real analyze callable injected; route factory reused & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}gemini\_\allowbreak{}package\_\allowbreak{}api.py:45-84 (create\_\allowbreak{}gemini\_\allowbreak{}app) \\
+n8n detection-gemini-incident & POST & /\allowbreak{}webhook/\allowbreak{}detection-gemini-incident & Detection Webhook & Source active=false; Published live có receipt riêng & thesis-log-anomaly/\allowbreak{}workflows/\allowbreak{}detection-gemini-incident.json \\
+n8n detection-incident & POST & /\allowbreak{}webhook/\allowbreak{}detection-incident & Detection Webhook & Source active=false; Published live có receipt riêng & thesis-log-anomaly/\allowbreak{}workflows/\allowbreak{}detection-incident.json \\
+n8n scenario-incident & POST & /\allowbreak{}webhook/\allowbreak{}scenario-incident & Scenario Webhook & Source active=false; Published live có receipt riêng & thesis-log-anomaly/\allowbreak{}workflows/\allowbreak{}scenario-incident.json \\
+\end{longtable}
+\endgroup
+% Endpoint FastAPI /docs và /openapi.json là tự động; không đếm trong danh sách decorator. Tất cả route ở đây được trích AST và mở rộng factory CRUD.
+% Sources: thesis-log-anomaly/app/api.py; thesis-log-anomaly/app/detection_api.py; thesis-log-anomaly/app/incident_api.py; thesis-log-anomaly/workflows/detection-gemini-incident.json

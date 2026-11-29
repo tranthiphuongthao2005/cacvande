@@ -1,0 +1,1706 @@
+{
+  "started_at": "2026-11-29T10:21:22.293788+00:00",
+  "model": "gemini-3.1-flash-lite",
+  "purpose": "LOCAL_INTEGRATION_DEMO",
+  "max_attempts": 8,
+  "cases": [
+    {
+      "scenario_id": "normal",
+      "root_cause_service": null,
+      "root_cause_type": null,
+      "affected_services": [],
+      "expected_behavior": {
+        "request_service": "order",
+        "status": 201
+      },
+      "observed": {
+        "status": 201,
+        "error": null,
+        "trace_id": "ad1b0b38bacb38ba6dc6205acee8f075"
+      }
+    },
+    {
+      "scenario_id": "cascade",
+      "root_cause_service": "product",
+      "root_cause_type": "cascading_dependency_failure",
+      "affected_services": [
+        "product",
+        "order"
+      ],
+      "expected_behavior": {
+        "request_service": "order",
+        "status": 502,
+        "error": "dependency_unavailable",
+        "attempts": 1
+      },
+      "observed": {
+        "status": 502,
+        "error": "dependency_unavailable",
+        "trace_id": "10c553b62c4f72c46aa33c09e4f17810"
+      }
+    },
+    {
+      "scenario_id": "timeout",
+      "root_cause_service": "product",
+      "root_cause_type": "response_timeout",
+      "affected_services": [
+        "product",
+        "order"
+      ],
+      "expected_behavior": {
+        "request_service": "order",
+        "status": 504,
+        "error": "dependency_timeout",
+        "attempts": 1
+      },
+      "observed": {
+        "status": 504,
+        "error": "dependency_timeout",
+        "trace_id": "c531dd17a9d2db594ec1d1189b84cb86"
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "scenario": "normal",
+      "mode": "single_service",
+      "started_at": "2026-11-29T10:21:46.672184+00:00",
+      "status": "VALID_REPORT",
+      "request": {
+        "trace_id": "ad1b0b38bacb38ba6dc6205acee8f075",
+        "analysis_mode": "single_service",
+        "request_id": "e8f2e956fd2e4fefaad6b0ad1cb76512",
+        "service_name": "order"
+      },
+      "http_status": 200,
+      "result": {
+        "incident_id": "f17d328871fd4ad291cc2efec8332fb7",
+        "trace_id": "ad1b0b38bacb38ba6dc6205acee8f075",
+        "trigger_type": "scenario",
+        "analysis_mode": "single_service",
+        "selected_service": "order",
+        "provider_type": "gemini",
+        "model_name": "gemini-3.1-flash-lite",
+        "context_completeness": "UNKNOWN",
+        "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+        "report": {
+          "analysis_status": "INSUFFICIENT_EVIDENCE",
+          "suspected_root_cause": null,
+          "suspected_root_cause_service": null,
+          "affected_services": [
+            "order"
+          ],
+          "observations": [
+            {
+              "event_id": "9c6344f3f22f4d78b937fea2f270821c",
+              "service_name": "order",
+              "kind": "message",
+              "value": "request_completed"
+            },
+            {
+              "event_id": "9c6344f3f22f4d78b937fea2f270821c",
+              "service_name": "order",
+              "kind": "status",
+              "value": "201"
+            }
+          ],
+          "hypotheses": [],
+          "evidence": [
+            {
+              "event_id": "9c6344f3f22f4d78b937fea2f270821c",
+              "service_name": "order",
+              "observation": {
+                "event_id": "9c6344f3f22f4d78b937fea2f270821c",
+                "service_name": "order",
+                "kind": "message",
+                "value": "request_completed"
+              },
+              "supports_claim": "The order service successfully completed a request."
+            }
+          ],
+          "missing_information": [
+            "No error logs or additional events to indicate a failure or incident."
+          ],
+          "recommended_checks": [
+            "Review logs for other services involved in the same trace.",
+            "Monitor order service health metrics for latency spikes."
+          ],
+          "suggested_remediations": [
+            "None, as no error was observed."
+          ],
+          "limitations": [
+            "Evidence provided only contains a single successful request event."
+          ],
+          "analysis_id": "501c0f2e415e4d1badbd5959cf1aeed8",
+          "evidence_event_ids": [
+            "9c6344f3f22f4d78b937fea2f270821c"
+          ],
+          "validation_warnings": [
+            "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+            "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+          ]
+        },
+        "created_at": "2026-11-29T10:21:46.852528+00:00",
+        "report_reference": "incident-store:f17d328871fd4ad291cc2efec8332fb7",
+        "context_calls": 1,
+        "llm_calls": 1,
+        "prompt_version": "rca-evidence-v4",
+        "token_usage": {
+          "input_tokens": 611,
+          "output_tokens": 492,
+          "total_tokens": 1103
+        },
+        "analysis_status": "INSUFFICIENT_EVIDENCE",
+        "review_required": true,
+        "processing_time_ms": 2642.41,
+        "notification_status": "SUPPRESSED",
+        "replayed": false
+      },
+      "dashboard": {
+        "incident": {
+          "incident_id": "f17d328871fd4ad291cc2efec8332fb7",
+          "trace_id": "ad1b0b38bacb38ba6dc6205acee8f075",
+          "trigger_type": "scenario",
+          "analysis_mode": "single_service",
+          "selected_service": "order",
+          "provider_type": "gemini",
+          "model_name": "gemini-3.1-flash-lite",
+          "context_completeness": "UNKNOWN",
+          "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+          "report": {
+            "analysis_status": "INSUFFICIENT_EVIDENCE",
+            "suspected_root_cause": null,
+            "suspected_root_cause_service": null,
+            "affected_services": [
+              "order"
+            ],
+            "observations": [
+              {
+                "event_id": "9c6344f3f22f4d78b937fea2f270821c",
+                "service_name": "order",
+                "kind": "message",
+                "value": "request_completed"
+              },
+              {
+                "event_id": "9c6344f3f22f4d78b937fea2f270821c",
+                "service_name": "order",
+                "kind": "status",
+                "value": "201"
+              }
+            ],
+            "hypotheses": [],
+            "evidence": [
+              {
+                "event_id": "9c6344f3f22f4d78b937fea2f270821c",
+                "service_name": "order",
+                "observation": {
+                  "event_id": "9c6344f3f22f4d78b937fea2f270821c",
+                  "service_name": "order",
+                  "kind": "message",
+                  "value": "request_completed"
+                },
+                "supports_claim": "The order service successfully completed a request."
+              }
+            ],
+            "missing_information": [
+              "No error logs or additional events to indicate a failure or incident."
+            ],
+            "recommended_checks": [
+              "Review logs for other services involved in the same trace.",
+              "Monitor order service health metrics for latency spikes."
+            ],
+            "suggested_remediations": [
+              "None, as no error was observed."
+            ],
+            "limitations": [
+              "Evidence provided only contains a single successful request event."
+            ],
+            "analysis_id": "501c0f2e415e4d1badbd5959cf1aeed8",
+            "evidence_event_ids": [
+              "9c6344f3f22f4d78b937fea2f270821c"
+            ],
+            "validation_warnings": [
+              "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+              "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+            ]
+          },
+          "created_at": "2026-11-29T10:21:46.852528+00:00",
+          "report_reference": "incident-store:f17d328871fd4ad291cc2efec8332fb7",
+          "context_calls": 1,
+          "llm_calls": 1,
+          "prompt_version": "rca-evidence-v4",
+          "token_usage": {
+            "input_tokens": 611,
+            "output_tokens": 492,
+            "total_tokens": 1103
+          },
+          "analysis_status": "INSUFFICIENT_EVIDENCE",
+          "review_required": true,
+          "processing_time_ms": 2642.41,
+          "notification_status": "SUPPRESSED"
+        },
+        "replay_count": 0,
+        "last_replayed_at": null,
+        "context": {
+          "events": [
+            {
+              "event_id": "9c6344f3f22f4d78b937fea2f270821c",
+              "timestamp": "2026-11-29T10:16:26.901535+00:00",
+              "service_name": "order",
+              "span_id": "ecdeb41a3c3154f0",
+              "level": "INFO",
+              "message": "request_completed",
+              "status_code": 201,
+              "dependency_service": null,
+              "error_type": null
+            }
+          ],
+          "completeness_status": "UNKNOWN",
+          "omitted_event_ids": []
+        },
+        "context_source": "snapshot_at_analysis"
+      },
+      "replay_reused_incident_without_generation": true,
+      "completed_at": "2026-11-29T10:21:49.586818+00:00"
+    },
+    {
+      "scenario": "normal",
+      "mode": "cross_service",
+      "started_at": "2026-11-29T10:21:59.592716+00:00",
+      "status": "VALID_REPORT",
+      "request": {
+        "trace_id": "ad1b0b38bacb38ba6dc6205acee8f075",
+        "analysis_mode": "cross_service",
+        "request_id": "2e830f04064d41edb29c7dd8d6239f57"
+      },
+      "http_status": 200,
+      "result": {
+        "incident_id": "45a0278873e54354890dedbec661c610",
+        "trace_id": "ad1b0b38bacb38ba6dc6205acee8f075",
+        "trigger_type": "scenario",
+        "analysis_mode": "cross_service",
+        "selected_service": null,
+        "provider_type": "gemini",
+        "model_name": "gemini-3.1-flash-lite",
+        "context_completeness": "PARTIAL",
+        "evidence_validation_status": "FACTS_CHECKED",
+        "report": {
+          "analysis_status": "INSUFFICIENT_EVIDENCE",
+          "suspected_root_cause": null,
+          "suspected_root_cause_service": null,
+          "affected_services": [],
+          "observations": [
+            {
+              "event_id": "a70e77ffe7c4482cb5b4233e246bfecd",
+              "service_name": "user",
+              "kind": "message",
+              "value": "request_completed"
+            },
+            {
+              "event_id": "2274aa13cf964ff682faa8b8eef8e64e",
+              "service_name": "product",
+              "kind": "message",
+              "value": "request_completed"
+            },
+            {
+              "event_id": "9c6344f3f22f4d78b937fea2f270821c",
+              "service_name": "order",
+              "kind": "message",
+              "value": "request_completed"
+            }
+          ],
+          "hypotheses": [],
+          "evidence": [],
+          "missing_information": [
+            "No error logs, warning events, or dependency failures were provided in the input.",
+            "The input contains only successful transaction completion messages."
+          ],
+          "recommended_checks": [
+            "Review logs from adjacent time periods for potential error messages.",
+            "Verify system health metrics around the time of the recorded events."
+          ],
+          "suggested_remediations": [
+            "None applicable as no incident was detected."
+          ],
+          "limitations": [
+            "The events provided indicate successful completion of operations, not an incident."
+          ],
+          "analysis_id": "403c3a8b9a8c450aba88725207a192a1",
+          "evidence_event_ids": [
+            "a70e77ffe7c4482cb5b4233e246bfecd",
+            "2274aa13cf964ff682faa8b8eef8e64e",
+            "9c6344f3f22f4d78b937fea2f270821c"
+          ],
+          "validation_warnings": [
+            "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+          ]
+        },
+        "created_at": "2026-11-29T10:21:59.754116+00:00",
+        "report_reference": "incident-store:45a0278873e54354890dedbec661c610",
+        "context_calls": 1,
+        "llm_calls": 1,
+        "prompt_version": "rca-evidence-v4",
+        "token_usage": {
+          "input_tokens": 854,
+          "output_tokens": 420,
+          "total_tokens": 1274
+        },
+        "analysis_status": "INSUFFICIENT_EVIDENCE",
+        "review_required": true,
+        "processing_time_ms": 2089.48,
+        "notification_status": "SUPPRESSED",
+        "replayed": false
+      },
+      "dashboard": {
+        "incident": {
+          "incident_id": "45a0278873e54354890dedbec661c610",
+          "trace_id": "ad1b0b38bacb38ba6dc6205acee8f075",
+          "trigger_type": "scenario",
+          "analysis_mode": "cross_service",
+          "selected_service": null,
+          "provider_type": "gemini",
+          "model_name": "gemini-3.1-flash-lite",
+          "context_completeness": "PARTIAL",
+          "evidence_validation_status": "FACTS_CHECKED",
+          "report": {
+            "analysis_status": "INSUFFICIENT_EVIDENCE",
+            "suspected_root_cause": null,
+            "suspected_root_cause_service": null,
+            "affected_services": [],
+            "observations": [
+              {
+                "event_id": "a70e77ffe7c4482cb5b4233e246bfecd",
+                "service_name": "user",
+                "kind": "message",
+                "value": "request_completed"
+              },
+              {
+                "event_id": "2274aa13cf964ff682faa8b8eef8e64e",
+                "service_name": "product",
+                "kind": "message",
+                "value": "request_completed"
+              },
+              {
+                "event_id": "9c6344f3f22f4d78b937fea2f270821c",
+                "service_name": "order",
+                "kind": "message",
+                "value": "request_completed"
+              }
+            ],
+            "hypotheses": [],
+            "evidence": [],
+            "missing_information": [
+              "No error logs, warning events, or dependency failures were provided in the input.",
+              "The input contains only successful transaction completion messages."
+            ],
+            "recommended_checks": [
+              "Review logs from adjacent time periods for potential error messages.",
+              "Verify system health metrics around the time of the recorded events."
+            ],
+            "suggested_remediations": [
+              "None applicable as no incident was detected."
+            ],
+            "limitations": [
+              "The events provided indicate successful completion of operations, not an incident."
+            ],
+            "analysis_id": "403c3a8b9a8c450aba88725207a192a1",
+            "evidence_event_ids": [
+              "a70e77ffe7c4482cb5b4233e246bfecd",
+              "2274aa13cf964ff682faa8b8eef8e64e",
+              "9c6344f3f22f4d78b937fea2f270821c"
+            ],
+            "validation_warnings": [
+              "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+            ]
+          },
+          "created_at": "2026-11-29T10:21:59.754116+00:00",
+          "report_reference": "incident-store:45a0278873e54354890dedbec661c610",
+          "context_calls": 1,
+          "llm_calls": 1,
+          "prompt_version": "rca-evidence-v4",
+          "token_usage": {
+            "input_tokens": 854,
+            "output_tokens": 420,
+            "total_tokens": 1274
+          },
+          "analysis_status": "INSUFFICIENT_EVIDENCE",
+          "review_required": true,
+          "processing_time_ms": 2089.48,
+          "notification_status": "SUPPRESSED"
+        },
+        "replay_count": 0,
+        "last_replayed_at": null,
+        "context": {
+          "events": [
+            {
+              "event_id": "a70e77ffe7c4482cb5b4233e246bfecd",
+              "timestamp": "2026-11-29T10:16:26.850879+00:00",
+              "service_name": "user",
+              "span_id": "3ff5181074cdb537",
+              "level": "INFO",
+              "message": "request_completed",
+              "status_code": 200,
+              "dependency_service": null,
+              "error_type": null
+            },
+            {
+              "event_id": "2274aa13cf964ff682faa8b8eef8e64e",
+              "timestamp": "2026-11-29T10:16:26.875021+00:00",
+              "service_name": "product",
+              "span_id": "b9f71896af21ac5b",
+              "level": "INFO",
+              "message": "request_completed",
+              "status_code": 200,
+              "dependency_service": null,
+              "error_type": null
+            },
+            {
+              "event_id": "9c6344f3f22f4d78b937fea2f270821c",
+              "timestamp": "2026-11-29T10:16:26.901535+00:00",
+              "service_name": "order",
+              "span_id": "ecdeb41a3c3154f0",
+              "level": "INFO",
+              "message": "request_completed",
+              "status_code": 201,
+              "dependency_service": null,
+              "error_type": null
+            }
+          ],
+          "completeness_status": "PARTIAL",
+          "omitted_event_ids": []
+        },
+        "context_source": "snapshot_at_analysis"
+      },
+      "replay_reused_incident_without_generation": true,
+      "completed_at": "2026-11-29T10:22:02.121377+00:00"
+    },
+    {
+      "scenario": "cascade",
+      "mode": "single_service",
+      "started_at": "2026-11-29T10:22:25.273736+00:00",
+      "status": "VALID_REPORT",
+      "request": {
+        "trace_id": "10c553b62c4f72c46aa33c09e4f17810",
+        "analysis_mode": "single_service",
+        "request_id": "4bc9f278e6e445c6aa4b9e2b910b9ba9",
+        "service_name": "order"
+      },
+      "http_status": 200,
+      "result": {
+        "incident_id": "e5c7ee257fd649c9b9ae60bd1a3e2090",
+        "trace_id": "10c553b62c4f72c46aa33c09e4f17810",
+        "trigger_type": "scenario",
+        "analysis_mode": "single_service",
+        "selected_service": "order",
+        "provider_type": "gemini",
+        "model_name": "gemini-3.1-flash-lite",
+        "context_completeness": "UNKNOWN",
+        "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+        "report": {
+          "analysis_status": "INSUFFICIENT_EVIDENCE",
+          "suspected_root_cause": null,
+          "suspected_root_cause_service": null,
+          "affected_services": [
+            "order"
+          ],
+          "observations": [
+            {
+              "event_id": "b09fcc5c2ce4470889bcf91c4b2ccecc",
+              "service_name": "order",
+              "kind": "dependency_failure",
+              "value": "product"
+            },
+            {
+              "event_id": "5e19a10955494fbaa47ccd856793cd3a",
+              "service_name": "order",
+              "kind": "dependency_failure",
+              "value": "product"
+            },
+            {
+              "event_id": "d971ae1e61fa4e629280d44a98154bac",
+              "service_name": "order",
+              "kind": "message",
+              "value": "request_completed"
+            },
+            {
+              "event_id": "d971ae1e61fa4e629280d44a98154bac",
+              "service_name": "order",
+              "kind": "status",
+              "value": "502"
+            }
+          ],
+          "hypotheses": [
+            {
+              "text": "The order service failed due to a dependency failure in the product service.",
+              "event_ids": [
+                "b09fcc5c2ce4470889bcf91c4b2ccecc",
+                "5e19a10955494fbaa47ccd856793cd3a"
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "event_id": "b09fcc5c2ce4470889bcf91c4b2ccecc",
+              "service_name": "order",
+              "observation": {
+                "event_id": "b09fcc5c2ce4470889bcf91c4b2ccecc",
+                "service_name": "order",
+                "kind": "dependency_failure",
+                "value": "product"
+              },
+              "supports_claim": "order service reports a dependency failure with product service"
+            }
+          ],
+          "missing_information": [
+            "Logs from the product service itself to confirm unavailability.",
+            "Health status of the product service during the incident timeframe."
+          ],
+          "recommended_checks": [
+            "Check product service availability logs.",
+            "Inspect product service resource utilization.",
+            "Check network connectivity between order and product services."
+          ],
+          "suggested_remediations": [
+            "Restart product service if it is found unresponsive.",
+            "Scale product service if overload is detected."
+          ],
+          "limitations": [
+            "Only order service logs are available; product service status remains unverified."
+          ],
+          "analysis_id": "d3bf665f8f124a7d9521602fa23163b4",
+          "evidence_event_ids": [
+            "b09fcc5c2ce4470889bcf91c4b2ccecc",
+            "5e19a10955494fbaa47ccd856793cd3a",
+            "d971ae1e61fa4e629280d44a98154bac"
+          ],
+          "validation_warnings": [
+            "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+            "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+          ]
+        },
+        "created_at": "2026-11-29T10:22:25.355599+00:00",
+        "report_reference": "incident-store:e5c7ee257fd649c9b9ae60bd1a3e2090",
+        "context_calls": 1,
+        "llm_calls": 1,
+        "prompt_version": "rca-evidence-v4",
+        "token_usage": {
+          "input_tokens": 861,
+          "output_tokens": 757,
+          "total_tokens": 1618
+        },
+        "analysis_status": "INSUFFICIENT_EVIDENCE",
+        "review_required": true,
+        "processing_time_ms": 3133.049,
+        "notification_status": "SUPPRESSED",
+        "replayed": false
+      },
+      "dashboard": {
+        "incident": {
+          "incident_id": "e5c7ee257fd649c9b9ae60bd1a3e2090",
+          "trace_id": "10c553b62c4f72c46aa33c09e4f17810",
+          "trigger_type": "scenario",
+          "analysis_mode": "single_service",
+          "selected_service": "order",
+          "provider_type": "gemini",
+          "model_name": "gemini-3.1-flash-lite",
+          "context_completeness": "UNKNOWN",
+          "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+          "report": {
+            "analysis_status": "INSUFFICIENT_EVIDENCE",
+            "suspected_root_cause": null,
+            "suspected_root_cause_service": null,
+            "affected_services": [
+              "order"
+            ],
+            "observations": [
+              {
+                "event_id": "b09fcc5c2ce4470889bcf91c4b2ccecc",
+                "service_name": "order",
+                "kind": "dependency_failure",
+                "value": "product"
+              },
+              {
+                "event_id": "5e19a10955494fbaa47ccd856793cd3a",
+                "service_name": "order",
+                "kind": "dependency_failure",
+                "value": "product"
+              },
+              {
+                "event_id": "d971ae1e61fa4e629280d44a98154bac",
+                "service_name": "order",
+                "kind": "message",
+                "value": "request_completed"
+              },
+              {
+                "event_id": "d971ae1e61fa4e629280d44a98154bac",
+                "service_name": "order",
+                "kind": "status",
+                "value": "502"
+              }
+            ],
+            "hypotheses": [
+              {
+                "text": "The order service failed due to a dependency failure in the product service.",
+                "event_ids": [
+                  "b09fcc5c2ce4470889bcf91c4b2ccecc",
+                  "5e19a10955494fbaa47ccd856793cd3a"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "event_id": "b09fcc5c2ce4470889bcf91c4b2ccecc",
+                "service_name": "order",
+                "observation": {
+                  "event_id": "b09fcc5c2ce4470889bcf91c4b2ccecc",
+                  "service_name": "order",
+                  "kind": "dependency_failure",
+                  "value": "product"
+                },
+                "supports_claim": "order service reports a dependency failure with product service"
+              }
+            ],
+            "missing_information": [
+              "Logs from the product service itself to confirm unavailability.",
+              "Health status of the product service during the incident timeframe."
+            ],
+            "recommended_checks": [
+              "Check product service availability logs.",
+              "Inspect product service resource utilization.",
+              "Check network connectivity between order and product services."
+            ],
+            "suggested_remediations": [
+              "Restart product service if it is found unresponsive.",
+              "Scale product service if overload is detected."
+            ],
+            "limitations": [
+              "Only order service logs are available; product service status remains unverified."
+            ],
+            "analysis_id": "d3bf665f8f124a7d9521602fa23163b4",
+            "evidence_event_ids": [
+              "b09fcc5c2ce4470889bcf91c4b2ccecc",
+              "5e19a10955494fbaa47ccd856793cd3a",
+              "d971ae1e61fa4e629280d44a98154bac"
+            ],
+            "validation_warnings": [
+              "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+              "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+            ]
+          },
+          "created_at": "2026-11-29T10:22:25.355599+00:00",
+          "report_reference": "incident-store:e5c7ee257fd649c9b9ae60bd1a3e2090",
+          "context_calls": 1,
+          "llm_calls": 1,
+          "prompt_version": "rca-evidence-v4",
+          "token_usage": {
+            "input_tokens": 861,
+            "output_tokens": 757,
+            "total_tokens": 1618
+          },
+          "analysis_status": "INSUFFICIENT_EVIDENCE",
+          "review_required": true,
+          "processing_time_ms": 3133.049,
+          "notification_status": "SUPPRESSED"
+        },
+        "replay_count": 0,
+        "last_replayed_at": null,
+        "context": {
+          "events": [
+            {
+              "event_id": "b09fcc5c2ce4470889bcf91c4b2ccecc",
+              "timestamp": "2026-11-29T10:18:13.624585+00:00",
+              "service_name": "order",
+              "span_id": "efe8be3fbdea68f2",
+              "level": "WARNING",
+              "message": "dependency_attempt_failed",
+              "status_code": 502,
+              "dependency_service": "product",
+              "error_type": "dependency_unavailable"
+            },
+            {
+              "event_id": "5e19a10955494fbaa47ccd856793cd3a",
+              "timestamp": "2026-11-29T10:18:13.625410+00:00",
+              "service_name": "order",
+              "span_id": "dcca5ed431437908",
+              "level": "ERROR",
+              "message": "dependency_exhausted",
+              "status_code": 502,
+              "dependency_service": "product",
+              "error_type": "dependency_unavailable"
+            },
+            {
+              "event_id": "d971ae1e61fa4e629280d44a98154bac",
+              "timestamp": "2026-11-29T10:18:13.625997+00:00",
+              "service_name": "order",
+              "span_id": "dcca5ed431437908",
+              "level": "ERROR",
+              "message": "request_completed",
+              "status_code": 502,
+              "dependency_service": null,
+              "error_type": null
+            }
+          ],
+          "completeness_status": "UNKNOWN",
+          "omitted_event_ids": []
+        },
+        "context_source": "snapshot_at_analysis"
+      },
+      "replay_reused_incident_without_generation": true,
+      "completed_at": "2026-11-29T10:22:28.705636+00:00"
+    },
+    {
+      "scenario": "cascade",
+      "mode": "cross_service",
+      "started_at": "2026-11-29T10:22:38.719836+00:00",
+      "status": "VALID_REPORT",
+      "request": {
+        "trace_id": "10c553b62c4f72c46aa33c09e4f17810",
+        "analysis_mode": "cross_service",
+        "request_id": "a97bba70b5be49d598d69c46c954a03c"
+      },
+      "http_status": 200,
+      "result": {
+        "incident_id": "0ca7b7cf6dde46289d901c27f98e4cb6",
+        "trace_id": "10c553b62c4f72c46aa33c09e4f17810",
+        "trigger_type": "scenario",
+        "analysis_mode": "cross_service",
+        "selected_service": null,
+        "provider_type": "gemini",
+        "model_name": "gemini-3.1-flash-lite",
+        "context_completeness": "PARTIAL",
+        "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+        "report": {
+          "analysis_status": "ANALYZED",
+          "suspected_root_cause": {
+            "text": "The product service experienced a 503 error, resulting in order service dependency failures.",
+            "event_ids": [
+              "e8887cd583cb48899edd8c942382c1e3",
+              "b09fcc5c2ce4470889bcf91c4b2ccecc",
+              "5e19a10955494fbaa47ccd856793cd3a"
+            ]
+          },
+          "suspected_root_cause_service": "product",
+          "affected_services": [
+            "product",
+            "order"
+          ],
+          "observations": [
+            {
+              "event_id": "e8887cd583cb48899edd8c942382c1e3",
+              "service_name": "product",
+              "kind": "status",
+              "value": "503"
+            },
+            {
+              "event_id": "b09fcc5c2ce4470889bcf91c4b2ccecc",
+              "service_name": "order",
+              "kind": "dependency_failure",
+              "value": "product"
+            },
+            {
+              "event_id": "5e19a10955494fbaa47ccd856793cd3a",
+              "service_name": "order",
+              "kind": "dependency_failure",
+              "value": "product"
+            }
+          ],
+          "hypotheses": [
+            {
+              "text": "The product service is overloaded or down, causing 503 errors and cascading failures in the order service.",
+              "event_ids": [
+                "e8887cd583cb48899edd8c942382c1e3",
+                "b09fcc5c2ce4470889bcf91c4b2ccecc",
+                "5e19a10955494fbaa47ccd856793cd3a"
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "event_id": "e8887cd583cb48899edd8c942382c1e3",
+              "service_name": "product",
+              "observation": {
+                "event_id": "e8887cd583cb48899edd8c942382c1e3",
+                "service_name": "product",
+                "kind": "status",
+                "value": "503"
+              },
+              "supports_claim": "Product service failed to handle request."
+            },
+            {
+              "event_id": "b09fcc5c2ce4470889bcf91c4b2ccecc",
+              "service_name": "order",
+              "observation": {
+                "event_id": "b09fcc5c2ce4470889bcf91c4b2ccecc",
+                "service_name": "order",
+                "kind": "dependency_failure",
+                "value": "product"
+              },
+              "supports_claim": "Order service dependency on product failed."
+            }
+          ],
+          "missing_information": [
+            "Internal logs for product service to identify root cause of 503 error.",
+            "Current infrastructure resource metrics for product service."
+          ],
+          "recommended_checks": [
+            "Check health status of product service instances.",
+            "Review recent deployment logs for product service."
+          ],
+          "suggested_remediations": [
+            "Scale product service instances if overloaded.",
+            "Restart product service if in a non-responsive state."
+          ],
+          "limitations": [
+            "The trace is partial, preventing a full end-to-end view."
+          ],
+          "analysis_id": "38549e727774450b86a762cbd5fa58a8",
+          "evidence_event_ids": [
+            "9ba991fe5a454a3fbcc2ff7fea380efe",
+            "e8887cd583cb48899edd8c942382c1e3",
+            "b09fcc5c2ce4470889bcf91c4b2ccecc",
+            "5e19a10955494fbaa47ccd856793cd3a",
+            "d971ae1e61fa4e629280d44a98154bac"
+          ],
+          "validation_warnings": [
+            "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+            "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+          ]
+        },
+        "created_at": "2026-11-29T10:22:38.778754+00:00",
+        "report_reference": "incident-store:0ca7b7cf6dde46289d901c27f98e4cb6",
+        "context_calls": 1,
+        "llm_calls": 1,
+        "prompt_version": "rca-evidence-v4",
+        "token_usage": {
+          "input_tokens": 1102,
+          "output_tokens": 937,
+          "total_tokens": 2039
+        },
+        "analysis_status": "COMPLETED",
+        "review_required": true,
+        "processing_time_ms": 3323.244,
+        "notification_status": "LOCAL_STORED",
+        "replayed": false
+      },
+      "dashboard": {
+        "incident": {
+          "incident_id": "0ca7b7cf6dde46289d901c27f98e4cb6",
+          "trace_id": "10c553b62c4f72c46aa33c09e4f17810",
+          "trigger_type": "scenario",
+          "analysis_mode": "cross_service",
+          "selected_service": null,
+          "provider_type": "gemini",
+          "model_name": "gemini-3.1-flash-lite",
+          "context_completeness": "PARTIAL",
+          "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+          "report": {
+            "analysis_status": "ANALYZED",
+            "suspected_root_cause": {
+              "text": "The product service experienced a 503 error, resulting in order service dependency failures.",
+              "event_ids": [
+                "e8887cd583cb48899edd8c942382c1e3",
+                "b09fcc5c2ce4470889bcf91c4b2ccecc",
+                "5e19a10955494fbaa47ccd856793cd3a"
+              ]
+            },
+            "suspected_root_cause_service": "product",
+            "affected_services": [
+              "product",
+              "order"
+            ],
+            "observations": [
+              {
+                "event_id": "e8887cd583cb48899edd8c942382c1e3",
+                "service_name": "product",
+                "kind": "status",
+                "value": "503"
+              },
+              {
+                "event_id": "b09fcc5c2ce4470889bcf91c4b2ccecc",
+                "service_name": "order",
+                "kind": "dependency_failure",
+                "value": "product"
+              },
+              {
+                "event_id": "5e19a10955494fbaa47ccd856793cd3a",
+                "service_name": "order",
+                "kind": "dependency_failure",
+                "value": "product"
+              }
+            ],
+            "hypotheses": [
+              {
+                "text": "The product service is overloaded or down, causing 503 errors and cascading failures in the order service.",
+                "event_ids": [
+                  "e8887cd583cb48899edd8c942382c1e3",
+                  "b09fcc5c2ce4470889bcf91c4b2ccecc",
+                  "5e19a10955494fbaa47ccd856793cd3a"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "event_id": "e8887cd583cb48899edd8c942382c1e3",
+                "service_name": "product",
+                "observation": {
+                  "event_id": "e8887cd583cb48899edd8c942382c1e3",
+                  "service_name": "product",
+                  "kind": "status",
+                  "value": "503"
+                },
+                "supports_claim": "Product service failed to handle request."
+              },
+              {
+                "event_id": "b09fcc5c2ce4470889bcf91c4b2ccecc",
+                "service_name": "order",
+                "observation": {
+                  "event_id": "b09fcc5c2ce4470889bcf91c4b2ccecc",
+                  "service_name": "order",
+                  "kind": "dependency_failure",
+                  "value": "product"
+                },
+                "supports_claim": "Order service dependency on product failed."
+              }
+            ],
+            "missing_information": [
+              "Internal logs for product service to identify root cause of 503 error.",
+              "Current infrastructure resource metrics for product service."
+            ],
+            "recommended_checks": [
+              "Check health status of product service instances.",
+              "Review recent deployment logs for product service."
+            ],
+            "suggested_remediations": [
+              "Scale product service instances if overloaded.",
+              "Restart product service if in a non-responsive state."
+            ],
+            "limitations": [
+              "The trace is partial, preventing a full end-to-end view."
+            ],
+            "analysis_id": "38549e727774450b86a762cbd5fa58a8",
+            "evidence_event_ids": [
+              "9ba991fe5a454a3fbcc2ff7fea380efe",
+              "e8887cd583cb48899edd8c942382c1e3",
+              "b09fcc5c2ce4470889bcf91c4b2ccecc",
+              "5e19a10955494fbaa47ccd856793cd3a",
+              "d971ae1e61fa4e629280d44a98154bac"
+            ],
+            "validation_warnings": [
+              "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+              "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+            ]
+          },
+          "created_at": "2026-11-29T10:22:38.778754+00:00",
+          "report_reference": "incident-store:0ca7b7cf6dde46289d901c27f98e4cb6",
+          "context_calls": 1,
+          "llm_calls": 1,
+          "prompt_version": "rca-evidence-v4",
+          "token_usage": {
+            "input_tokens": 1102,
+            "output_tokens": 937,
+            "total_tokens": 2039
+          },
+          "analysis_status": "COMPLETED",
+          "review_required": true,
+          "processing_time_ms": 3323.244,
+          "notification_status": "LOCAL_STORED"
+        },
+        "replay_count": 0,
+        "last_replayed_at": null,
+        "context": {
+          "events": [
+            {
+              "event_id": "9ba991fe5a454a3fbcc2ff7fea380efe",
+              "timestamp": "2026-11-29T10:18:13.607879+00:00",
+              "service_name": "user",
+              "span_id": "fd3a81025ae801af",
+              "level": "INFO",
+              "message": "request_completed",
+              "status_code": 200,
+              "dependency_service": null,
+              "error_type": null
+            },
+            {
+              "event_id": "e8887cd583cb48899edd8c942382c1e3",
+              "timestamp": "2026-11-29T10:18:13.620413+00:00",
+              "service_name": "product",
+              "span_id": "88aaf8812a178a98",
+              "level": "ERROR",
+              "message": "request_completed",
+              "status_code": 503,
+              "dependency_service": null,
+              "error_type": null
+            },
+            {
+              "event_id": "b09fcc5c2ce4470889bcf91c4b2ccecc",
+              "timestamp": "2026-11-29T10:18:13.624585+00:00",
+              "service_name": "order",
+              "span_id": "efe8be3fbdea68f2",
+              "level": "WARNING",
+              "message": "dependency_attempt_failed",
+              "status_code": 502,
+              "dependency_service": "product",
+              "error_type": "dependency_unavailable"
+            },
+            {
+              "event_id": "5e19a10955494fbaa47ccd856793cd3a",
+              "timestamp": "2026-11-29T10:18:13.625410+00:00",
+              "service_name": "order",
+              "span_id": "dcca5ed431437908",
+              "level": "ERROR",
+              "message": "dependency_exhausted",
+              "status_code": 502,
+              "dependency_service": "product",
+              "error_type": "dependency_unavailable"
+            },
+            {
+              "event_id": "d971ae1e61fa4e629280d44a98154bac",
+              "timestamp": "2026-11-29T10:18:13.625997+00:00",
+              "service_name": "order",
+              "span_id": "dcca5ed431437908",
+              "level": "ERROR",
+              "message": "request_completed",
+              "status_code": 502,
+              "dependency_service": null,
+              "error_type": null
+            }
+          ],
+          "completeness_status": "PARTIAL",
+          "omitted_event_ids": []
+        },
+        "context_source": "snapshot_at_analysis"
+      },
+      "replay_reused_incident_without_generation": true,
+      "completed_at": "2026-11-29T10:22:42.207481+00:00"
+    },
+    {
+      "scenario": "timeout",
+      "mode": "single_service",
+      "started_at": "2026-11-29T10:22:58.235923+00:00",
+      "status": "VALID_REPORT",
+      "request": {
+        "trace_id": "c531dd17a9d2db594ec1d1189b84cb86",
+        "analysis_mode": "single_service",
+        "request_id": "52b4785b5d1440c19dc02cbb7ac60ced",
+        "service_name": "order"
+      },
+      "http_status": 200,
+      "result": {
+        "incident_id": "531f2c968424421aa96d48770e270b50",
+        "trace_id": "c531dd17a9d2db594ec1d1189b84cb86",
+        "trigger_type": "scenario",
+        "analysis_mode": "single_service",
+        "selected_service": "order",
+        "provider_type": "gemini",
+        "model_name": "gemini-3.1-flash-lite",
+        "context_completeness": "UNKNOWN",
+        "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+        "report": {
+          "analysis_status": "INSUFFICIENT_EVIDENCE",
+          "suspected_root_cause": null,
+          "suspected_root_cause_service": null,
+          "affected_services": [
+            "order"
+          ],
+          "observations": [
+            {
+              "event_id": "a0f196f826f84501b7a7f7edad8c1ee5",
+              "service_name": "order",
+              "kind": "dependency_failure",
+              "value": "product"
+            },
+            {
+              "event_id": "d3c7f56780934dc28898b08c57e715e9",
+              "service_name": "order",
+              "kind": "dependency_failure",
+              "value": "product"
+            },
+            {
+              "event_id": "c439f7d6b2e84ffb991d9621b047a298",
+              "service_name": "order",
+              "kind": "message",
+              "value": "request_completed"
+            }
+          ],
+          "hypotheses": [
+            {
+              "text": "The order service experienced a timeout while waiting for a response from the product service.",
+              "event_ids": [
+                "a0f196f826f84501b7a7f7edad8c1ee5",
+                "d3c7f56780934dc28898b08c57e715e9"
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "event_id": "a0f196f826f84501b7a7f7edad8c1ee5",
+              "service_name": "order",
+              "observation": {
+                "event_id": "a0f196f826f84501b7a7f7edad8c1ee5",
+                "service_name": "order",
+                "kind": "dependency_failure",
+                "value": "product"
+              },
+              "supports_claim": "The order service failed to communicate with the product service due to a timeout."
+            }
+          ],
+          "missing_information": [
+            "Direct logs from the product service showing the state of requested operations.",
+            "CPU/Memory usage metrics for product service during the incident window."
+          ],
+          "recommended_checks": [
+            "Examine product service logs for latency spikes or error status codes at the time of the order service request.",
+            "Review product service infrastructure health during 2026-11-29T10:20:52."
+          ],
+          "suggested_remediations": [
+            "Investigate potential performance bottlenecks in the product service.",
+            "Increase timeout thresholds if product service load is consistently high but functional."
+          ],
+          "limitations": [
+            "No evidence exists from the product service itself, only dependency failure reports from the order service.",
+            "Evidence is limited to a single trace with missing context."
+          ],
+          "analysis_id": "34befcba34f148a1ab4635e8c7f4a059",
+          "evidence_event_ids": [
+            "a0f196f826f84501b7a7f7edad8c1ee5",
+            "d3c7f56780934dc28898b08c57e715e9",
+            "c439f7d6b2e84ffb991d9621b047a298"
+          ],
+          "validation_warnings": [
+            "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+            "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+          ]
+        },
+        "created_at": "2026-11-29T10:22:58.321308+00:00",
+        "report_reference": "incident-store:531f2c968424421aa96d48770e270b50",
+        "context_calls": 1,
+        "llm_calls": 1,
+        "prompt_version": "rca-evidence-v4",
+        "token_usage": {
+          "input_tokens": 876,
+          "output_tokens": 715,
+          "total_tokens": 1591
+        },
+        "analysis_status": "INSUFFICIENT_EVIDENCE",
+        "review_required": true,
+        "processing_time_ms": 2774.569,
+        "notification_status": "SUPPRESSED",
+        "replayed": false
+      },
+      "dashboard": {
+        "incident": {
+          "incident_id": "531f2c968424421aa96d48770e270b50",
+          "trace_id": "c531dd17a9d2db594ec1d1189b84cb86",
+          "trigger_type": "scenario",
+          "analysis_mode": "single_service",
+          "selected_service": "order",
+          "provider_type": "gemini",
+          "model_name": "gemini-3.1-flash-lite",
+          "context_completeness": "UNKNOWN",
+          "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+          "report": {
+            "analysis_status": "INSUFFICIENT_EVIDENCE",
+            "suspected_root_cause": null,
+            "suspected_root_cause_service": null,
+            "affected_services": [
+              "order"
+            ],
+            "observations": [
+              {
+                "event_id": "a0f196f826f84501b7a7f7edad8c1ee5",
+                "service_name": "order",
+                "kind": "dependency_failure",
+                "value": "product"
+              },
+              {
+                "event_id": "d3c7f56780934dc28898b08c57e715e9",
+                "service_name": "order",
+                "kind": "dependency_failure",
+                "value": "product"
+              },
+              {
+                "event_id": "c439f7d6b2e84ffb991d9621b047a298",
+                "service_name": "order",
+                "kind": "message",
+                "value": "request_completed"
+              }
+            ],
+            "hypotheses": [
+              {
+                "text": "The order service experienced a timeout while waiting for a response from the product service.",
+                "event_ids": [
+                  "a0f196f826f84501b7a7f7edad8c1ee5",
+                  "d3c7f56780934dc28898b08c57e715e9"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "event_id": "a0f196f826f84501b7a7f7edad8c1ee5",
+                "service_name": "order",
+                "observation": {
+                  "event_id": "a0f196f826f84501b7a7f7edad8c1ee5",
+                  "service_name": "order",
+                  "kind": "dependency_failure",
+                  "value": "product"
+                },
+                "supports_claim": "The order service failed to communicate with the product service due to a timeout."
+              }
+            ],
+            "missing_information": [
+              "Direct logs from the product service showing the state of requested operations.",
+              "CPU/Memory usage metrics for product service during the incident window."
+            ],
+            "recommended_checks": [
+              "Examine product service logs for latency spikes or error status codes at the time of the order service request.",
+              "Review product service infrastructure health during 2026-11-29T10:20:52."
+            ],
+            "suggested_remediations": [
+              "Investigate potential performance bottlenecks in the product service.",
+              "Increase timeout thresholds if product service load is consistently high but functional."
+            ],
+            "limitations": [
+              "No evidence exists from the product service itself, only dependency failure reports from the order service.",
+              "Evidence is limited to a single trace with missing context."
+            ],
+            "analysis_id": "34befcba34f148a1ab4635e8c7f4a059",
+            "evidence_event_ids": [
+              "a0f196f826f84501b7a7f7edad8c1ee5",
+              "d3c7f56780934dc28898b08c57e715e9",
+              "c439f7d6b2e84ffb991d9621b047a298"
+            ],
+            "validation_warnings": [
+              "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+              "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+            ]
+          },
+          "created_at": "2026-11-29T10:22:58.321308+00:00",
+          "report_reference": "incident-store:531f2c968424421aa96d48770e270b50",
+          "context_calls": 1,
+          "llm_calls": 1,
+          "prompt_version": "rca-evidence-v4",
+          "token_usage": {
+            "input_tokens": 876,
+            "output_tokens": 715,
+            "total_tokens": 1591
+          },
+          "analysis_status": "INSUFFICIENT_EVIDENCE",
+          "review_required": true,
+          "processing_time_ms": 2774.569,
+          "notification_status": "SUPPRESSED"
+        },
+        "replay_count": 0,
+        "last_replayed_at": null,
+        "context": {
+          "events": [
+            {
+              "event_id": "a0f196f826f84501b7a7f7edad8c1ee5",
+              "timestamp": "2026-11-29T10:20:52.391926+00:00",
+              "service_name": "order",
+              "span_id": "4d99e4c225292e9c",
+              "level": "WARNING",
+              "message": "dependency_attempt_failed",
+              "status_code": 504,
+              "dependency_service": "product",
+              "error_type": "dependency_timeout"
+            },
+            {
+              "event_id": "d3c7f56780934dc28898b08c57e715e9",
+              "timestamp": "2026-11-29T10:20:52.392335+00:00",
+              "service_name": "order",
+              "span_id": "4e750d0659234bb7",
+              "level": "ERROR",
+              "message": "dependency_exhausted",
+              "status_code": 504,
+              "dependency_service": "product",
+              "error_type": "dependency_timeout"
+            },
+            {
+              "event_id": "c439f7d6b2e84ffb991d9621b047a298",
+              "timestamp": "2026-11-29T10:20:52.392580+00:00",
+              "service_name": "order",
+              "span_id": "4e750d0659234bb7",
+              "level": "ERROR",
+              "message": "request_completed",
+              "status_code": 504,
+              "dependency_service": null,
+              "error_type": null
+            }
+          ],
+          "completeness_status": "UNKNOWN",
+          "omitted_event_ids": []
+        },
+        "context_source": "snapshot_at_analysis"
+      },
+      "replay_reused_incident_without_generation": true,
+      "completed_at": "2026-11-29T10:23:01.230404+00:00"
+    },
+    {
+      "scenario": "timeout",
+      "mode": "cross_service",
+      "started_at": "2026-11-29T10:23:11.240845+00:00",
+      "status": "FAILED",
+      "request": {
+        "trace_id": "c531dd17a9d2db594ec1d1189b84cb86",
+        "analysis_mode": "cross_service",
+        "request_id": "e3c805eb916f4b43b6d2e1a6709bb3f7"
+      },
+      "http_status": 502,
+      "result": {
+        "incident_id": "62d4da4272164b33a99d3cd838758001",
+        "trace_id": "c531dd17a9d2db594ec1d1189b84cb86",
+        "trigger_type": "scenario",
+        "analysis_mode": "cross_service",
+        "selected_service": null,
+        "provider_type": "gemini",
+        "model_name": "gemini-3.1-flash-lite",
+        "context_completeness": "PARTIAL",
+        "evidence_validation_status": "FAILED",
+        "report": null,
+        "created_at": "2026-11-29T10:23:11.299419+00:00",
+        "report_reference": "incident-store:62d4da4272164b33a99d3cd838758001",
+        "context_calls": 1,
+        "llm_calls": 1,
+        "analysis_error_code": "INVALID_MODEL_OUTPUT",
+        "analysis_status": "VALIDATION_FAILED",
+        "review_required": true,
+        "processing_time_ms": 3930.835,
+        "notification_status": "SUPPRESSED",
+        "replayed": false
+      },
+      "dashboard": {
+        "incident": {
+          "incident_id": "62d4da4272164b33a99d3cd838758001",
+          "trace_id": "c531dd17a9d2db594ec1d1189b84cb86",
+          "trigger_type": "scenario",
+          "analysis_mode": "cross_service",
+          "selected_service": null,
+          "provider_type": "gemini",
+          "model_name": "gemini-3.1-flash-lite",
+          "context_completeness": "PARTIAL",
+          "evidence_validation_status": "FAILED",
+          "report": null,
+          "created_at": "2026-11-29T10:23:11.299419+00:00",
+          "report_reference": "incident-store:62d4da4272164b33a99d3cd838758001",
+          "context_calls": 1,
+          "llm_calls": 1,
+          "analysis_error_code": "INVALID_MODEL_OUTPUT",
+          "analysis_status": "VALIDATION_FAILED",
+          "review_required": true,
+          "processing_time_ms": 3930.835,
+          "notification_status": "SUPPRESSED"
+        },
+        "replay_count": 0,
+        "last_replayed_at": null,
+        "context": {
+          "events": [
+            {
+              "event_id": "29ab04d240c94995b38e0c9b0b11a98b",
+              "timestamp": "2026-11-29T10:20:50.384603+00:00",
+              "service_name": "user",
+              "span_id": "ee65f3c08eada1e5",
+              "level": "INFO",
+              "message": "request_completed",
+              "status_code": 200,
+              "dependency_service": null,
+              "error_type": null
+            },
+            {
+              "event_id": "a0f196f826f84501b7a7f7edad8c1ee5",
+              "timestamp": "2026-11-29T10:20:52.391926+00:00",
+              "service_name": "order",
+              "span_id": "4d99e4c225292e9c",
+              "level": "WARNING",
+              "message": "dependency_attempt_failed",
+              "status_code": 504,
+              "dependency_service": "product",
+              "error_type": "dependency_timeout"
+            },
+            {
+              "event_id": "d3c7f56780934dc28898b08c57e715e9",
+              "timestamp": "2026-11-29T10:20:52.392335+00:00",
+              "service_name": "order",
+              "span_id": "4e750d0659234bb7",
+              "level": "ERROR",
+              "message": "dependency_exhausted",
+              "status_code": 504,
+              "dependency_service": "product",
+              "error_type": "dependency_timeout"
+            },
+            {
+              "event_id": "c439f7d6b2e84ffb991d9621b047a298",
+              "timestamp": "2026-11-29T10:20:52.392580+00:00",
+              "service_name": "order",
+              "span_id": "4e750d0659234bb7",
+              "level": "ERROR",
+              "message": "request_completed",
+              "status_code": 504,
+              "dependency_service": null,
+              "error_type": null
+            },
+            {
+              "event_id": "ed7209ecea594944b2d306edd6e36130",
+              "timestamp": "2026-11-29T10:20:52.661284+00:00",
+              "service_name": "product",
+              "span_id": "77ec457b93440f31",
+              "level": "INFO",
+              "message": "request_completed",
+              "status_code": 200,
+              "dependency_service": null,
+              "error_type": null
+            }
+          ],
+          "completeness_status": "PARTIAL",
+          "omitted_event_ids": []
+        },
+        "context_source": "snapshot_at_analysis"
+      },
+      "completed_at": "2026-11-29T10:23:15.252365+00:00"
+    },
+    {
+      "scenario": "timeout",
+      "mode": "cross_service",
+      "started_at": "2026-11-29T10:23:35.409932+00:00",
+      "status": "FAILED",
+      "request": {
+        "trace_id": "c531dd17a9d2db594ec1d1189b84cb86",
+        "analysis_mode": "cross_service",
+        "request_id": "86ffd7a5ac594f6cb4999117dc0eb9ec"
+      },
+      "http_status": 502,
+      "result": {
+        "incident_id": "1bf0bc84a9fb4e1faecc5f6d8ed2ebd0",
+        "trace_id": "c531dd17a9d2db594ec1d1189b84cb86",
+        "trigger_type": "scenario",
+        "analysis_mode": "cross_service",
+        "selected_service": null,
+        "provider_type": "gemini",
+        "model_name": "gemini-3.1-flash-lite",
+        "context_completeness": "PARTIAL",
+        "evidence_validation_status": "FAILED",
+        "report": null,
+        "created_at": "2026-11-29T10:23:35.497093+00:00",
+        "report_reference": "incident-store:1bf0bc84a9fb4e1faecc5f6d8ed2ebd0",
+        "context_calls": 1,
+        "llm_calls": 1,
+        "analysis_error_code": "INVALID_MODEL_OUTPUT",
+        "analysis_status": "VALIDATION_FAILED",
+        "review_required": true,
+        "processing_time_ms": 3825.593,
+        "notification_status": "SUPPRESSED",
+        "replayed": false
+      },
+      "dashboard": {
+        "incident": {
+          "incident_id": "1bf0bc84a9fb4e1faecc5f6d8ed2ebd0",
+          "trace_id": "c531dd17a9d2db594ec1d1189b84cb86",
+          "trigger_type": "scenario",
+          "analysis_mode": "cross_service",
+          "selected_service": null,
+          "provider_type": "gemini",
+          "model_name": "gemini-3.1-flash-lite",
+          "context_completeness": "PARTIAL",
+          "evidence_validation_status": "FAILED",
+          "report": null,
+          "created_at": "2026-11-29T10:23:35.497093+00:00",
+          "report_reference": "incident-store:1bf0bc84a9fb4e1faecc5f6d8ed2ebd0",
+          "context_calls": 1,
+          "llm_calls": 1,
+          "analysis_error_code": "INVALID_MODEL_OUTPUT",
+          "analysis_status": "VALIDATION_FAILED",
+          "review_required": true,
+          "processing_time_ms": 3825.593,
+          "notification_status": "SUPPRESSED"
+        },
+        "replay_count": 0,
+        "last_replayed_at": null,
+        "context": {
+          "events": [
+            {
+              "event_id": "29ab04d240c94995b38e0c9b0b11a98b",
+              "timestamp": "2026-11-29T10:20:50.384603+00:00",
+              "service_name": "user",
+              "span_id": "ee65f3c08eada1e5",
+              "level": "INFO",
+              "message": "request_completed",
+              "status_code": 200,
+              "dependency_service": null,
+              "error_type": null
+            },
+            {
+              "event_id": "a0f196f826f84501b7a7f7edad8c1ee5",
+              "timestamp": "2026-11-29T10:20:52.391926+00:00",
+              "service_name": "order",
+              "span_id": "4d99e4c225292e9c",
+              "level": "WARNING",
+              "message": "dependency_attempt_failed",
+              "status_code": 504,
+              "dependency_service": "product",
+              "error_type": "dependency_timeout"
+            },
+            {
+              "event_id": "d3c7f56780934dc28898b08c57e715e9",
+              "timestamp": "2026-11-29T10:20:52.392335+00:00",
+              "service_name": "order",
+              "span_id": "4e750d0659234bb7",
+              "level": "ERROR",
+              "message": "dependency_exhausted",
+              "status_code": 504,
+              "dependency_service": "product",
+              "error_type": "dependency_timeout"
+            },
+            {
+              "event_id": "c439f7d6b2e84ffb991d9621b047a298",
+              "timestamp": "2026-11-29T10:20:52.392580+00:00",
+              "service_name": "order",
+              "span_id": "4e750d0659234bb7",
+              "level": "ERROR",
+              "message": "request_completed",
+              "status_code": 504,
+              "dependency_service": null,
+              "error_type": null
+            },
+            {
+              "event_id": "ed7209ecea594944b2d306edd6e36130",
+              "timestamp": "2026-11-29T10:20:52.661284+00:00",
+              "service_name": "product",
+              "span_id": "77ec457b93440f31",
+              "level": "INFO",
+              "message": "request_completed",
+              "status_code": 200,
+              "dependency_service": null,
+              "error_type": null
+            }
+          ],
+          "completeness_status": "PARTIAL",
+          "omitted_event_ids": []
+        },
+        "context_source": "snapshot_at_analysis"
+      },
+      "completed_at": "2026-11-29T10:23:39.344880+00:00"
+    },
+    {
+      "scenario": "timeout",
+      "mode": "cross_service",
+      "started_at": "2026-11-29T10:24:57.469875+00:00",
+      "status": "FAILED",
+      "request": {
+        "trace_id": "c531dd17a9d2db594ec1d1189b84cb86",
+        "analysis_mode": "cross_service",
+        "request_id": "207d9d43aa184ce6b05ef562c351812a"
+      },
+      "http_status": 502,
+      "result": {
+        "incident_id": "55f5b5791312421e916afa8e170fb100",
+        "trace_id": "c531dd17a9d2db594ec1d1189b84cb86",
+        "trigger_type": "scenario",
+        "analysis_mode": "cross_service",
+        "selected_service": null,
+        "provider_type": "gemini",
+        "model_name": "gemini-3.1-flash-lite",
+        "context_completeness": "PARTIAL",
+        "evidence_validation_status": "FAILED",
+        "report": null,
+        "created_at": "2026-11-29T10:24:57.640227+00:00",
+        "report_reference": "incident-store:55f5b5791312421e916afa8e170fb100",
+        "context_calls": 1,
+        "llm_calls": 1,
+        "analysis_error_code": "INVALID_MODEL_OUTPUT",
+        "analysis_status": "VALIDATION_FAILED",
+        "review_required": true,
+        "processing_time_ms": 34695.491,
+        "notification_status": "SUPPRESSED",
+        "replayed": false
+      },
+      "dashboard": {
+        "incident": {
+          "incident_id": "55f5b5791312421e916afa8e170fb100",
+          "trace_id": "c531dd17a9d2db594ec1d1189b84cb86",
+          "trigger_type": "scenario",
+          "analysis_mode": "cross_service",
+          "selected_service": null,
+          "provider_type": "gemini",
+          "model_name": "gemini-3.1-flash-lite",
+          "context_completeness": "PARTIAL",
+          "evidence_validation_status": "FAILED",
+          "report": null,
+          "created_at": "2026-11-29T10:24:57.640227+00:00",
+          "report_reference": "incident-store:55f5b5791312421e916afa8e170fb100",
+          "context_calls": 1,
+          "llm_calls": 1,
+          "analysis_error_code": "INVALID_MODEL_OUTPUT",
+          "analysis_status": "VALIDATION_FAILED",
+          "review_required": true,
+          "processing_time_ms": 34695.491,
+          "notification_status": "SUPPRESSED"
+        },
+        "replay_count": 0,
+        "last_replayed_at": null,
+        "context": {
+          "events": [
+            {
+              "event_id": "29ab04d240c94995b38e0c9b0b11a98b",
+              "timestamp": "2026-11-29T10:20:50.384603+00:00",
+              "service_name": "user",
+              "span_id": "ee65f3c08eada1e5",
+              "level": "INFO",
+              "message": "request_completed",
+              "status_code": 200,
+              "dependency_service": null,
+              "error_type": null
+            },
+            {
+              "event_id": "a0f196f826f84501b7a7f7edad8c1ee5",
+              "timestamp": "2026-11-29T10:20:52.391926+00:00",
+              "service_name": "order",
+              "span_id": "4d99e4c225292e9c",
+              "level": "WARNING",
+              "message": "dependency_attempt_failed",
+              "status_code": 504,
+              "dependency_service": "product",
+              "error_type": "dependency_timeout"
+            },
+            {
+              "event_id": "d3c7f56780934dc28898b08c57e715e9",
+              "timestamp": "2026-11-29T10:20:52.392335+00:00",
+              "service_name": "order",
+              "span_id": "4e750d0659234bb7",
+              "level": "ERROR",
+              "message": "dependency_exhausted",
+              "status_code": 504,
+              "dependency_service": "product",
+              "error_type": "dependency_timeout"
+            },
+            {
+              "event_id": "c439f7d6b2e84ffb991d9621b047a298",
+              "timestamp": "2026-11-29T10:20:52.392580+00:00",
+              "service_name": "order",
+              "span_id": "4e750d0659234bb7",
+              "level": "ERROR",
+              "message": "request_completed",
+              "status_code": 504,
+              "dependency_service": null,
+              "error_type": null
+            },
+            {
+              "event_id": "ed7209ecea594944b2d306edd6e36130",
+              "timestamp": "2026-11-29T10:20:52.661284+00:00",
+              "service_name": "product",
+              "span_id": "77ec457b93440f31",
+              "level": "INFO",
+              "message": "request_completed",
+              "status_code": 200,
+              "dependency_service": null,
+              "error_type": null
+            }
+          ],
+          "completeness_status": "PARTIAL",
+          "omitted_event_ids": []
+        },
+        "context_source": "snapshot_at_analysis"
+      },
+      "completed_at": "2026-11-29T10:25:32.351331+00:00"
+    }
+  ],
+  "completed_at": "2026-11-29T10:25:42.357890+00:00"
+}

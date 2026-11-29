@@ -1,0 +1,67 @@
+{
+  "groups": [
+    [
+      "managed_incidents",
+      [
+        "PK id; UNIQUE correlation",
+        "UNIQUE(namespace, trace_id)",
+        "trace_version, phase_rank, document"
+      ]
+    ],
+    [
+      "incident_revisions",
+      [
+        "FK incident_id → managed_incidents",
+        "PK(incident_id, kind, source_id)",
+        "trace_version, payload_sha256"
+      ]
+    ],
+    [
+      "incident_timeline",
+      [
+        "PK id; FK incident_id",
+        "UNIQUE(incident_id, event_key)",
+        "event, occurred_at, source"
+      ]
+    ],
+    [
+      "incident_status_history",
+      [
+        "PK id; incident_id logical reference",
+        "previous_status, new_status",
+        "actor_id, reason, changed_at",
+        "Không khai báo FK trong SQL"
+      ]
+    ],
+    [
+      "incident_receipts",
+      [
+        "PK(source_id, outbox_id)",
+        "incident_id logical; outcome",
+        "processed_at, latency_ms"
+      ]
+    ],
+    [
+      "incident_metrics",
+      [
+        "PK name",
+        "value INTEGER NOT NULL"
+      ]
+    ]
+  ],
+  "relations": [
+    [
+      "managed_incidents",
+      "incident_revisions",
+      "incident_id FK"
+    ],
+    [
+      "managed_incidents",
+      "incident_timeline",
+      "incident_id FK"
+    ]
+  ],
+  "sources": [
+    "thesis-log-anomaly/app/incident_store.py"
+  ]
+}

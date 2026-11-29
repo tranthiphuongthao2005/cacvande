@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170mm" height="133.45mm" viewBox="0 0 1000 785">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="45" font-family="Arial, sans-serif" font-size="25" fill="#172B3A" text-anchor="start" font-weight="bold">D33  |  Kho dữ liệu phụ trợ và điều phối</text>
+<rect x="40" y="100" width="450" height="250" rx="7" fill="#EAF1F7" stroke="#24577B" stroke-width="1.7"/>
+<text x="58" y="134" font-family="Arial, sans-serif" font-size="21" fill="#172B3A" text-anchor="start" font-weight="bold">producer accounting</text>
+<line x1="40" y1="150" x2="490" y2="150" stroke="#24577B" stroke-width="1.7"/>
+<text x="58" y="180" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">events PK(run,trace,sequence)</text>
+<text x="58" y="207" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">UNIQUE(run,trace,event_id)</text>
+<text x="58" y="234" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">seals PK(run,trace)</text>
+<rect x="530" y="100" width="450" height="250" rx="7" fill="#E5F3EF" stroke="#16847C" stroke-width="1.7"/>
+<text x="548" y="134" font-family="Arial, sans-serif" font-size="21" fill="#172B3A" text-anchor="start" font-weight="bold">scenario store</text>
+<line x1="530" y1="150" x2="980" y2="150" stroke="#16847C" stroke-width="1.7"/>
+<text x="548" y="180" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">incidents PK request_digest</text>
+<text x="548" y="207" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">UNIQUE incident_id; signature</text>
+<text x="548" y="234" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">incident_views PK incident_id</text>
+<rect x="40" y="385" width="450" height="250" rx="7" fill="#FCF2DC" stroke="#B57B28" stroke-width="1.7"/>
+<text x="58" y="419" font-family="Arial, sans-serif" font-size="21" fill="#172B3A" text-anchor="start" font-weight="bold">monitoring control tables</text>
+<line x1="40" y1="435" x2="490" y2="435" stroke="#B57B28" stroke-width="1.7"/>
+<text x="58" y="465" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">checkpoint PK id=1</text>
+<text x="58" y="492" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">failures FK trace_id</text>
+<text x="58" y="519" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">metrics PK name; worker_status PK id</text>
+<rect x="530" y="385" width="450" height="250" rx="7" fill="#EAF1F7" stroke="#24577B" stroke-width="1.7"/>
+<text x="548" y="419" font-family="Arial, sans-serif" font-size="21" fill="#172B3A" text-anchor="start" font-weight="bold">outbox / settings / counters</text>
+<line x1="530" y1="435" x2="980" y2="435" stroke="#24577B" stroke-width="1.7"/>
+<text x="548" y="465" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">incident_outbox PK id</text>
+<text x="548" y="492" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">incident_outbox_source PK id=1</text>
+<text x="548" y="519" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">context_settings/status PK id=1</text>
+<text x="548" y="546" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">context_counters / incident_metrics</text>
+<text x="40" y="730.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="start">PK: khóa chính; FK: khóa ngoại SQL. Quan hệ logic liên store không phải FK. Xem schema_complete.sql.</text>
+</svg>

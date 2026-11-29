@@ -1,0 +1,80 @@
+[
+  {
+    "id": "S01",
+    "title": "Cấu trúc hai project",
+    "filename": "S01_workspace_structure.png",
+    "status": "MANUAL_REQUIRED"
+  },
+  {
+    "id": "S02",
+    "title": "Encoder GKI/RoPE",
+    "filename": "S02_encoder_code.png",
+    "status": "MANUAL_REQUIRED"
+  },
+  {
+    "id": "S03",
+    "title": "Thuật toán LA-MP",
+    "filename": "S03_lamp_code.png",
+    "status": "MANUAL_REQUIRED"
+  },
+  {
+    "id": "S04",
+    "title": "Kết quả HDFS đã lưu",
+    "filename": "S04_saved_final_metrics.png",
+    "status": "MANUAL_REQUIRED"
+  },
+  {
+    "id": "S05",
+    "title": "Container và trạng thái dịch vụ",
+    "filename": "S05_docker_containers.png",
+    "status": "MANUAL_REQUIRED"
+  },
+  {
+    "id": "S06",
+    "title": "API nghiệp vụ ở Postman",
+    "filename": "S06_postman_order_history.png",
+    "status": "MANUAL_REQUIRED"
+  },
+  {
+    "id": "S07",
+    "title": "Hybrid fallback",
+    "filename": "S07_hybrid_fallback.png",
+    "status": "MANUAL_REQUIRED"
+  },
+  {
+    "id": "S08",
+    "title": "Elasticsearch mapping và số log",
+    "filename": "S08_elasticsearch_saved_verification.png",
+    "status": "MANUAL_REQUIRED"
+  },
+  {
+    "id": "S11",
+    "title": "Monitoring/Context package integrity",
+    "filename": "S11_context_reconciliation.png",
+    "status": "MANUAL_REQUIRED"
+  },
+  {
+    "id": "S12",
+    "title": "20 slot LLM development",
+    "filename": "S12_llm_20_slots.png",
+    "status": "MANUAL_REQUIRED"
+  },
+  {
+    "id": "S24",
+    "title": "RCA review và nhãn",
+    "filename": "S24_benchmark_readiness.png",
+    "status": "MANUAL_REQUIRED"
+  },
+  {
+    "id": "S25",
+    "title": "Kiểm tra toàn vẹn tài nguyên",
+    "filename": "S25_integrity.png",
+    "status": "MANUAL_REQUIRED"
+  },
+  {
+    "id": "S26",
+    "title": "GitHub và lịch sử đóng góp",
+    "filename": "S26_github_history.png",
+    "status": "MANUAL_REQUIRED"
+  }
+]

@@ -1,0 +1,27 @@
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.1500\linewidth}>{\RaggedRight\arraybackslash}p{0.1500\linewidth}>{\RaggedRight\arraybackslash}p{0.1500\linewidth}>{\RaggedRight\arraybackslash}p{0.1500\linewidth}>{\RaggedRight\arraybackslash}p{0.1500\linewidth}>{\RaggedRight\arraybackslash}p{0.1500\linewidth}}
+\caption{Danh sách Benchmark Scenario}\label{tab:benchmark-scenarios}\\
+\toprule
+Scenario & Kỳ vọng HTTP & Cơ chế & Root service (lab) & Trạng thái & Nguồn \\
+\midrule
+\endfirsthead
+\toprule
+Scenario & Kỳ vọng HTTP & Cơ chế & Root service (lab) & Trạng thái & Nguồn \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+normal & 201 & None & None & LIVE\_\allowbreak{}SAVED scenario; không tương đương RCA độc lập & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}ground\_\allowbreak{}truth.json; thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}run\_\allowbreak{}scenario.py \\
+timeout & 504 & response\_\allowbreak{}timeout & product & LIVE\_\allowbreak{}SAVED scenario; không tương đương RCA độc lập & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}ground\_\allowbreak{}truth.json; thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}run\_\allowbreak{}scenario.py \\
+unavailable & 503 & service\_\allowbreak{}unavailable & product & LIVE\_\allowbreak{}SAVED scenario; không tương đương RCA độc lập & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}ground\_\allowbreak{}truth.json; thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}run\_\allowbreak{}scenario.py \\
+database & 503 & database\_\allowbreak{}connection\_\allowbreak{}failure & order & LIVE\_\allowbreak{}SAVED scenario; không tương đương RCA độc lập & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}ground\_\allowbreak{}truth.json; thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}run\_\allowbreak{}scenario.py \\
+processing & 500 & processing\_\allowbreak{}failure & order & LIVE\_\allowbreak{}SAVED scenario; không tương đương RCA độc lập & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}ground\_\allowbreak{}truth.json; thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}run\_\allowbreak{}scenario.py \\
+retry & 502 & retry\_\allowbreak{}exhaustion & product & LIVE\_\allowbreak{}SAVED scenario; không tương đương RCA độc lập & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}ground\_\allowbreak{}truth.json; thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}run\_\allowbreak{}scenario.py \\
+cascade & 502 & cascading\_\allowbreak{}dependency\_\allowbreak{}failure & product & LIVE\_\allowbreak{}SAVED scenario; không tương đương RCA độc lập & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}ground\_\allowbreak{}truth.json; thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}run\_\allowbreak{}scenario.py \\
+\end{longtable}
+\endgroup
+% Normal/Processing/Database/Timeout/Cascade có thêm campaign pipeline live; Unavailable/Retry có scenario/collection evidence, không tự nhận có full pipeline live.
+% Sources: thesis-log-anomaly/experiments/ground_truth.json; thesis-log-anomaly/experiments/run_scenario.py

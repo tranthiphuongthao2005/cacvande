@@ -1,0 +1,5 @@
+﻿scenario,completion_to_detection_ms,completion_to_incident_ms,completion_to_report_ms,source
+processing,29.242612,29.330706999999997,33.214691,thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json
+database,31.424568999999998,32.311047,36.650555,thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json
+timeout,23.514391,23.789009999999998,28.874886999999998,thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json
+cascade,18.076505,18.806635,45.492492,thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json

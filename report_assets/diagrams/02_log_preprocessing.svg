@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170mm" height="219.81mm" viewBox="0 0 1000 1293">
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="43" font-family="Arial, sans-serif" font-size="26" fill="#172B3A" text-anchor="start" font-weight="bold">D02  |  Quy trình tiền xử lý log</text>
+<text x="50" y="79" font-family="Arial, sans-serif" font-size="18" fill="#526574" text-anchor="start">Kiến trúc / quy trình theo mã nguồn đã lưu</text>
+<line x1="500.0" y1="227" x2="500.0" y2="276" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="276" x2="495.6851701525622" y2="268.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="276" x2="504.3148298474378" y2="268.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="381" x2="500.0" y2="430" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="430" x2="495.6851701525622" y2="422.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="430" x2="504.3148298474378" y2="422.10175694298664" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="535" x2="500.0" y2="584" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="584" x2="495.6851701525622" y2="576.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="584" x2="504.3148298474378" y2="576.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="687" x2="500.0" y2="714.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="714.0" x2="268.5" y2="714.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="268.5" y1="714.0" x2="268.5" y2="738" stroke="#475569" stroke-width="1.7"/>
+<line x1="268.5" y1="738" x2="264.1851701525622" y2="730.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<line x1="268.5" y1="738" x2="272.8148298474378" y2="730.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="687" x2="500.0" y2="714.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="714.0" x2="731.5" y2="714.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="731.5" y1="714.0" x2="731.5" y2="738" stroke="#475569" stroke-width="1.7"/>
+<line x1="731.5" y1="738" x2="727.1851701525621" y2="730.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<line x1="731.5" y1="738" x2="735.8148298474379" y2="730.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<line x1="268.5" y1="841" x2="268.5" y2="868.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="268.5" y1="868.0" x2="500.0" y2="868.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="868.0" x2="500.0" y2="892" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="892" x2="495.6851701525622" y2="884.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="892" x2="504.3148298474378" y2="884.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<line x1="731.5" y1="841" x2="731.5" y2="868.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="731.5" y1="868.0" x2="500.0" y2="868.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="868.0" x2="500.0" y2="892" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="892" x2="495.6851701525622" y2="884.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="892" x2="504.3148298474378" y2="884.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="997" x2="500.0" y2="1046" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="1046" x2="495.6851701525622" y2="1038.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<line x1="500.0" y1="1046" x2="504.3148298474378" y2="1038.1017569429866" stroke="#475569" stroke-width="1.7"/>
+<rect x="50.0" y="125" width="900.0" height="100" rx="9" fill="#EAF1F7" stroke="#24577B" stroke-width="1.7"/>
+<text x="500.0" y="181.5" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">Raw log + label sidecar</text>
+<rect x="50.0" y="279" width="900.0" height="100" rx="9" fill="#EAF1F7" stroke="#24577B" stroke-width="1.7"/>
+<text x="500.0" y="323.0" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">BGL: window 20 / stride 20</text>
+<text x="500.0" y="348.0" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">HDFS: session theo BlockId</text>
+<rect x="50.0" y="433" width="900.0" height="100" rx="9" fill="#EAF1F7" stroke="#24577B" stroke-width="1.7"/>
+<text x="500.0" y="489.5" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">Tách train / test; kiểm tra overlap</text>
+<rect x="50.0" y="587" width="900.0" height="100" rx="9" fill="#EAF1F7" stroke="#24577B" stroke-width="1.7"/>
+<text x="500.0" y="643.5" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">Fit Drain trên training; transform với cây đã freeze</text>
+<rect x="50.0" y="741" width="437.0" height="100" rx="9" fill="#EAF1F7" stroke="#24577B" stroke-width="1.7"/>
+<text x="268.5" y="797.5" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">Template → SBERT 768D</text>
+<rect x="513.0" y="741" width="437.0" height="100" rx="9" fill="#EAF1F7" stroke="#24577B" stroke-width="1.7"/>
+<text x="731.5" y="797.5" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">Tham số → key / type / char / signed log1p</text>
+<rect x="50.0" y="895" width="900.0" height="100" rx="9" fill="#EAF1F7" stroke="#24577B" stroke-width="1.7"/>
+<text x="500.0" y="951.5" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">Pad / truncate; NPZ x, y, p_key, p_type, p_val, p_num</text>
+<rect x="50.0" y="1049" width="900.0" height="100" rx="9" fill="#EAF1F7" stroke="#24577B" stroke-width="1.7"/>
+<text x="500.0" y="1105.5" font-family="Arial, sans-serif" font-size="20" fill="#172B3A" text-anchor="middle">Manifest: lineage, vocabulary, class counts, SHA-256</text>
+<text x="50" y="1233.0" font-family="Arial, sans-serif" font-size="17" fill="#526574" text-anchor="start">BGL window 20; HDFS window 50 trong pipeline tái lập. Nhãn không đưa vào feature encoder.</text>
+</svg>

@@ -1,0 +1,89 @@
+{
+  "title": "Incident Management",
+  "chapter": 6,
+  "nodes": [
+    {
+      "id": "d",
+      "text": "Detection / Context / Workflow outbox",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "handoff",
+      "text": "Claim → xác minh lineage/hash → receipt idempotent",
+      "x": 50.0,
+      "y": 279,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "store",
+      "text": "Managed incident + revisions + timeline + read projection",
+      "x": 50.0,
+      "y": 433,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "open",
+      "text": "OPEN → INVESTIGATING → RESOLVED → CLOSED",
+      "x": 50.0,
+      "y": 587,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "review",
+      "text": "Analysis status riêng: PENDING, ANALYZED, NEEDS_REVIEW, ...",
+      "x": 50.0,
+      "y": 741,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "api",
+      "text": "API list/detail/evidence/history + dashboard",
+      "x": 50.0,
+      "y": 895,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    }
+  ],
+  "edges": [
+    [
+      "d",
+      "handoff"
+    ],
+    [
+      "handoff",
+      "store"
+    ],
+    [
+      "store",
+      "open"
+    ],
+    [
+      "open",
+      "review"
+    ],
+    [
+      "review",
+      "api"
+    ]
+  ],
+  "note": "OPEN cũng có thể → RESOLVED; RESOLVED có thể → OPEN. CLOSED terminal; update dùng expected_version.",
+  "sources": [
+    "thesis-log-anomaly/app/incident_handoff.py",
+    "thesis-log-anomaly/app/incident_store.py",
+    "thesis-log-anomaly/app/incident_models.py",
+    "thesis-log-anomaly/app/incident_dashboard_projection.py"
+  ]
+}

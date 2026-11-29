@@ -1,0 +1,16 @@
+sequenceDiagram
+  participant a as App / ELK
+  participant w as Worker
+  participant d as Detection
+  participant c as Context
+  participant n as n8n / LLM
+  participant i as Incident
+  a->>w: Poll log và ổn định trace
+  w->>d: AUTO detect(trace_id)
+  d->>w: RULE_BASED + evidence; fallback domain
+  w->>c: Detection event → Context job
+  c->>n: Package immutable → Dispatcher / webhook
+  w->>i: Outbox Detection tạo incident sớm
+  n->>n: Gemini + evidence validation
+  n->>i: Workflow Result → Handoff
+  i->>i: Revision + dashboard projection

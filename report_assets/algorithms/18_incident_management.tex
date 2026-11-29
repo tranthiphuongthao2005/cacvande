@@ -1,0 +1,12 @@
+\begin{algorithm}[htbp]
+\caption{Incident Management}\label{alg:incident-management}
+\begin{algorithmic}[1]
+\State Outbox capture eligible anomaly mới; Normal/\allowbreak{}recovered/\allowbreak{}insufficient/\allowbreak{}error không tự mở incident.
+\State Handoff claim FIFO/\allowbreak{}lease; xác minh binding/\allowbreak{}hash/\allowbreak{}provider/\allowbreak{}mock/\allowbreak{}evidence; gửi destination.
+\State Destination transaction ghi receipt cùng incident/\allowbreak{}revision/\allowbreak{}projection; source ACK sau commit; replay bị receipt chặn trùng.
+\State Correlation theo canonical(namespace,trace\_\allowbreak{}id); latest state ưu tiên trace\_\allowbreak{}version, không tự thay lifecycle.
+\State PATCH lifecycle theo transition map và expected\_\allowbreak{}version; ghi actor/\allowbreak{}reason/\allowbreak{}history nguyên tử.
+\State Read API/\allowbreak{}dashboard lấy current projection và lịch sử; không auto-remediation hoặc human-verification giả.
+\end{algorithmic}
+\end{algorithm}
+% Sources: thesis-log-anomaly/app/incident_store.py:67-467 (IncidentStore); thesis-log-anomaly/app/incident_handoff.py:124-147 (Worker); thesis-log-anomaly/app/incident_models.py:34-37 (StatusChange)

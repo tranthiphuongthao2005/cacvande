@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170mm" height="113.90mm" viewBox="0 0 1000 670">
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="43" font-family="Arial, sans-serif" font-size="26" fill="#172B3A" text-anchor="start" font-weight="bold">Kết quả kiểm thử được tài liệu ghi nhận</text>
+<text x="50" y="79" font-family="Arial, sans-serif" font-size="18" fill="#526574" text-anchor="start">Các suite chồng lấn; không cộng tổng; không chạy lại</text>
+<text x="95" y="139" font-family="Arial, sans-serif" font-size="19" fill="#172B3A" text-anchor="start">Số test</text>
+<line x1="105" y1="530.0" x2="950" y2="530.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="536.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">0</text>
+<line x1="105" y1="460.0" x2="950" y2="460.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="466.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">75</text>
+<line x1="105" y1="390.0" x2="950" y2="390.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="396.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">149</text>
+<line x1="105" y1="320.0" x2="950" y2="320.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="326.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">224</text>
+<line x1="105" y1="250.0" x2="950" y2="250.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="256.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">298</text>
+<line x1="105" y1="180.0" x2="950" y2="180.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="186.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">373</text>
+<line x1="105" y1="180" x2="105" y2="530" stroke="#475569" stroke-width="1.7"/>
+<line x1="105" y1="530" x2="950" y2="530" stroke="#475569" stroke-width="1.7"/>
+<rect x="115" y="105" width="17" height="17" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1.4"/>
+<text x="141" y="120" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">PASS</text>
+<rect x="295" y="105" width="17" height="17" rx="0" fill="#16847C" stroke="#16847C" stroke-width="1.4"/>
+<text x="321" y="120" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">SKIP</text>
+<rect x="176.08333333333334" y="263.2904022109528" width="64.5" height="266.7095977890472" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1"/>
+<text x="208.33333333333334" y="251.29040221095278" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">284</text>
+<rect x="251.08333333333337" y="520.6088169792589" width="64.5" height="9.391183020741096" rx="0" fill="#16847C" stroke="#16847C" stroke-width="1"/>
+<text x="283.33333333333337" y="508.6088169792589" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">10</text>
+<text x="245.83333333333334" y="558" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="middle">9.6</text>
+<rect x="457.75" y="245.4471544715447" width="64.5" height="284.5528455284553" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1"/>
+<text x="490.0" y="233.4471544715447" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">303</text>
+<rect x="532.75" y="520.6088169792589" width="64.5" height="9.391183020741096" rx="0" fill="#16847C" stroke="#16847C" stroke-width="1"/>
+<text x="565.0" y="508.6088169792589" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">10</text>
+<text x="527.5" y="558" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="middle">9.7 offline</text>
+<rect x="739.4166666666667" y="298.03777938769485" width="64.5" height="231.96222061230515" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1"/>
+<text x="771.6666666666667" y="286.03777938769485" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">247</text>
+<text x="846.6666666666667" y="518" font-family="Arial, sans-serif" font-size="16" fill="#172B3A" text-anchor="middle">N/R</text>
+<text x="809.1666666666667" y="558" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="middle">Pipeline</text>
+<text x="70" y="626.0" font-family="Arial, sans-serif" font-size="16" fill="#526574" text-anchor="start">Pipeline: skip không được báo cáo riêng; biểu đồ chỉ ghi PASS cho suite này.</text>
+</svg>

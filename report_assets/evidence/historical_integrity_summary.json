@@ -1,0 +1,122 @@
+{
+  "checks": 2459,
+  "status_counts": {
+    "PASS": 2443,
+    "MISMATCH": 16
+  },
+  "failed_checks": [
+    {
+      "manifest": "thesis-log-anomaly/experiments/system_e2e_9_7/test_plan.sha256",
+      "path": "thesis-log-anomaly/experiments/system_e2e_9_7/test_plan.json",
+      "expected": "2c7feee86a2a0ebc58b57dde3d4a6b6053b52aedd6f285081e75d6cf45756435",
+      "actual": "3207e2f5c61d76f6ebbf69f9f0e9d9c94657d2c36b44713f70e1aea5dad3206e",
+      "status": "MISMATCH"
+    },
+    {
+      "manifest": "thesis-log-anomaly/experiments/benchmark_7a8r_exploratory/evaluation_plan.json",
+      "path": "thesis-log-anomaly/app/llm_analysis.py",
+      "expected": "90decdbaaa527ecf47571bc2485917a6f7291c01ea37c3c1b8a3855fe65c0c1d",
+      "actual": "99ef30bf0ca065dfaf79fb3927133e4a2a31d9c79bf8f50eb31c526fd5d58126",
+      "status": "MISMATCH"
+    },
+    {
+      "manifest": "thesis-log-anomaly/experiments/benchmark_7a8r_exploratory/evaluation_plan.json",
+      "path": "thesis-log-anomaly/app/llm_provider.py",
+      "expected": "3c3ce219b304f589f7d02afb8b75b3d90fbd94bed108b25e924c9f612c16fc46",
+      "actual": "12b7c96cb5d686812106b457d8cbb15995018b70a76be849fe0f496d3c093f77",
+      "status": "MISMATCH"
+    },
+    {
+      "manifest": "thesis-log-anomaly/experiments/benchmark_7a8r_exploratory_v4/evaluation_plan.json",
+      "path": "thesis-log-anomaly/app/llm_provider.py",
+      "expected": "fc21b1d30942005d9b6493f1e0b175dfd7e8e1b542a20beef5caf8dff2d47c61",
+      "actual": "12b7c96cb5d686812106b457d8cbb15995018b70a76be849fe0f496d3c093f77",
+      "status": "MISMATCH"
+    },
+    {
+      "manifest": "thesis-log-anomaly/experiments/benchmark_7a8r_exploratory_v4_1200/evaluation_plan.json",
+      "path": "thesis-log-anomaly/app/llm_provider.py",
+      "expected": "fc21b1d30942005d9b6493f1e0b175dfd7e8e1b542a20beef5caf8dff2d47c61",
+      "actual": "12b7c96cb5d686812106b457d8cbb15995018b70a76be849fe0f496d3c093f77",
+      "status": "MISMATCH"
+    },
+    {
+      "manifest": "thesis-log-anomaly/experiments/benchmark_7a8r_exploratory_v4_1200_timeout60/evaluation_plan.json",
+      "path": "thesis-log-anomaly/app/llm_provider.py",
+      "expected": "cf6f2c1ea236a3b2b029acb2ee7bf9fc122e14bff00bb625c415d34f10621a1f",
+      "actual": "12b7c96cb5d686812106b457d8cbb15995018b70a76be849fe0f496d3c093f77",
+      "status": "MISMATCH"
+    },
+    {
+      "manifest": "thesis-log-anomaly/experiments/benchmark_7a8r_exploratory_v4_retry/evaluation_plan.json",
+      "path": "thesis-log-anomaly/app/llm_provider.py",
+      "expected": "cf6f2c1ea236a3b2b029acb2ee7bf9fc122e14bff00bb625c415d34f10621a1f",
+      "actual": "12b7c96cb5d686812106b457d8cbb15995018b70a76be849fe0f496d3c093f77",
+      "status": "MISMATCH"
+    },
+    {
+      "manifest": "thesis-log-anomaly/experiments/benchmark_7a8r_exploratory_v4_retry_v2/evaluation_plan.json",
+      "path": "thesis-log-anomaly/app/llm_provider.py",
+      "expected": "b6b096577164e1c0677dfeaa9ef2e5cdc1a0ce73ac1265b36ec3439dc311bc44",
+      "actual": "12b7c96cb5d686812106b457d8cbb15995018b70a76be849fe0f496d3c093f77",
+      "status": "MISMATCH"
+    },
+    {
+      "manifest": "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_20/evaluation_plan.json",
+      "path": "thesis-log-anomaly/app/llm_provider.py",
+      "expected": "b6b096577164e1c0677dfeaa9ef2e5cdc1a0ce73ac1265b36ec3439dc311bc44",
+      "actual": "12b7c96cb5d686812106b457d8cbb15995018b70a76be849fe0f496d3c093f77",
+      "status": "MISMATCH"
+    },
+    {
+      "manifest": "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_20_timeout_retry/evaluation_plan.json",
+      "path": "thesis-log-anomaly/app/llm_provider.py",
+      "expected": "b6b096577164e1c0677dfeaa9ef2e5cdc1a0ce73ac1265b36ec3439dc311bc44",
+      "actual": "12b7c96cb5d686812106b457d8cbb15995018b70a76be849fe0f496d3c093f77",
+      "status": "MISMATCH"
+    },
+    {
+      "manifest": "thesis-log-anomaly/experiments/gemini_smoke_7b1/gemini-smoke-7b1-007.execution.json",
+      "path": "thesis-log-anomaly/experiments/gemini_smoke_7b1/private/gemini-smoke-7b1-007.single_service.raw.txt",
+      "expected": "4b759176b93bc42253fbf08c908bfaa998571cbceffde5a25896070b9ae3d284",
+      "actual": "d3c3ad65d67710e5d88b5532b1b213499c972e3475287ae357ad223f296534f9",
+      "status": "MISMATCH"
+    },
+    {
+      "manifest": "thesis-log-anomaly/experiments/gemini_smoke_7b1/gemini-smoke-7b1-007.execution.json",
+      "path": "thesis-log-anomaly/experiments/gemini_smoke_7b1/private/gemini-smoke-7b1-007.single_service.raw.txt",
+      "expected": "4b759176b93bc42253fbf08c908bfaa998571cbceffde5a25896070b9ae3d284",
+      "actual": "d3c3ad65d67710e5d88b5532b1b213499c972e3475287ae357ad223f296534f9",
+      "status": "MISMATCH"
+    },
+    {
+      "manifest": "thesis-log-anomaly/experiments/gemini_smoke_7b1/gemini-smoke-7b1-007.single.result.json",
+      "path": "thesis-log-anomaly/experiments/gemini_smoke_7b1/private/gemini-smoke-7b1-007.single_service.raw.txt",
+      "expected": "4b759176b93bc42253fbf08c908bfaa998571cbceffde5a25896070b9ae3d284",
+      "actual": "d3c3ad65d67710e5d88b5532b1b213499c972e3475287ae357ad223f296534f9",
+      "status": "MISMATCH"
+    },
+    {
+      "manifest": "thesis-log-anomaly/experiments/gemini_smoke_7b1/gemini-smoke-7b1-008.execution.json",
+      "path": "thesis-log-anomaly/experiments/gemini_smoke_7b1/private/gemini-smoke-7b1-008.single_service.raw.txt",
+      "expected": "d7d93f7642a6a5c9d92e6ccd89d5ea2a62849e3e9a7297920fec70baed5cf40b",
+      "actual": "309d979079c6bb604403f7f7d89c685cf9b85469bb8b9b266c2ecf44ab819146",
+      "status": "MISMATCH"
+    },
+    {
+      "manifest": "thesis-log-anomaly/experiments/gemini_smoke_7b1/gemini-smoke-7b1-008.execution.json",
+      "path": "thesis-log-anomaly/experiments/gemini_smoke_7b1/private/gemini-smoke-7b1-008.single_service.raw.txt",
+      "expected": "d7d93f7642a6a5c9d92e6ccd89d5ea2a62849e3e9a7297920fec70baed5cf40b",
+      "actual": "309d979079c6bb604403f7f7d89c685cf9b85469bb8b9b266c2ecf44ab819146",
+      "status": "MISMATCH"
+    },
+    {
+      "manifest": "thesis-log-anomaly/experiments/gemini_smoke_7b1/gemini-smoke-7b1-008.single.result.json",
+      "path": "thesis-log-anomaly/experiments/gemini_smoke_7b1/private/gemini-smoke-7b1-008.single_service.raw.txt",
+      "expected": "d7d93f7642a6a5c9d92e6ccd89d5ea2a62849e3e9a7297920fec70baed5cf40b",
+      "actual": "309d979079c6bb604403f7f7d89c685cf9b85469bb8b9b266c2ecf44ab819146",
+      "status": "MISMATCH"
+    }
+  ],
+  "note": "Includes overlapping hash references; not unique files. No baseline rewritten. Source changes invalidate formal comparability; descriptive newer run has separate scope."
+}

@@ -1,0 +1,3 @@
+﻿method,metric,n_seeds,mean,std_ddof1,source
+single,macro_f1,20,0.7152040073132746,0.02950685772577129,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+length_two,macro_f1,20,0.756584911695467,0.11551553267224797,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv

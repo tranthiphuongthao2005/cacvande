@@ -1,0 +1,12 @@
+flowchart TB
+  before["Trước: raw log → MeCoLog offline → metrics"]
+  method["Cải tiến: LA-MP trên inference đã khóa"]
+  after["Sau: User / Product / Order → Filebeat → Elasticsearch"]
+  router["Monitoring → Hybrid AUTO → Rule-based fallback"]
+  analysis["Context Package → n8n → Gemini + validation"]
+  incident["Incident Management → read projection → dashboard"]
+  before --> method
+  method --> after
+  after --> router
+  router --> analysis
+  analysis --> incident

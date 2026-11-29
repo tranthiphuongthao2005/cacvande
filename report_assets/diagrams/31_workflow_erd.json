@@ -1,0 +1,55 @@
+{
+  "groups": [
+    [
+      "workflow_jobs",
+      [
+        "PK package_id; UNIQUE job_id",
+        "trace_id, trace_version, state",
+        "claim_token, execution_token",
+        "execution_id, timestamps"
+      ]
+    ],
+    [
+      "workflow_attempts",
+      [
+        "PK id",
+        "FK package_id → workflow_jobs",
+        "phase, code, latency_ms"
+      ]
+    ],
+    [
+      "workflow_results",
+      [
+        "PK/FK job_id → workflow_jobs.job_id",
+        "UNIQUE package_id; detection_event_id",
+        "context_payload_sha256, response_sha256",
+        "evidence_event_ids, document"
+      ]
+    ],
+    [
+      "gemini_generation_attempts",
+      [
+        "PK job_id",
+        "run_id",
+        "started_at",
+        "Không khai báo FK trong SQL"
+      ]
+    ]
+  ],
+  "relations": [
+    [
+      "workflow_jobs",
+      "workflow_attempts",
+      "package_id FK"
+    ],
+    [
+      "workflow_jobs",
+      "workflow_results",
+      "job_id FK"
+    ]
+  ],
+  "sources": [
+    "thesis-log-anomaly/app/workflow_store.py",
+    "thesis-log-anomaly/app/gemini_package_api.py"
+  ]
+}

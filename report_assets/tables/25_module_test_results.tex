@@ -1,0 +1,28 @@
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.1800\linewidth}>{\RaggedRight\arraybackslash}p{0.1800\linewidth}>{\RaggedRight\arraybackslash}p{0.1800\linewidth}>{\RaggedRight\arraybackslash}p{0.1800\linewidth}>{\RaggedRight\arraybackslash}p{0.1800\linewidth}}
+\caption{Kết quả kiểm thử theo module/\allowbreak{}campaign}\label{tab:module-test-results}\\
+\toprule
+Module/\allowbreak{}campaign & Kết quả báo cáo & Phạm vi & Loại & Nguồn \\
+\midrule
+\endfirsthead
+\toprule
+Module/\allowbreak{}campaign & Kết quả báo cáo & Phạm vi & Loại & Nguồn \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Giai đoạn 1 & 14 PASS & Unit/\allowbreak{}API + PostgreSQL/\allowbreak{}W3C/\allowbreak{}scenarios & LIVE\_\allowbreak{}INTEGRATION\_\allowbreak{}REPORTED & thesis-log-anomaly/\allowbreak{}docs/\allowbreak{}VERIFICATION.md \\
+LLM mock giai đoạn 5 & 40 PASS & LLM mock + regression & MOCK + LOCAL HTTP & thesis-log-anomaly/\allowbreak{}docs/\allowbreak{}LLM\_\allowbreak{}VERIFICATION.md \\
+Micro compatibility & 26 PASS & Pilot + schema + PostgreSQL regression & LIVE\_\allowbreak{}COLLECTED; MODEL\_\allowbreak{}FORWARD=false & thesis-log-anomaly/\allowbreak{}docs/\allowbreak{}SCORING\_\allowbreak{}READINESS.md \\
+Hybrid 9.2 & 25 unit +10 API +62 regression PASS; 10 PG SKIP & Model-ready là dependency-injected test double & OFFLINE/\allowbreak{}MOCK & thesis-log-anomaly/\allowbreak{}docs/\allowbreak{}STAGE\_\allowbreak{}9\_\allowbreak{}2\_\allowbreak{}HYBRID\_\allowbreak{}DETECTION\_\allowbreak{}ROUTER.md \\
+Incident 9.6 & 284 PASS;10 SKIP & 15 unit/\allowbreak{}API +11 pipeline +258 regression & OFFLINE/\allowbreak{}MOCK & thesis-log-anomaly/\allowbreak{}docs/\allowbreak{}STAGE\_\allowbreak{}9\_\allowbreak{}6\_\allowbreak{}INCIDENT\_\allowbreak{}MANAGEMENT.md \\
+Stage 9.7 & 303 PASS;10 SKIP & 284 regression +19 preflight & OFFLINE; live campaign preparation & thesis-log-anomaly/\allowbreak{}docs/\allowbreak{}STAGE\_\allowbreak{}9\_\allowbreak{}7\_\allowbreak{}READINESS.md \\
+Pipeline regression latest & 247 PASS & Selected affected modules; skip NOT\_\allowbreak{}REPORTED & DOCUMENTED\_\allowbreak{}SAVED & thesis-log-anomaly/\allowbreak{}docs/\allowbreak{}AUTOMATIC\_\allowbreak{}PIPELINE\_\allowbreak{}EVALUATION.md \\
+7A.7 baseline full regression & 130 PASS/\allowbreak{}1 FAIL & Processing fixture INTERMITTENT\_\allowbreak{}UNRESOLVED & HISTORICAL\_\allowbreak{}FAILURE\_\allowbreak{}RETAINED & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}benchmark\_\allowbreak{}7a8/\allowbreak{}benchmark\_\allowbreak{}lock\_\allowbreak{}readiness.json \\
+\end{longtable}
+\endgroup
+% Không chạy pytest trong nhiệm vụ này. Test source inventory riêng không phải kết quả thực thi; các suite chồng lấn nên không cộng.
+% Sources: thesis-log-anomaly/docs/VERIFICATION.md; thesis-log-anomaly/docs/LLM_VERIFICATION.md; thesis-log-anomaly/docs/SCORING_READINESS.md; thesis-log-anomaly/docs/STAGE_9_2_HYBRID_DETECTION_ROUTER.md; thesis-log-anomaly/docs/STAGE_9_6_INCIDENT_MANAGEMENT.md; thesis-log-anomaly/docs/STAGE_9_7_READINESS.md; thesis-log-anomaly/docs/AUTOMATIC_PIPELINE_EVALUATION.md; thesis-log-anomaly/experiments/benchmark_7a8/benchmark_lock_readiness.json

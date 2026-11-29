@@ -1,0 +1,108 @@
+{
+  "title": "Rule-based Detection R01–R08",
+  "chapter": 6,
+  "nodes": [
+    {
+      "id": "snapshot",
+      "text": "Snapshot cùng trace_id từ Elasticsearch",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "normalize",
+      "text": "Strict schema; dedup; loại event ID xung đột",
+      "x": 50.0,
+      "y": 279,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "local",
+      "text": "R01 HTTP 5xx; R02 timeout\nR03 database; R04 processing",
+      "x": 50.0,
+      "y": 433,
+      "width": 437.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "dep",
+      "text": "R05 unavailable; R06 retry\nR07 chuỗi cascade; R08 error",
+      "x": 513.0,
+      "y": 433,
+      "width": 437.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "check",
+      "text": "Có bất kỳ rule match nào?",
+      "x": 50.0,
+      "y": 587,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "yes",
+      "text": "Có: ANOMALY\nseverity + evidence IDs",
+      "x": 50.0,
+      "y": 741,
+      "width": 437.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "none",
+      "text": "Không: diagnostics → INSUFFICIENT_DATA\nCòn lại: NO_ANOMALY_DETECTED",
+      "x": 513.0,
+      "y": 741,
+      "width": 437.0,
+      "height": 100,
+      "color": 2
+    }
+  ],
+  "edges": [
+    [
+      "snapshot",
+      "normalize"
+    ],
+    [
+      "normalize",
+      "local"
+    ],
+    [
+      "normalize",
+      "dep"
+    ],
+    [
+      "local",
+      "check"
+    ],
+    [
+      "dep",
+      "check"
+    ],
+    [
+      "check",
+      "yes",
+      "Có"
+    ],
+    [
+      "check",
+      "none",
+      "Không"
+    ]
+  ],
+  "note": "R07 chỉ xét khi snapshot không truncated/invalid/conflicting. ANOMALY không đồng nghĩa root cause đã xác minh.",
+  "sources": [
+    "thesis-log-anomaly/app/rule_detection.py:79-104 (normalize)",
+    "thesis-log-anomaly/app/rule_detection.py:107-123 (event_rules)",
+    "thesis-log-anomaly/app/rule_detection.py:126-153 (cascade_evidence)",
+    "thesis-log-anomaly/app/rule_detection.py:156-203 (detect)"
+  ]
+}

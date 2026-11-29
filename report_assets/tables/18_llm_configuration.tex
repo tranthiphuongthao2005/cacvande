@@ -1,0 +1,30 @@
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.3000\linewidth}>{\RaggedRight\arraybackslash}p{0.3000\linewidth}>{\RaggedRight\arraybackslash}p{0.3000\linewidth}}
+\caption{Cấu hình LLM theo từng nhánh}\label{tab:llm-configuration}\\
+\toprule
+Hạng mục & Cấu hình & Nguồn \\
+\midrule
+\endfirsthead
+\toprule
+Hạng mục & Cấu hình & Nguồn \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Provider adapters & mock /\allowbreak{} openai /\allowbreak{} gemini & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}llm\_\allowbreak{}provider.py \\
+Gemini model & gemini-3.1-flash-lite & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}llm\_\allowbreak{}provider.py \\
+Prompt/\allowbreak{}config hiện tại & rca-evidence-v4 /\allowbreak{} rca-v1 & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}llm\_\allowbreak{}analysis.py \\
+Output schema & ModelAnalysis strict; unknown fields forbidden & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}llm\_\allowbreak{}analysis.py \\
+Single/\allowbreak{}Cross development & 1200 output tokens; timeout60; 20 slots/\allowbreak{}25 attempts/\allowbreak{}5 retries & thesis-log-anomaly/\allowbreak{}docs/\allowbreak{}BENCHMARK\_\allowbreak{}7A8R\_\allowbreak{}V4\_\allowbreak{}DEVELOPMENT\_\allowbreak{}RESULTS.md \\
+Package adapter pipeline & 2400 output tokens; timeout 40000 ms; input budget 16000 bytes & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}gemini\_\allowbreak{}package\_\allowbreak{}api.py; thesis-log-anomaly/\allowbreak{}app/\allowbreak{}workflow\_\allowbreak{}gemini.py \\
+Generation config & candidate\_\allowbreak{}count=1; thinking MINIMAL; auto function calling disabled & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}llm\_\allowbreak{}provider.py \\
+Temperature & NOT\_\allowbreak{}EXPLICITLY\_\allowbreak{}SET trong provider code & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}llm\_\allowbreak{}provider.py \\
+Estimated cost & None; NOT\_\allowbreak{}AVAILABLE & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}llm\_\allowbreak{}analysis.py \\
+OpenAI live & NOT\_\allowbreak{}TESTED\_\allowbreak{}LIVE; SDK fixture có tài liệu & thesis-log-anomaly/\allowbreak{}docs/\allowbreak{}LLM\_\allowbreak{}VERIFICATION.md \\
+\end{longtable}
+\endgroup
+% 
+% Sources: thesis-log-anomaly/app/llm_provider.py; thesis-log-anomaly/app/gemini_package_api.py; thesis-log-anomaly/docs/BENCHMARK_7A8R_V4_DEVELOPMENT_RESULTS.md

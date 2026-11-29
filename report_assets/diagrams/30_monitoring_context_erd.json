@@ -1,0 +1,77 @@
+{
+  "groups": [
+    [
+      "traces",
+      [
+        "PK trace_id",
+        "version, status, window_start",
+        "token, claimed_version, lease_until"
+      ]
+    ],
+    [
+      "observed",
+      [
+        "PK event_id; FK trace_id → traces",
+        "payload, event_time, conflicted"
+      ]
+    ],
+    [
+      "results",
+      [
+        "PK idempotency_key; FK trace_id",
+        "UNIQUE(trace_id, trace_version)",
+        "document, detected_at"
+      ]
+    ],
+    [
+      "context_jobs",
+      [
+        "PK event_id; trace_id, trace_version",
+        "UNIQUE(trace_id, trace_version)",
+        "state, attempts, token, lease_until"
+      ]
+    ],
+    [
+      "context_packages",
+      [
+        "PK package_id; UNIQUE event_id",
+        "FK event_id → context_jobs",
+        "trace_id, trace_version, document"
+      ]
+    ],
+    [
+      "context_attempts",
+      [
+        "PK id; FK event_id → context_jobs",
+        "attempted_at, attempt, code",
+        "retrieval_ms, processing_ms"
+      ]
+    ]
+  ],
+  "relations": [
+    [
+      "traces",
+      "observed",
+      "trace_id FK"
+    ],
+    [
+      "traces",
+      "results",
+      "trace_id FK"
+    ],
+    [
+      "context_jobs",
+      "context_packages",
+      "event_id FK"
+    ],
+    [
+      "context_jobs",
+      "context_attempts",
+      "event_id FK"
+    ]
+  ],
+  "sources": [
+    "thesis-log-anomaly/app/monitoring_store.py",
+    "thesis-log-anomaly/app/context_integration_store.py"
+  ]
+}

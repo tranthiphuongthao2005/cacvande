@@ -1,0 +1,117 @@
+{
+  "title": "Distributed Tracing theo W3C",
+  "chapter": 6,
+  "nodes": [
+    {
+      "id": "incoming",
+      "text": "Incoming traceparent / tracestate",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "order",
+      "text": "Order SERVER span; trace_id chung",
+      "x": 50.0,
+      "y": 279,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "cu",
+      "text": "CLIENT span cho mỗi lần GET User",
+      "x": 50.0,
+      "y": 433,
+      "width": 437.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "cp",
+      "text": "CLIENT span cho mỗi lần GET Product",
+      "x": 513.0,
+      "y": 433,
+      "width": 437.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "su",
+      "text": "User SERVER span từ header đã inject",
+      "x": 50.0,
+      "y": 587,
+      "width": 437.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "sp",
+      "text": "Product SERVER span từ header đã inject",
+      "x": 513.0,
+      "y": 587,
+      "width": 437.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "out",
+      "text": "Response x-trace-id; app log có span_id / request_id",
+      "x": 50.0,
+      "y": 741,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "export",
+      "text": "ConsoleSpanExporter → stdout; app JSONL → ELK",
+      "x": 50.0,
+      "y": 895,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    }
+  ],
+  "edges": [
+    [
+      "incoming",
+      "order"
+    ],
+    [
+      "order",
+      "cu"
+    ],
+    [
+      "order",
+      "cp"
+    ],
+    [
+      "cu",
+      "su"
+    ],
+    [
+      "cp",
+      "sp"
+    ],
+    [
+      "su",
+      "out"
+    ],
+    [
+      "sp",
+      "out"
+    ],
+    [
+      "out",
+      "export"
+    ]
+  ],
+  "note": "Không có Jaeger hoặc Tempo trong cấu hình đã kiểm kê; không vẽ backend tracing chưa tồn tại.",
+  "sources": [
+    "thesis-log-anomaly/app/api.py",
+    "thesis-log-anomaly/app/telemetry.py"
+  ]
+}

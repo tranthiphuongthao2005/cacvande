@@ -1,0 +1,118 @@
+{
+  "title": "Single-service và Cross-service Context",
+  "chapter": 7,
+  "nodes": [
+    {
+      "id": "same",
+      "text": "Cùng trace và cùng snapshot cutoff",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "single",
+      "text": "Single-service\nES term service_name = order",
+      "x": 50.0,
+      "y": 279,
+      "width": 437.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "cross",
+      "text": "Cross-service\nUser + Product + Order cùng trace",
+      "x": 513.0,
+      "y": 279,
+      "width": 437.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "sc",
+      "text": "Caller symptoms / dependency target\nKhông fetch log target",
+      "x": 50.0,
+      "y": 433,
+      "width": 437.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "cc",
+      "text": "Thêm quan sát service đích\nKhông tự suy quan hệ nhân quả",
+      "x": 513.0,
+      "y": 433,
+      "width": 437.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "sp",
+      "text": "Thường UNKNOWN trong cohort đã lưu",
+      "x": 50.0,
+      "y": 587,
+      "width": 437.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "cp",
+      "text": "PARTIAL trong cohort đã lưu",
+      "x": 513.0,
+      "y": 587,
+      "width": 437.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "paired",
+      "text": "Cùng prompt/config → cặp output → review độc lập còn thiếu",
+      "x": 50.0,
+      "y": 741,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    }
+  ],
+  "edges": [
+    [
+      "same",
+      "single"
+    ],
+    [
+      "same",
+      "cross"
+    ],
+    [
+      "single",
+      "sc"
+    ],
+    [
+      "cross",
+      "cc"
+    ],
+    [
+      "sc",
+      "sp"
+    ],
+    [
+      "cc",
+      "cp"
+    ],
+    [
+      "sp",
+      "paired"
+    ],
+    [
+      "cp",
+      "paired"
+    ]
+  ],
+  "note": "",
+  "sources": [
+    "thesis-log-anomaly/app/context_store.py",
+    "thesis-log-anomaly/app/incident_context.py",
+    "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_20_timeout_retry/evaluation_manifest.json"
+  ]
+}

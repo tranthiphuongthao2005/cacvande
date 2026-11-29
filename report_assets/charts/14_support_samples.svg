@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170mm" height="113.90mm" viewBox="0 0 1000 670">
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="43" font-family="Arial, sans-serif" font-size="26" fill="#172B3A" text-anchor="start" font-weight="bold">Ảnh hưởng số support samples</text>
+<text x="50" y="79" font-family="Arial, sans-serif" font-size="18" fill="#526574" text-anchor="start">Development; selection=random; không trộn với final</text>
+<text x="95" y="139" font-family="Arial, sans-serif" font-size="19" fill="#172B3A" text-anchor="start">Mean Binary F1</text>
+<line x1="105" y1="530.0" x2="950" y2="530.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="536.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">0.00</text>
+<line x1="105" y1="460.0" x2="950" y2="460.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="466.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">0.20</text>
+<line x1="105" y1="390.0" x2="950" y2="390.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="396.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">0.40</text>
+<line x1="105" y1="320.0" x2="950" y2="320.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="326.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">0.60</text>
+<line x1="105" y1="250.0" x2="950" y2="250.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="256.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">0.80</text>
+<line x1="105" y1="180.0" x2="950" y2="180.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="186.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">1.00</text>
+<line x1="105" y1="180" x2="105" y2="530" stroke="#475569" stroke-width="1.7"/>
+<line x1="105" y1="530" x2="950" y2="530" stroke="#475569" stroke-width="1.7"/>
+<rect x="115" y="105" width="17" height="17" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1.4"/>
+<text x="141" y="120" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">Single-Prototype</text>
+<rect x="310" y="105" width="17" height="17" rx="0" fill="#16847C" stroke="#16847C" stroke-width="1.4"/>
+<text x="336" y="120" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">LA-MP</text>
+<line x1="245.83333333333334" y1="361.02919384898337" x2="809.1666666666666" y2="360.69786096256684" stroke="#24577B" stroke-width="2.8"/>
+<circle cx="245.83333333333334" cy="361.02919384898337" r="4.2" fill="#24577B" stroke="#24577B"/>
+<circle cx="809.1666666666666" cy="360.69786096256684" r="4.2" fill="#24577B" stroke="#24577B"/>
+<line x1="245.83333333333334" y1="321.5554763359662" x2="809.1666666666666" y2="287.2671615363834" stroke="#16847C" stroke-width="2.8"/>
+<circle cx="245.83333333333334" cy="321.5554763359662" r="4.2" fill="#16847C" stroke="#16847C"/>
+<circle cx="809.1666666666666" cy="287.2671615363834" r="4.2" fill="#16847C" stroke="#16847C"/>
+<text x="245.83333333333334" y="559" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">5</text>
+<text x="809.1666666666666" y="559" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">10</text>
+<text x="530" y="602" font-family="Arial, sans-serif" font-size="19" fill="#172B3A" text-anchor="middle">Support samples / lớp</text>
+</svg>

@@ -1,0 +1,11 @@
+\begin{algorithm}[htbp]
+\caption{Asymmetric Prototype Contrastive Loss (APCL)}\label{alg:apcl}
+\begin{algorithmic}[1]
+\State L2 normalize support và query; tạo normalized class means.
+\State Tính cosine sim\_\allowbreak{}norm và sim\_\allowbreak{}anom cho từng query.
+\State Adaptive: delta=margin\_\allowbreak{}scale*1[y=1]*ReLU(sim\_\allowbreak{}norm); fixed: delta=fixed\_\allowbreak{}margin*1[y=1].
+\State Denominator logsumexp chứa (sim\_\allowbreak{}norm+delta)/\allowbreak{}tau và sim\_\allowbreak{}anom/\allowbreak{}tau.
+\State Target logit dùng cosine của lớp đúng chưa cộng delta; trả mean negative log likelihood.
+\end{algorithmic}
+\end{algorithm}
+% Sources: tuanmartin-MeCoLog-8c446ac/losses.py:83-155 (asymmetric_prototype_contrastive_loss)

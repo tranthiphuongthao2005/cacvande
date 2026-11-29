@@ -1,0 +1,13 @@
+flowchart TB
+  support["Support embeddings đã L2 normalize"]
+  normal["Normal support → mean → L2 normalize"]
+  anomaly["Anomaly support → mean → L2 normalize"]
+  q["Query embedding z đã chuẩn hóa"]
+  s["s = cosine(z, cA) − cosine(z, cN)"]
+  decision["s > 0 → Anomaly; còn lại Normal"]
+  support --> normal
+  support --> anomaly
+  normal --> q
+  anomaly --> q
+  q --> s
+  s --> decision

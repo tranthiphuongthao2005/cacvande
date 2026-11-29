@@ -1,0 +1,14 @@
+flowchart TB
+  plan["Thiết kế scenario + cấu hình + repetitions + quyền chạy"]
+  collect["Thu request / activation / receipt / snapshot đã lưu"]
+  integrity["Reconcile ID / checksum / snapshot pairing"]
+  label["Reference labels từ fault/runtime<br/>DERIVED_UNVERIFIED"]
+  group["Review nhóm độc lập + signature overlap + eligibility"]
+  freeze["Exploratory freeze đã có<br/>Formal split: BLOCKED_PROTOCOL_MISMATCH"]
+  run["Development outputs đã có; formal scoring chờ review"]
+  plan --> collect
+  collect --> integrity
+  integrity --> label
+  label --> group
+  group --> freeze
+  freeze --> run

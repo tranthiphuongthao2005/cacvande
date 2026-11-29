@@ -1,0 +1,6 @@
+﻿scenario,detection_match,incident_count,valid_report,source
+normal,1,0,0,thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json
+processing,1,1,1,thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json
+database,1,1,1,thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json
+timeout,1,1,1,thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json
+cascade,1,1,1,thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json

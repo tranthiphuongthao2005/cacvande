@@ -46,8 +46,9 @@ class AnalysisResult(Binding):
     observations: list[Observation] = Field(max_length=8)
 
 
-def identity(namespace, package_id, trace_version):
-    return digest([namespace, package_id, trace_version, VERSION, PURPOSE])
+def identity(namespace, package_id, trace_version, provider="mock"):
+    purpose = PURPOSE if provider == "mock" else "incident-analysis-gemini"
+    return digest([namespace, package_id, trace_version, VERSION, purpose])
 
 
 def verify_request(request, raw_payload=None):
@@ -60,8 +61,8 @@ def verify_request(request, raw_payload=None):
         raise ValueError("CONTEXT_HASH_OR_IDENTITY_MISMATCH")
 
 
-def build_request(package, namespace):
-    job_id = identity(namespace, package.context_package_id, package.trace_version)
+def build_request(package, namespace, provider="mock"):
+    job_id = identity(namespace, package.context_package_id, package.trace_version, provider)
     return AnalysisRequest(
         schema_version=VERSION, analysis_job_id=job_id, idempotency_key=job_id,
         context_package_id=package.context_package_id,
@@ -94,6 +95,9 @@ def simulate(request):
 
 
 def validate_result(request, result):
+    if result.analysis_provider == "gemini":
+        from app.workflow_gemini import validate_gemini_result
+        return validate_gemini_result(request, result)
     binding = set(Binding.model_fields)
     if not result.is_mock or result.model_dump(include=binding) != request.model_dump(include=binding):
         raise ValueError("ANALYSIS_IDENTITY_MISMATCH")
@@ -108,6 +112,18 @@ def validate_result(request, result):
                 (event.service_name, observable(event), event.status_code)):
             raise ValueError("ANALYSIS_EVIDENCE_MISMATCH")
         seen.add(item.event_id)
+
+
+def parse_result(value):
+    if hasattr(value, "model_dump"):
+        value = value.model_dump(mode="json")
+    if isinstance(value, (str, bytes, bytearray)):
+        import json
+        value = json.loads(value)
+    if isinstance(value, dict) and value.get("analysis_provider") == "gemini":
+        from app.workflow_gemini import GeminiAnalysisResult
+        return GeminiAnalysisResult.model_validate(value)
+    return AnalysisResult.model_validate(value)
 
 
 def execution_id(header):

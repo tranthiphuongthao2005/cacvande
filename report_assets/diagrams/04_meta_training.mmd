@@ -1,0 +1,14 @@
+flowchart TB
+  data["BGL training NPZ + nhãn"]
+  episode["Episode: support Normal / Anomaly + query"]
+  encoder["Encoder chung: support và query → embeddings"]
+  proto["Chuẩn hóa; centroid Normal và Anomaly"]
+  loss["APCL: margin chỉ tăng normal logit của anomaly query"]
+  optim["Backprop → clip gradient → optimizer.step"]
+  save["Lưu checkpoint + loss CSV + training audit"]
+  data --> episode
+  episode --> encoder
+  encoder --> proto
+  proto --> loss
+  loss --> optim
+  optim --> save

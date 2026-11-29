@@ -1,0 +1,4 @@
+﻿variant,key_oov_rate,template_fallback_rate,padding_rate,char_oov_rate,source
+catalog_named,1.0,0.0,0.9114285714285715,NOT_AVAILABLE_DENOMINATOR_ZERO,thesis-log-anomaly/experiments/micro_compatibility_seed123.json
+catalog_positional,0.0,0.0,0.9114285714285715,NOT_AVAILABLE_DENOMINATOR_ZERO,thesis-log-anomaly/experiments/micro_compatibility_seed123.json
+hdfs_replay,1.0,1.0,0.9114285714285715,NOT_AVAILABLE_DENOMINATOR_ZERO,thesis-log-anomaly/experiments/micro_compatibility_seed123.json

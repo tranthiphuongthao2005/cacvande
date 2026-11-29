@@ -1,0 +1,15 @@
+flowchart TB
+  snapshot["Snapshot cùng trace_id từ Elasticsearch"]
+  normalize["Strict schema; dedup; loại event ID xung đột"]
+  local["R01 HTTP 5xx; R02 timeout<br/>R03 database; R04 processing"]
+  dep["R05 unavailable; R06 retry<br/>R07 chuỗi cascade; R08 error"]
+  check["Có bất kỳ rule match nào?"]
+  yes["Có: ANOMALY<br/>severity + evidence IDs"]
+  none["Không: diagnostics → INSUFFICIENT_DATA<br/>Còn lại: NO_ANOMALY_DETECTED"]
+  snapshot --> normalize
+  normalize --> local
+  normalize --> dep
+  local --> check
+  dep --> check
+  check -->|"Có"| yes
+  check -->|"Không"| none

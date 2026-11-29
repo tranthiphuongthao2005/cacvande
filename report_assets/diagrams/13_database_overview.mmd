@@ -1,0 +1,24 @@
+erDiagram
+  users_records {
+    text PK_id___uuid
+    text payload___jsonb__name__email_
+    text created_at___timestamptz
+    text UNIQUE_lower_payload_email_
+  }
+  products_records {
+    text PK_id___uuid
+    text payload___jsonb__name__price_
+    text created_at___timestamptz
+  }
+  orders_records {
+    text PK_id___uuid
+    text payload___jsonb
+    text user_id__product_id__quantity_trong_JSON
+    text created_at___timestamptz
+  }
+  SQLite_monitoring___incident {
+    text Monitoring__traces___observed__results
+    text Context__context_jobs___packages
+    text Workflow__jobs___attempts__results
+    text Incident__managed_incidents___revisions
+  }

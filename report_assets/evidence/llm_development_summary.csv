@@ -1,0 +1,3 @@
+﻿mode,n,valid_outputs,analyzed,insufficient,median_final_attempt_ms,input_tokens,output_tokens,scope
+single_service,10,10,2,8,3212.5725,7656,7270,DEVELOPMENT_RERUN_NOT_BLIND_BENCHMARK
+cross_service,10,10,6,4,3681.4210000000003,10152,9256,DEVELOPMENT_RERUN_NOT_BLIND_BENCHMARK

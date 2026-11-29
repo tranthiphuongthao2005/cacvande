@@ -1,0 +1,2720 @@
+{
+  "started_at": "2026-11-29T11:15:03.323581+00:00",
+  "cases": [
+    {
+      "scenario": "normal",
+      "started_at": "2026-11-29T11:15:05.937131+00:00",
+      "ground_truth": {
+        "scenario_id": "normal",
+        "root_cause_service": null,
+        "root_cause_type": null,
+        "affected_services": [],
+        "expected_behavior": {
+          "request_service": "order",
+          "status": 201
+        },
+        "observed": {
+          "status": 201,
+          "error": null,
+          "trace_id": "cdaf0e575cce104dd9b01309267510bb"
+        }
+      },
+      "trace_id": "cdaf0e575cce104dd9b01309267510bb",
+      "scenario_elapsed_seconds": 21.49268419999862,
+      "first_detection_observed_seconds": 36.3208120999916,
+      "first_incident_observed_seconds": null,
+      "detections": [
+        {
+          "idempotency_key": "94c6de909322124560e58fc6b773f589e13ab8172a6cc8e75bd1e5419e3e3a4d",
+          "trace_id": "cdaf0e575cce104dd9b01309267510bb",
+          "trace_version": 3,
+          "detected_at": 1795950940.231756,
+          "document": "{\"detection_id\":\"01ad62ce7a91495bb9bc9044396c02fc\",\"trace_id\":\"cdaf0e575cce104dd9b01309267510bb\",\"detection_source\":\"rule_based\",\"detection_status\":\"NO_ANOMALY_DETECTED\",\"is_anomaly\":false,\"matched_rules\":[],\"anomaly_types\":[],\"severity\":null,\"observed_services\":[\"order\",\"product\",\"user\"],\"affected_services\":[],\"evidence_event_ids\":[],\"context_completeness\":\"partial\",\"detection_timestamp\":\"2026-11-29T11:15:40.231756Z\",\"latency_ms\":24.823,\"rule_version\":\"1.0.0\",\"model_score\":null,\"diagnostics\":[],\"requested_mode\":\"AUTO\",\"executed_mode\":\"RULE_BASED\",\"fallback_used\":true,\"fallback_reason\":\"DOMAIN_NOT_VALIDATED\",\"model_readiness\":{\"checkpoint_available\":null,\"runtime_available\":false,\"configuration_compatible\":null,\"input_compatible\":null,\"domain_validated\":false,\"approved_runtime_available\":false},\"error\":null,\"router_version\":\"1.0.0\",\"detection_event_id\":\"94c6de909322124560e58fc6b773f589e13ab8172a6cc8e75bd1e5419e3e3a4d\",\"idempotency_key\":\"94c6de909322124560e58fc6b773f589e13ab8172a6cc8e75bd1e5419e3e3a4d\",\"trace_version\":3,\"worker_observed_event_ids\":[\"45e9bf629f41474caba01ab89a328508\",\"b44e341b0afa4c27893d76ef2174fff1\",\"f4f3904565d942a6b8dca130e7bd67b9\"],\"worker_observed_services\":[\"order\",\"product\",\"user\"],\"unobserved_evidence_event_ids\":[],\"conflicting_evidence_event_ids\":[],\"incident_eligibility\":\"NOT_ELIGIBLE\",\"eligibility_reason\":\"NO_ANOMALY_DETECTED\",\"detected_at\":\"2026-11-29T11:15:40.231756Z\",\"persisted_at\":\"2026-11-29T11:15:40.236173Z\"}"
+        }
+      ],
+      "workflow_jobs": [],
+      "incidents": [],
+      "completed_at": "2026-11-29T11:15:52.259511+00:00",
+      "rule_based": {
+        "detection_id": "5ff4e67bc00a49f1a5f200afb1150a67",
+        "trace_id": "cdaf0e575cce104dd9b01309267510bb",
+        "detection_source": "rule_based",
+        "detection_status": "NO_ANOMALY_DETECTED",
+        "is_anomaly": false,
+        "matched_rules": [],
+        "anomaly_types": [],
+        "severity": null,
+        "observed_services": [
+          "order",
+          "product",
+          "user"
+        ],
+        "affected_services": [],
+        "evidence_event_ids": [],
+        "context_completeness": "partial",
+        "detection_timestamp": "2026-11-29T11:15:52.289399Z",
+        "latency_ms": 8.84,
+        "rule_version": "1.0.0",
+        "model_score": null,
+        "diagnostics": []
+      },
+      "hybrid": {
+        "detection_id": "b0a2271d48914ad79d23f580991c25ce",
+        "trace_id": "cdaf0e575cce104dd9b01309267510bb",
+        "detection_source": "rule_based",
+        "detection_status": "NO_ANOMALY_DETECTED",
+        "is_anomaly": false,
+        "matched_rules": [],
+        "anomaly_types": [],
+        "severity": null,
+        "observed_services": [
+          "order",
+          "product",
+          "user"
+        ],
+        "affected_services": [],
+        "evidence_event_ids": [],
+        "context_completeness": "partial",
+        "detection_timestamp": "2026-11-29T11:15:52.298994Z",
+        "latency_ms": 6.759,
+        "rule_version": "1.0.0",
+        "model_score": null,
+        "diagnostics": [],
+        "requested_mode": "AUTO",
+        "executed_mode": "RULE_BASED",
+        "fallback_used": true,
+        "fallback_reason": "DOMAIN_NOT_VALIDATED",
+        "model_readiness": {
+          "checkpoint_available": null,
+          "runtime_available": false,
+          "configuration_compatible": null,
+          "input_compatible": null,
+          "domain_validated": false,
+          "approved_runtime_available": false
+        },
+        "error": null,
+        "router_version": "1.0.0"
+      },
+      "context_jobs": [
+        {
+          "event_id": "94c6de909322124560e58fc6b773f589e13ab8172a6cc8e75bd1e5419e3e3a4d",
+          "trace_id": "cdaf0e575cce104dd9b01309267510bb",
+          "trace_version": 3,
+          "document": "{\"detection_id\":\"01ad62ce7a91495bb9bc9044396c02fc\",\"trace_id\":\"cdaf0e575cce104dd9b01309267510bb\",\"detection_source\":\"rule_based\",\"detection_status\":\"NO_ANOMALY_DETECTED\",\"is_anomaly\":false,\"matched_rules\":[],\"anomaly_types\":[],\"severity\":null,\"observed_services\":[\"order\",\"product\",\"user\"],\"affected_services\":[],\"evidence_event_ids\":[],\"context_completeness\":\"partial\",\"detection_timestamp\":\"2026-11-29T11:15:40.231756Z\",\"latency_ms\":24.823,\"rule_version\":\"1.0.0\",\"model_score\":null,\"diagnostics\":[],\"requested_mode\":\"AUTO\",\"executed_mode\":\"RULE_BASED\",\"fallback_used\":true,\"fallback_reason\":\"DOMAIN_NOT_VALIDATED\",\"model_readiness\":{\"checkpoint_available\":null,\"runtime_available\":false,\"configuration_compatible\":null,\"input_compatible\":null,\"domain_validated\":false,\"approved_runtime_available\":false},\"error\":null,\"router_version\":\"1.0.0\",\"detection_event_id\":\"94c6de909322124560e58fc6b773f589e13ab8172a6cc8e75bd1e5419e3e3a4d\",\"idempotency_key\":\"94c6de909322124560e58fc6b773f589e13ab8172a6cc8e75bd1e5419e3e3a4d\",\"trace_version\":3,\"worker_observed_event_ids\":[\"45e9bf629f41474caba01ab89a328508\",\"b44e341b0afa4c27893d76ef2174fff1\",\"f4f3904565d942a6b8dca130e7bd67b9\"],\"worker_observed_services\":[\"order\",\"product\",\"user\"],\"unobserved_evidence_event_ids\":[],\"conflicting_evidence_event_ids\":[],\"incident_eligibility\":\"NOT_ELIGIBLE\",\"eligibility_reason\":\"NO_ANOMALY_DETECTED\",\"detected_at\":\"2026-11-29T11:15:40.231756Z\",\"persisted_at\":\"2026-11-29T11:15:40.236173Z\"}",
+          "state": "SKIPPED_NOT_ELIGIBLE",
+          "attempts": 1,
+          "next_at": 0.0,
+          "token": null,
+          "lease_until": null,
+          "last_error": "DETECTION_NO_ANOMALY_DETECTED",
+          "updated_at": 1795950940.9212968
+        }
+      ],
+      "context_packages": [],
+      "workflow_results": [],
+      "business_http_matches": true,
+      "detection_matches": true,
+      "rule_hybrid_agree": true,
+      "normal_suppressed": true
+    },
+    {
+      "scenario": "processing",
+      "started_at": "2026-11-29T11:15:55.452799+00:00",
+      "ground_truth": {
+        "scenario_id": "processing",
+        "root_cause_service": "order",
+        "root_cause_type": "processing_failure",
+        "affected_services": [
+          "order"
+        ],
+        "expected_behavior": {
+          "request_service": "order",
+          "status": 500,
+          "error": "order_processing_error"
+        },
+        "observed": {
+          "status": 500,
+          "error": "order_processing_error",
+          "trace_id": "bada24b62c6e43c4e5daa113dd75523f"
+        }
+      },
+      "trace_id": "bada24b62c6e43c4e5daa113dd75523f",
+      "scenario_elapsed_seconds": 14.306297500006622,
+      "first_detection_observed_seconds": 40.51308610000706,
+      "first_incident_observed_seconds": 37.65458000000217,
+      "detections": [
+        {
+          "idempotency_key": "286b49a8a24f10ca38bb70c804e13555e198fa64ee3145ac107995f06f24b58a",
+          "trace_id": "bada24b62c6e43c4e5daa113dd75523f",
+          "trace_version": 4,
+          "detected_at": 1795950992.699554,
+          "document": "{\"detection_id\":\"1c1129dd159946db986624c008f04e2f\",\"trace_id\":\"bada24b62c6e43c4e5daa113dd75523f\",\"detection_source\":\"rule_based\",\"detection_status\":\"ANOMALY\",\"is_anomaly\":true,\"matched_rules\":[{\"rule_id\":\"R01\",\"anomaly_type\":\"HTTP_SERVER_ERROR\",\"evidence_event_ids\":[\"a8889c62e74542b891fd257e3bcf4450\"]},{\"rule_id\":\"R04\",\"anomaly_type\":\"PROCESSING_FAILURE\",\"evidence_event_ids\":[\"ce8df874f6394648bad621cf77b3cf34\"]}],\"anomaly_types\":[\"HTTP_SERVER_ERROR\",\"PROCESSING_FAILURE\"],\"severity\":\"high\",\"observed_services\":[\"order\",\"product\",\"user\"],\"affected_services\":[\"order\"],\"evidence_event_ids\":[\"a8889c62e74542b891fd257e3bcf4450\",\"ce8df874f6394648bad621cf77b3cf34\"],\"context_completeness\":\"partial\",\"detection_timestamp\":\"2026-11-29T11:16:32.699554Z\",\"latency_ms\":9.116,\"rule_version\":\"1.0.0\",\"model_score\":null,\"diagnostics\":[],\"requested_mode\":\"AUTO\",\"executed_mode\":\"RULE_BASED\",\"fallback_used\":true,\"fallback_reason\":\"DOMAIN_NOT_VALIDATED\",\"model_readiness\":{\"checkpoint_available\":null,\"runtime_available\":false,\"configuration_compatible\":null,\"input_compatible\":null,\"domain_validated\":false,\"approved_runtime_available\":false},\"error\":null,\"router_version\":\"1.0.0\",\"detection_event_id\":\"286b49a8a24f10ca38bb70c804e13555e198fa64ee3145ac107995f06f24b58a\",\"idempotency_key\":\"286b49a8a24f10ca38bb70c804e13555e198fa64ee3145ac107995f06f24b58a\",\"trace_version\":4,\"worker_observed_event_ids\":[\"02842fe7b69d45969488ca06282f5236\",\"4028e3d451d7487f9ed7916f2f050ac5\",\"a8889c62e74542b891fd257e3bcf4450\",\"ce8df874f6394648bad621cf77b3cf34\"],\"worker_observed_services\":[\"order\",\"product\",\"user\"],\"unobserved_evidence_event_ids\":[],\"conflicting_evidence_event_ids\":[],\"incident_eligibility\":\"ELIGIBLE\",\"eligibility_reason\":\"OBSERVED_HTTP_5XX_COMPLETION\",\"detected_at\":\"2026-11-29T11:16:32.699554Z\",\"persisted_at\":\"2026-11-29T11:16:32.701260Z\"}"
+        }
+      ],
+      "workflow_jobs": [
+        {
+          "package_id": "28076a8a052eb3a6a19046dc1ade5a362f481f669526b123fdb922f359145df1",
+          "trace_id": "bada24b62c6e43c4e5daa113dd75523f",
+          "trace_version": 4,
+          "job_id": "187fc2093b64eb29d15c4c1f8f141b6af9a693af47155f4568fc09d0e0b7a692",
+          "signature": "e2d885541c929881dbf0cddcdf586b7907e7336bf0ed0ee30d9173dd6c97a287",
+          "state": "COMPLETED",
+          "attempts": 1,
+          "next_at": 0.0,
+          "claim_token": null,
+          "lease_until": null,
+          "execution_token": null,
+          "execution_id": "25",
+          "error_code": null,
+          "created_at": 1795950992.0,
+          "dispatched_at": 1795950993.6628923,
+          "analysis_started_at": 1795950993.7254875,
+          "analysis_completed_at": 1795950996.673339,
+          "persisted_at": 1795950996.673339,
+          "accepted_at": 1795950993.7254875,
+          "superseded": 0
+        }
+      ],
+      "incidents": [
+        {
+          "incident_id": "5469b2284e194449a7d2021106024376",
+          "incident_correlation_key": "ccf2bf90412def1f83f7f2abcbe2caa846fd58261fad423fc896fb9eb1f82ef2",
+          "source_namespace": "pipeline-live-001",
+          "trace_id": "bada24b62c6e43c4e5daa113dd75523f",
+          "current_trace_version": 4,
+          "incident_status": "OPEN",
+          "analysis_status": "INSUFFICIENT_EVIDENCE",
+          "severity": "high",
+          "detection_source": "rule_based",
+          "anomaly_types": [
+            "HTTP_SERVER_ERROR",
+            "PROCESSING_FAILURE"
+          ],
+          "matched_rules": [
+            {
+              "rule_id": "R01",
+              "anomaly_type": "HTTP_SERVER_ERROR",
+              "evidence_event_ids": [
+                "a8889c62e74542b891fd257e3bcf4450"
+              ]
+            },
+            {
+              "rule_id": "R04",
+              "anomaly_type": "PROCESSING_FAILURE",
+              "evidence_event_ids": [
+                "ce8df874f6394648bad621cf77b3cf34"
+              ]
+            }
+          ],
+          "observed_services": [
+            "order",
+            "product",
+            "user"
+          ],
+          "affected_services": [
+            "order"
+          ],
+          "context_completeness": "PARTIAL",
+          "proposed_root_cause": null,
+          "root_cause_verification_status": "INSUFFICIENT_EVIDENCE",
+          "analysis_provider": "gemini",
+          "is_mock": false,
+          "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+          "latest_detection_event_id": "286b49a8a24f10ca38bb70c804e13555e198fa64ee3145ac107995f06f24b58a",
+          "latest_context_package_id": "28076a8a052eb3a6a19046dc1ade5a362f481f669526b123fdb922f359145df1",
+          "latest_analysis_job_id": "187fc2093b64eb29d15c4c1f8f141b6af9a693af47155f4568fc09d0e0b7a692",
+          "last_error_code": null,
+          "first_detected_at": "2026-11-29T11:16:32.699554Z",
+          "last_detected_at": "2026-11-29T11:16:32.699554Z",
+          "created_at": "2026-11-29T11:16:32.789355Z",
+          "updated_at": "2026-11-29T11:16:36.944355Z",
+          "resolved_at": null,
+          "closed_at": null,
+          "record_version": 4
+        }
+      ],
+      "completed_at": "2026-11-29T11:16:39.630923+00:00",
+      "rule_based": {
+        "detection_id": "72cf6e67d61b444f82b746e5716ff020",
+        "trace_id": "bada24b62c6e43c4e5daa113dd75523f",
+        "detection_source": "rule_based",
+        "detection_status": "ANOMALY",
+        "is_anomaly": true,
+        "matched_rules": [
+          {
+            "rule_id": "R01",
+            "anomaly_type": "HTTP_SERVER_ERROR",
+            "evidence_event_ids": [
+              "a8889c62e74542b891fd257e3bcf4450"
+            ]
+          },
+          {
+            "rule_id": "R04",
+            "anomaly_type": "PROCESSING_FAILURE",
+            "evidence_event_ids": [
+              "ce8df874f6394648bad621cf77b3cf34"
+            ]
+          }
+        ],
+        "anomaly_types": [
+          "HTTP_SERVER_ERROR",
+          "PROCESSING_FAILURE"
+        ],
+        "severity": "high",
+        "observed_services": [
+          "order",
+          "product",
+          "user"
+        ],
+        "affected_services": [
+          "order"
+        ],
+        "evidence_event_ids": [
+          "a8889c62e74542b891fd257e3bcf4450",
+          "ce8df874f6394648bad621cf77b3cf34"
+        ],
+        "context_completeness": "partial",
+        "detection_timestamp": "2026-11-29T11:16:39.660396Z",
+        "latency_ms": 22.755,
+        "rule_version": "1.0.0",
+        "model_score": null,
+        "diagnostics": []
+      },
+      "hybrid": {
+        "detection_id": "e52920326b8e4e7fbb75c70db4619536",
+        "trace_id": "bada24b62c6e43c4e5daa113dd75523f",
+        "detection_source": "rule_based",
+        "detection_status": "ANOMALY",
+        "is_anomaly": true,
+        "matched_rules": [
+          {
+            "rule_id": "R01",
+            "anomaly_type": "HTTP_SERVER_ERROR",
+            "evidence_event_ids": [
+              "a8889c62e74542b891fd257e3bcf4450"
+            ]
+          },
+          {
+            "rule_id": "R04",
+            "anomaly_type": "PROCESSING_FAILURE",
+            "evidence_event_ids": [
+              "ce8df874f6394648bad621cf77b3cf34"
+            ]
+          }
+        ],
+        "anomaly_types": [
+          "HTTP_SERVER_ERROR",
+          "PROCESSING_FAILURE"
+        ],
+        "severity": "high",
+        "observed_services": [
+          "order",
+          "product",
+          "user"
+        ],
+        "affected_services": [
+          "order"
+        ],
+        "evidence_event_ids": [
+          "a8889c62e74542b891fd257e3bcf4450",
+          "ce8df874f6394648bad621cf77b3cf34"
+        ],
+        "context_completeness": "partial",
+        "detection_timestamp": "2026-11-29T11:16:39.685557Z",
+        "latency_ms": 18.737,
+        "rule_version": "1.0.0",
+        "model_score": null,
+        "diagnostics": [],
+        "requested_mode": "AUTO",
+        "executed_mode": "RULE_BASED",
+        "fallback_used": true,
+        "fallback_reason": "DOMAIN_NOT_VALIDATED",
+        "model_readiness": {
+          "checkpoint_available": null,
+          "runtime_available": false,
+          "configuration_compatible": null,
+          "input_compatible": null,
+          "domain_validated": false,
+          "approved_runtime_available": false
+        },
+        "error": null,
+        "router_version": "1.0.0"
+      },
+      "context_jobs": [
+        {
+          "event_id": "286b49a8a24f10ca38bb70c804e13555e198fa64ee3145ac107995f06f24b58a",
+          "trace_id": "bada24b62c6e43c4e5daa113dd75523f",
+          "trace_version": 4,
+          "document": "{\"detection_id\":\"1c1129dd159946db986624c008f04e2f\",\"trace_id\":\"bada24b62c6e43c4e5daa113dd75523f\",\"detection_source\":\"rule_based\",\"detection_status\":\"ANOMALY\",\"is_anomaly\":true,\"matched_rules\":[{\"rule_id\":\"R01\",\"anomaly_type\":\"HTTP_SERVER_ERROR\",\"evidence_event_ids\":[\"a8889c62e74542b891fd257e3bcf4450\"]},{\"rule_id\":\"R04\",\"anomaly_type\":\"PROCESSING_FAILURE\",\"evidence_event_ids\":[\"ce8df874f6394648bad621cf77b3cf34\"]}],\"anomaly_types\":[\"HTTP_SERVER_ERROR\",\"PROCESSING_FAILURE\"],\"severity\":\"high\",\"observed_services\":[\"order\",\"product\",\"user\"],\"affected_services\":[\"order\"],\"evidence_event_ids\":[\"a8889c62e74542b891fd257e3bcf4450\",\"ce8df874f6394648bad621cf77b3cf34\"],\"context_completeness\":\"partial\",\"detection_timestamp\":\"2026-11-29T11:16:32.699554Z\",\"latency_ms\":9.116,\"rule_version\":\"1.0.0\",\"model_score\":null,\"diagnostics\":[],\"requested_mode\":\"AUTO\",\"executed_mode\":\"RULE_BASED\",\"fallback_used\":true,\"fallback_reason\":\"DOMAIN_NOT_VALIDATED\",\"model_readiness\":{\"checkpoint_available\":null,\"runtime_available\":false,\"configuration_compatible\":null,\"input_compatible\":null,\"domain_validated\":false,\"approved_runtime_available\":false},\"error\":null,\"router_version\":\"1.0.0\",\"detection_event_id\":\"286b49a8a24f10ca38bb70c804e13555e198fa64ee3145ac107995f06f24b58a\",\"idempotency_key\":\"286b49a8a24f10ca38bb70c804e13555e198fa64ee3145ac107995f06f24b58a\",\"trace_version\":4,\"worker_observed_event_ids\":[\"02842fe7b69d45969488ca06282f5236\",\"4028e3d451d7487f9ed7916f2f050ac5\",\"a8889c62e74542b891fd257e3bcf4450\",\"ce8df874f6394648bad621cf77b3cf34\"],\"worker_observed_services\":[\"order\",\"product\",\"user\"],\"unobserved_evidence_event_ids\":[],\"conflicting_evidence_event_ids\":[],\"incident_eligibility\":\"ELIGIBLE\",\"eligibility_reason\":\"OBSERVED_HTTP_5XX_COMPLETION\",\"detected_at\":\"2026-11-29T11:16:32.699554Z\",\"persisted_at\":\"2026-11-29T11:16:32.701260Z\"}",
+          "state": "READY_FOR_ANALYSIS",
+          "attempts": 1,
+          "next_at": 0.0,
+          "token": null,
+          "lease_until": null,
+          "last_error": null,
+          "updated_at": 1795950992.7687023
+        }
+      ],
+      "context_packages": [
+        {
+          "package_id": "28076a8a052eb3a6a19046dc1ade5a362f481f669526b123fdb922f359145df1",
+          "event_id": "286b49a8a24f10ca38bb70c804e13555e198fa64ee3145ac107995f06f24b58a",
+          "trace_id": "bada24b62c6e43c4e5daa113dd75523f",
+          "trace_version": 4,
+          "document": "{\"context_package_id\":\"28076a8a052eb3a6a19046dc1ade5a362f481f669526b123fdb922f359145df1\",\"idempotency_key\":\"28076a8a052eb3a6a19046dc1ade5a362f481f669526b123fdb922f359145df1\",\"detection_event_id\":\"286b49a8a24f10ca38bb70c804e13555e198fa64ee3145ac107995f06f24b58a\",\"detection_id\":\"1c1129dd159946db986624c008f04e2f\",\"trace_id\":\"bada24b62c6e43c4e5daa113dd75523f\",\"trace_version\":4,\"incident_correlation_key\":\"ccf2bf90412def1f83f7f2abcbe2caa846fd58261fad423fc896fb9eb1f82ef2\",\"context_mode\":\"cross_service\",\"context_schema_version\":\"incident-context-v1\",\"processing_version\":\"1.0.0\",\"detection_source\":\"rule_based\",\"detection_status\":\"ANOMALY\",\"anomaly_types\":[\"HTTP_SERVER_ERROR\",\"PROCESSING_FAILURE\"],\"matched_rules\":[{\"rule_id\":\"R01\",\"anomaly_type\":\"HTTP_SERVER_ERROR\",\"evidence_event_ids\":[\"a8889c62e74542b891fd257e3bcf4450\"]},{\"rule_id\":\"R04\",\"anomaly_type\":\"PROCESSING_FAILURE\",\"evidence_event_ids\":[\"ce8df874f6394648bad621cf77b3cf34\"]}],\"severity\":\"high\",\"incident_eligibility\":\"ELIGIBLE\",\"eligibility_reason\":\"OBSERVED_HTTP_5XX_COMPLETION\",\"observed_services\":[\"order\",\"product\",\"user\"],\"affected_services\":[\"order\"],\"monitoring_observed_event_ids\":[\"02842fe7b69d45969488ca06282f5236\",\"4028e3d451d7487f9ed7916f2f050ac5\",\"a8889c62e74542b891fd257e3bcf4450\",\"ce8df874f6394648bad621cf77b3cf34\"],\"detection_evidence_ids\":[\"a8889c62e74542b891fd257e3bcf4450\",\"ce8df874f6394648bad621cf77b3cf34\"],\"context_event_ids\":[\"02842fe7b69d45969488ca06282f5236\",\"4028e3d451d7487f9ed7916f2f050ac5\",\"a8889c62e74542b891fd257e3bcf4450\",\"ce8df874f6394648bad621cf77b3cf34\"],\"matched_evidence_ids\":[\"a8889c62e74542b891fd257e3bcf4450\",\"ce8df874f6394648bad621cf77b3cf34\"],\"missing_evidence_ids\":[],\"conflicting_evidence_ids\":[],\"context_reported_conflict_count\":0,\"additional_context_event_ids\":[\"02842fe7b69d45969488ca06282f5236\",\"4028e3d451d7487f9ed7916f2f050ac5\"],\"evidence_reconciliation_status\":\"MATCHED\",\"context_completeness\":\"PARTIAL\",\"context_payload\":{\"trace_id\":\"bada24b62c6e43c4e5daa113dd75523f\",\"mode\":\"cross_service\",\"selected_service\":null,\"services\":[\"order\",\"product\",\"user\"],\"start_time\":\"2026-11-29T11:16:03.436005Z\",\"end_time\":\"2026-11-29T11:16:03.458648Z\",\"event_count\":4,\"events\":[{\"event_id\":\"02842fe7b69d45969488ca06282f5236\",\"timestamp\":\"2026-11-29T11:16:03.436005Z\",\"service_name\":\"user\",\"trace_id\":\"bada24b62c6e43c4e5daa113dd75523f\",\"span_id\":\"cc9c94dbac9337cf\",\"level\":\"INFO\",\"message\":\"request_completed\",\"status_code\":200,\"dependency_service\":null,\"error_type\":null},{\"event_id\":\"4028e3d451d7487f9ed7916f2f050ac5\",\"timestamp\":\"2026-11-29T11:16:03.455031Z\",\"service_name\":\"product\",\"trace_id\":\"bada24b62c6e43c4e5daa113dd75523f\",\"span_id\":\"614ddb1c0ddbb028\",\"level\":\"INFO\",\"message\":\"request_completed\",\"status_code\":200,\"dependency_service\":null,\"error_type\":null},{\"event_id\":\"ce8df874f6394648bad621cf77b3cf34\",\"timestamp\":\"2026-11-29T11:16:03.458221Z\",\"service_name\":\"order\",\"trace_id\":\"bada24b62c6e43c4e5daa113dd75523f\",\"span_id\":\"74fb43a349514980\",\"level\":\"ERROR\",\"message\":\"order_processing_failed\",\"status_code\":null,\"dependency_service\":null,\"error_type\":\"order_processing_error\"},{\"event_id\":\"a8889c62e74542b891fd257e3bcf4450\",\"timestamp\":\"2026-11-29T11:16:03.458648Z\",\"service_name\":\"order\",\"trace_id\":\"bada24b62c6e43c4e5daa113dd75523f\",\"span_id\":\"74fb43a349514980\",\"level\":\"ERROR\",\"message\":\"request_completed\",\"status_code\":500,\"dependency_service\":null,\"error_type\":null}],\"timeline\":[{\"timestamp\":\"2026-11-29T11:16:03.436005Z\",\"service_name\":\"user\",\"observation\":\"request_completed\",\"status_code\":200,\"evidence_event_ids\":[\"02842fe7b69d45969488ca06282f5236\"]},{\"timestamp\":\"2026-11-29T11:16:03.455031Z\",\"service_name\":\"product\",\"observation\":\"request_completed\",\"status_code\":200,\"evidence_event_ids\":[\"4028e3d451d7487f9ed7916f2f050ac5\"]},{\"timestamp\":\"2026-11-29T11:16:03.458221Z\",\"service_name\":\"order\",\"observation\":\"order_processing_failed\",\"status_code\":null,\"evidence_event_ids\":[\"ce8df874f6394648bad621cf77b3cf34\"]},{\"timestamp\":\"2026-11-29T11:16:03.458648Z\",\"service_name\":\"order\",\"observation\":\"request_completed\",\"status_code\":500,\"evidence_event_ids\":[\"a8889c62e74542b891fd257e3bcf4450\"]}],\"dependencies\":[],\"evidence_event_ids\":[\"02842fe7b69d45969488ca06282f5236\",\"4028e3d451d7487f9ed7916f2f050ac5\",\"ce8df874f6394648bad621cf77b3cf34\",\"a8889c62e74542b891fd257e3bcf4450\"],\"completeness_status\":\"PARTIAL\",\"retrieval_warnings\":[\"DEPENDENCY_LINKS_UNVERIFIED\",\"ORDER_COMPLETION_OBSERVED\",\"ROOT_SPAN_OR_INGESTION_WATERMARK_UNVERIFIED\"],\"data_quality\":{\"documents_read\":4,\"polls\":1,\"conflicting_event_ids\":0,\"missing_span_id\":0,\"timestamp_ties\":0}},\"context_payload_sha256\":\"da2a721f31a996232e71406662e70192f4299d71d1deb930dea3625e9594501b\",\"detection_timestamp\":\"2026-11-29T11:16:32.699554Z\",\"context_retrieved_at\":\"2026-11-29T11:16:32.767252Z\",\"persisted_at\":\"2026-11-29T11:16:32.768176Z\",\"analysis_readiness\":\"READY_FOR_ANALYSIS\",\"readiness_reason\":\"EVIDENCE_RECONCILED_LIMITED_CONTEXT\",\"retry_count\":0,\"last_error_code\":null,\"supersedes_package_id\":null}"
+        }
+      ],
+      "workflow_results": [
+        {
+          "job_id": "187fc2093b64eb29d15c4c1f8f141b6af9a693af47155f4568fc09d0e0b7a692",
+          "package_id": "28076a8a052eb3a6a19046dc1ade5a362f481f669526b123fdb922f359145df1",
+          "detection_event_id": "286b49a8a24f10ca38bb70c804e13555e198fa64ee3145ac107995f06f24b58a",
+          "trace_id": "bada24b62c6e43c4e5daa113dd75523f",
+          "trace_version": 4,
+          "incident_correlation_key": "ccf2bf90412def1f83f7f2abcbe2caa846fd58261fad423fc896fb9eb1f82ef2",
+          "context_payload_sha256": "da2a721f31a996232e71406662e70192f4299d71d1deb930dea3625e9594501b",
+          "response_sha256": "a6c6aa0a2796758689d95c3e77a1ce45d759faa39ab361dfaf251a2f650a4a41",
+          "evidence_event_ids": "[\"a8889c62e74542b891fd257e3bcf4450\"]",
+          "validation_status": "CONTEXT_ID_AND_OBSERVABLE_FIELDS",
+          "document": "{\"schema_version\":\"1.0\",\"analysis_job_id\":\"187fc2093b64eb29d15c4c1f8f141b6af9a693af47155f4568fc09d0e0b7a692\",\"context_package_id\":\"28076a8a052eb3a6a19046dc1ade5a362f481f669526b123fdb922f359145df1\",\"trace_id\":\"bada24b62c6e43c4e5daa113dd75523f\",\"trace_version\":4,\"context_payload_sha256\":\"da2a721f31a996232e71406662e70192f4299d71d1deb930dea3625e9594501b\",\"idempotency_key\":\"187fc2093b64eb29d15c4c1f8f141b6af9a693af47155f4568fc09d0e0b7a692\",\"analysis_provider\":\"gemini\",\"analysis_mode\":\"REAL\",\"is_mock\":false,\"analysis_status\":\"INSUFFICIENT_EVIDENCE\",\"evidence_validation_scope\":\"CONTEXT_ID_AND_OBSERVABLE_FIELDS\",\"observations\":[{\"event_id\":\"a8889c62e74542b891fd257e3bcf4450\",\"service_name\":\"order\",\"kind\":\"http_server_error\",\"status_code\":500}],\"analysis\":{\"analysis_status\":\"INSUFFICIENT_EVIDENCE\",\"suspected_root_cause\":null,\"suspected_root_cause_service\":null,\"affected_services\":[\"order\"],\"observations\":[{\"event_id\":\"02842fe7b69d45969488ca06282f5236\",\"service_name\":\"user\",\"kind\":\"message\",\"value\":\"request_completed\"},{\"event_id\":\"4028e3d451d7487f9ed7916f2f050ac5\",\"service_name\":\"product\",\"kind\":\"message\",\"value\":\"request_completed\"},{\"event_id\":\"ce8df874f6394648bad621cf77b3cf34\",\"service_name\":\"order\",\"kind\":\"message\",\"value\":\"order_processing_failed\"},{\"event_id\":\"a8889c62e74542b891fd257e3bcf4450\",\"service_name\":\"order\",\"kind\":\"status\",\"value\":\"500\"}],\"hypotheses\":[{\"text\":\"The order service experienced an internal error during order processing.\",\"event_ids\":[\"ce8df874f6394648bad621cf77b3cf34\",\"a8889c62e74542b891fd257e3bcf4450\"]}],\"evidence\":[{\"event_id\":\"ce8df874f6394648bad621cf77b3cf34\",\"service_name\":\"order\",\"observation\":{\"event_id\":\"ce8df874f6394648bad621cf77b3cf34\",\"service_name\":\"order\",\"kind\":\"message\",\"value\":\"order_processing_failed\"},\"supports_claim\":\"The order service failed to process the request.\"},{\"event_id\":\"a8889c62e74542b891fd257e3bcf4450\",\"service_name\":\"order\",\"observation\":{\"event_id\":\"a8889c62e74542b891fd257e3bcf4450\",\"service_name\":\"order\",\"kind\":\"status\",\"value\":\"500\"},\"supports_claim\":\"The order service returned a 500 status code indicating an internal server error.\"}],\"missing_information\":[\"Internal logs or stack traces for the order service to diagnose order_processing_error\",\"Evidence of any external dependency calls made by the order service during processing\"],\"recommended_checks\":[\"Examine order service logs for the specific stack trace associated with order_processing_error\",\"Verify if any database or external service used by order service was unreachable or slow\"],\"suggested_remediations\":[\"Restart order service instances if the error is related to state corruption or memory leaks\",\"Roll back recent configuration or code changes to the order service if the error is persistent\"],\"limitations\":[\"No logs are available for the internal processes of the order service\",\"The provided evidence is PARTIAL, preventing a root cause identification\"],\"analysis_id\":\"81fa4980d7e14f79b41448bcd8136da8\",\"trace_id\":\"bada24b62c6e43c4e5daa113dd75523f\",\"analysis_mode\":\"cross_service\",\"selected_service\":null,\"model_name\":\"gemini-3.1-flash-lite\",\"configured_model\":\"gemini-3.1-flash-lite\",\"provider\":\"gemini\",\"provider_response_status\":\"completed\",\"prompt_version\":\"rca-evidence-v4\",\"analysis_config_id\":\"rca-v1\",\"context_completeness\":\"PARTIAL\",\"input_event_ids\":[\"02842fe7b69d45969488ca06282f5236\",\"4028e3d451d7487f9ed7916f2f050ac5\",\"ce8df874f6394648bad621cf77b3cf34\",\"a8889c62e74542b891fd257e3bcf4450\"],\"omitted_event_ids\":[],\"omitted_event_count\":0,\"redacted_event_count\":0,\"validation_status\":\"FACTS_CHECKED_HYPOTHESES_UNVERIFIED\",\"validation_warnings\":[\"CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW\",\"CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE\"],\"processing_time_ms\":2926.92,\"token_usage\":{\"input_tokens\":989,\"output_tokens\":970,\"total_tokens\":1959},\"estimated_cost\":null}}",
+          "persisted_at": 1795950996.673339
+        }
+      ],
+      "business_http_matches": true,
+      "detection_matches": true,
+      "rule_hybrid_agree": true,
+      "incident_created": true,
+      "analysis_valid": true,
+      "timeline": {
+        "items": [
+          {
+            "id": 2,
+            "incident_id": "5469b2284e194449a7d2021106024376",
+            "event": "ANOMALY_DETECTED",
+            "occurred_at": "2026-11-29T11:16:32.699554+00:00",
+            "source": "DETECTION",
+            "trace_version": 4
+          },
+          {
+            "id": 3,
+            "incident_id": "5469b2284e194449a7d2021106024376",
+            "event": "DETECTION_PERSISTED",
+            "occurred_at": "2026-11-29T11:16:32.701260+00:00",
+            "source": "DETECTION_PERSISTENCE",
+            "trace_version": 4
+          },
+          {
+            "id": 4,
+            "incident_id": "5469b2284e194449a7d2021106024376",
+            "event": "CONTEXT_RETRIEVAL_STARTED",
+            "occurred_at": "2026-11-29T11:16:32.733998+00:00",
+            "source": "CONTEXT",
+            "trace_version": 4
+          },
+          {
+            "id": 5,
+            "incident_id": "5469b2284e194449a7d2021106024376",
+            "event": "CONTEXT_PACKAGE_PERSISTED",
+            "occurred_at": "2026-11-29T11:16:32.768176+00:00",
+            "source": "CONTEXT_PERSISTENCE",
+            "trace_version": 4
+          },
+          {
+            "id": 1,
+            "incident_id": "5469b2284e194449a7d2021106024376",
+            "event": "INCIDENT_CREATED",
+            "occurred_at": "2026-11-29T11:16:32.789355+00:00",
+            "source": "INCIDENT_PERSISTENCE",
+            "trace_version": 4
+          },
+          {
+            "id": 6,
+            "incident_id": "5469b2284e194449a7d2021106024376",
+            "event": "WORKFLOW_DISPATCHED",
+            "occurred_at": "2026-11-29T11:16:33.662890+00:00",
+            "source": "WORKFLOW",
+            "trace_version": 4
+          },
+          {
+            "id": 7,
+            "incident_id": "5469b2284e194449a7d2021106024376",
+            "event": "WORKFLOW_ACCEPTED",
+            "occurred_at": "2026-11-29T11:16:33.725490+00:00",
+            "source": "WORKFLOW",
+            "trace_version": 4
+          },
+          {
+            "id": 8,
+            "incident_id": "5469b2284e194449a7d2021106024376",
+            "event": "ANALYSIS_STARTED",
+            "occurred_at": "2026-11-29T11:16:33.725490+00:00",
+            "source": "WORKFLOW",
+            "trace_version": 4
+          },
+          {
+            "id": 9,
+            "incident_id": "5469b2284e194449a7d2021106024376",
+            "event": "ANALYSIS_COMPLETED",
+            "occurred_at": "2026-11-29T11:16:36.673340+00:00",
+            "source": "WORKFLOW",
+            "trace_version": 4
+          },
+          {
+            "id": 10,
+            "incident_id": "5469b2284e194449a7d2021106024376",
+            "event": "EVIDENCE_VALIDATION_COMPLETED",
+            "occurred_at": "2026-11-29T11:16:36.673340+00:00",
+            "source": "WORKFLOW_PERSISTENCE",
+            "trace_version": 4
+          }
+        ],
+        "limit": 50,
+        "offset": 0
+      },
+      "dashboard": {
+        "incident": {
+          "incident_id": "5469b2284e194449a7d2021106024376",
+          "trace_id": "bada24b62c6e43c4e5daa113dd75523f",
+          "trigger_type": "detection",
+          "analysis_mode": "cross_service",
+          "selected_service": null,
+          "provider_type": "gemini",
+          "model_name": "gemini-3.1-flash-lite",
+          "context_completeness": "PARTIAL",
+          "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+          "created_at": "2026-11-29T11:16:32.789355+00:00",
+          "analysis_status": "INSUFFICIENT_EVIDENCE",
+          "pipeline_analysis_status": "INSUFFICIENT_EVIDENCE",
+          "analysis_error_code": null,
+          "review_required": true,
+          "notification_status": "NOT_CONFIGURED",
+          "report": {
+            "analysis_status": "INSUFFICIENT_EVIDENCE",
+            "suspected_root_cause": null,
+            "suspected_root_cause_service": null,
+            "affected_services": [
+              "order"
+            ],
+            "observations": [
+              {
+                "event_id": "02842fe7b69d45969488ca06282f5236",
+                "service_name": "user",
+                "kind": "message",
+                "value": "request_completed"
+              },
+              {
+                "event_id": "4028e3d451d7487f9ed7916f2f050ac5",
+                "service_name": "product",
+                "kind": "message",
+                "value": "request_completed"
+              },
+              {
+                "event_id": "ce8df874f6394648bad621cf77b3cf34",
+                "service_name": "order",
+                "kind": "message",
+                "value": "order_processing_failed"
+              },
+              {
+                "event_id": "a8889c62e74542b891fd257e3bcf4450",
+                "service_name": "order",
+                "kind": "status",
+                "value": "500"
+              }
+            ],
+            "hypotheses": [
+              {
+                "text": "The order service experienced an internal error during order processing.",
+                "event_ids": [
+                  "ce8df874f6394648bad621cf77b3cf34",
+                  "a8889c62e74542b891fd257e3bcf4450"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "event_id": "ce8df874f6394648bad621cf77b3cf34",
+                "service_name": "order",
+                "observation": {
+                  "event_id": "ce8df874f6394648bad621cf77b3cf34",
+                  "service_name": "order",
+                  "kind": "message",
+                  "value": "order_processing_failed"
+                },
+                "supports_claim": "The order service failed to process the request."
+              },
+              {
+                "event_id": "a8889c62e74542b891fd257e3bcf4450",
+                "service_name": "order",
+                "observation": {
+                  "event_id": "a8889c62e74542b891fd257e3bcf4450",
+                  "service_name": "order",
+                  "kind": "status",
+                  "value": "500"
+                },
+                "supports_claim": "The order service returned a 500 status code indicating an internal server error."
+              }
+            ],
+            "missing_information": [
+              "Internal logs or stack traces for the order service to diagnose order_processing_error",
+              "Evidence of any external dependency calls made by the order service during processing"
+            ],
+            "recommended_checks": [
+              "Examine order service logs for the specific stack trace associated with order_processing_error",
+              "Verify if any database or external service used by order service was unreachable or slow"
+            ],
+            "suggested_remediations": [
+              "Restart order service instances if the error is related to state corruption or memory leaks",
+              "Roll back recent configuration or code changes to the order service if the error is persistent"
+            ],
+            "limitations": [
+              "No logs are available for the internal processes of the order service",
+              "The provided evidence is PARTIAL, preventing a root cause identification"
+            ],
+            "analysis_id": "81fa4980d7e14f79b41448bcd8136da8",
+            "trace_id": "bada24b62c6e43c4e5daa113dd75523f",
+            "analysis_mode": "cross_service",
+            "selected_service": null,
+            "model_name": "gemini-3.1-flash-lite",
+            "configured_model": "gemini-3.1-flash-lite",
+            "provider": "gemini",
+            "provider_response_status": "completed",
+            "prompt_version": "rca-evidence-v4",
+            "analysis_config_id": "rca-v1",
+            "context_completeness": "PARTIAL",
+            "input_event_ids": [
+              "02842fe7b69d45969488ca06282f5236",
+              "4028e3d451d7487f9ed7916f2f050ac5",
+              "ce8df874f6394648bad621cf77b3cf34",
+              "a8889c62e74542b891fd257e3bcf4450"
+            ],
+            "omitted_event_ids": [],
+            "omitted_event_count": 0,
+            "redacted_event_count": 0,
+            "validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+            "validation_warnings": [
+              "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+              "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+            ],
+            "processing_time_ms": 2926.92,
+            "token_usage": {
+              "input_tokens": 989,
+              "output_tokens": 970,
+              "total_tokens": 1959
+            },
+            "estimated_cost": null,
+            "evidence_event_ids": [
+              "02842fe7b69d45969488ca06282f5236",
+              "4028e3d451d7487f9ed7916f2f050ac5",
+              "ce8df874f6394648bad621cf77b3cf34",
+              "a8889c62e74542b891fd257e3bcf4450"
+            ]
+          },
+          "processing_time_ms": 2926.92,
+          "detection_source": "rule_based",
+          "matched_rules": [
+            {
+              "rule_id": "R01",
+              "anomaly_type": "HTTP_SERVER_ERROR",
+              "evidence_event_ids": [
+                "a8889c62e74542b891fd257e3bcf4450"
+              ]
+            },
+            {
+              "rule_id": "R04",
+              "anomaly_type": "PROCESSING_FAILURE",
+              "evidence_event_ids": [
+                "ce8df874f6394648bad621cf77b3cf34"
+              ]
+            }
+          ],
+          "prompt_version": "rca-evidence-v4",
+          "token_usage": {
+            "input_tokens": 989,
+            "output_tokens": 970,
+            "total_tokens": 1959
+          }
+        },
+        "replay_count": 0,
+        "last_replayed_at": null,
+        "context": {
+          "events": [
+            {
+              "event_id": "02842fe7b69d45969488ca06282f5236",
+              "timestamp": "2026-11-29T11:16:03.436005Z",
+              "service_name": "user",
+              "trace_id": "bada24b62c6e43c4e5daa113dd75523f",
+              "span_id": "cc9c94dbac9337cf",
+              "level": "INFO",
+              "message": "request_completed",
+              "status_code": 200,
+              "dependency_service": null,
+              "error_type": null
+            },
+            {
+              "event_id": "4028e3d451d7487f9ed7916f2f050ac5",
+              "timestamp": "2026-11-29T11:16:03.455031Z",
+              "service_name": "product",
+              "trace_id": "bada24b62c6e43c4e5daa113dd75523f",
+              "span_id": "614ddb1c0ddbb028",
+              "level": "INFO",
+              "message": "request_completed",
+              "status_code": 200,
+              "dependency_service": null,
+              "error_type": null
+            },
+            {
+              "event_id": "ce8df874f6394648bad621cf77b3cf34",
+              "timestamp": "2026-11-29T11:16:03.458221Z",
+              "service_name": "order",
+              "trace_id": "bada24b62c6e43c4e5daa113dd75523f",
+              "span_id": "74fb43a349514980",
+              "level": "ERROR",
+              "message": "order_processing_failed",
+              "status_code": null,
+              "dependency_service": null,
+              "error_type": "order_processing_error"
+            },
+            {
+              "event_id": "a8889c62e74542b891fd257e3bcf4450",
+              "timestamp": "2026-11-29T11:16:03.458648Z",
+              "service_name": "order",
+              "trace_id": "bada24b62c6e43c4e5daa113dd75523f",
+              "span_id": "74fb43a349514980",
+              "level": "ERROR",
+              "message": "request_completed",
+              "status_code": 500,
+              "dependency_service": null,
+              "error_type": null
+            }
+          ],
+          "completeness_status": "PARTIAL"
+        },
+        "context_source": "snapshot_at_analysis"
+      }
+    },
+    {
+      "scenario": "database",
+      "started_at": "2026-11-29T11:16:44.629915+00:00",
+      "ground_truth": {
+        "scenario_id": "database",
+        "root_cause_service": "order",
+        "root_cause_type": "database_connection_failure",
+        "affected_services": [
+          "order"
+        ],
+        "expected_behavior": {
+          "request_service": "order",
+          "status": 503,
+          "error": "database_unavailable"
+        },
+        "observed": {
+          "status": 503,
+          "error": "database_unavailable",
+          "trace_id": "b09eb492a8b1d9214c03127a9520f470"
+        }
+      },
+      "trace_id": "b09eb492a8b1d9214c03127a9520f470",
+      "scenario_elapsed_seconds": 16.9077391000028,
+      "first_detection_observed_seconds": 44.9021827000106,
+      "first_incident_observed_seconds": 44.9021836000029,
+      "detections": [
+        {
+          "idempotency_key": "46a327dd0a95ba687a8e0160bde9ed4dc9a3cdeab841128a187040639c33dcbb",
+          "trace_id": "b09eb492a8b1d9214c03127a9520f470",
+          "trace_version": 4,
+          "detected_at": 1795951045.689363,
+          "document": "{\"detection_id\":\"63b0c84b25c147dc8310ca9a8f23a25c\",\"trace_id\":\"b09eb492a8b1d9214c03127a9520f470\",\"detection_source\":\"rule_based\",\"detection_status\":\"ANOMALY\",\"is_anomaly\":true,\"matched_rules\":[{\"rule_id\":\"R01\",\"anomaly_type\":\"HTTP_SERVER_ERROR\",\"evidence_event_ids\":[\"c61c3c992d564871a8cc2e8dbf43774f\"]},{\"rule_id\":\"R03\",\"anomaly_type\":\"DATABASE_FAILURE\",\"evidence_event_ids\":[\"fafb3ebb91be47f2a7f4d51030b526d0\"]}],\"anomaly_types\":[\"HTTP_SERVER_ERROR\",\"DATABASE_FAILURE\"],\"severity\":\"high\",\"observed_services\":[\"order\",\"product\",\"user\"],\"affected_services\":[\"order\"],\"evidence_event_ids\":[\"c61c3c992d564871a8cc2e8dbf43774f\",\"fafb3ebb91be47f2a7f4d51030b526d0\"],\"context_completeness\":\"partial\",\"detection_timestamp\":\"2026-11-29T11:17:25.689363Z\",\"latency_ms\":16.82,\"rule_version\":\"1.0.0\",\"model_score\":null,\"diagnostics\":[],\"requested_mode\":\"AUTO\",\"executed_mode\":\"RULE_BASED\",\"fallback_used\":true,\"fallback_reason\":\"DOMAIN_NOT_VALIDATED\",\"model_readiness\":{\"checkpoint_available\":null,\"runtime_available\":false,\"configuration_compatible\":null,\"input_compatible\":null,\"domain_validated\":false,\"approved_runtime_available\":false},\"error\":null,\"router_version\":\"1.0.0\",\"detection_event_id\":\"46a327dd0a95ba687a8e0160bde9ed4dc9a3cdeab841128a187040639c33dcbb\",\"idempotency_key\":\"46a327dd0a95ba687a8e0160bde9ed4dc9a3cdeab841128a187040639c33dcbb\",\"trace_version\":4,\"worker_observed_event_ids\":[\"30d15114ba4648cf897a5fae796ef69e\",\"7878aed217ac455d9776ca77792a9dd9\",\"c61c3c992d564871a8cc2e8dbf43774f\",\"fafb3ebb91be47f2a7f4d51030b526d0\"],\"worker_observed_services\":[\"order\",\"product\",\"user\"],\"unobserved_evidence_event_ids\":[],\"conflicting_evidence_event_ids\":[],\"incident_eligibility\":\"ELIGIBLE\",\"eligibility_reason\":\"OBSERVED_HTTP_5XX_COMPLETION\",\"detected_at\":\"2026-11-29T11:17:25.689363Z\",\"persisted_at\":\"2026-11-29T11:17:25.691480Z\"}"
+        }
+      ],
+      "workflow_jobs": [
+        {
+          "package_id": "c0312c52d5c38d61521784f400f340ad2088135e758f5c8bc4d62cb5755a1155",
+          "trace_id": "b09eb492a8b1d9214c03127a9520f470",
+          "trace_version": 4,
+          "job_id": "95744e6c6e01b73c66dd5f3789c956578b5d5286b28c3df892325131fd49a306",
+          "signature": "41e95ce78018a7ff65921590d85d50f46a8782ff018f2f4e36c6558e154ffd65",
+          "state": "COMPLETED",
+          "attempts": 1,
+          "next_at": 0.0,
+          "claim_token": null,
+          "lease_until": null,
+          "execution_token": null,
+          "execution_id": "26",
+          "error_code": null,
+          "created_at": 1795951046.0,
+          "dispatched_at": 1795951046.722693,
+          "analysis_started_at": 1795951046.8094132,
+          "analysis_completed_at": 1795951050.9174657,
+          "persisted_at": 1795951050.9174657,
+          "accepted_at": 1795951046.8094132,
+          "superseded": 0
+        }
+      ],
+      "incidents": [
+        {
+          "incident_id": "c4e407188a4a4ef9b8436f924e27e9d4",
+          "incident_correlation_key": "38692faa0e7497e30a579dc6c2031ccdf6eab8d5e18311ba42d05b5ac59ba8d1",
+          "source_namespace": "pipeline-live-001",
+          "trace_id": "b09eb492a8b1d9214c03127a9520f470",
+          "current_trace_version": 4,
+          "incident_status": "OPEN",
+          "analysis_status": "ANALYZED",
+          "severity": "high",
+          "detection_source": "rule_based",
+          "anomaly_types": [
+            "HTTP_SERVER_ERROR",
+            "DATABASE_FAILURE"
+          ],
+          "matched_rules": [
+            {
+              "rule_id": "R01",
+              "anomaly_type": "HTTP_SERVER_ERROR",
+              "evidence_event_ids": [
+                "c61c3c992d564871a8cc2e8dbf43774f"
+              ]
+            },
+            {
+              "rule_id": "R03",
+              "anomaly_type": "DATABASE_FAILURE",
+              "evidence_event_ids": [
+                "fafb3ebb91be47f2a7f4d51030b526d0"
+              ]
+            }
+          ],
+          "observed_services": [
+            "order",
+            "product",
+            "user"
+          ],
+          "affected_services": [
+            "order"
+          ],
+          "context_completeness": "PARTIAL",
+          "proposed_root_cause": "The order service experienced a database connection failure leading to a 503 service unavailable response.",
+          "root_cause_verification_status": "NEEDS_REVIEW",
+          "analysis_provider": "gemini",
+          "is_mock": false,
+          "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+          "latest_detection_event_id": "46a327dd0a95ba687a8e0160bde9ed4dc9a3cdeab841128a187040639c33dcbb",
+          "latest_context_package_id": "c0312c52d5c38d61521784f400f340ad2088135e758f5c8bc4d62cb5755a1155",
+          "latest_analysis_job_id": "95744e6c6e01b73c66dd5f3789c956578b5d5286b28c3df892325131fd49a306",
+          "last_error_code": null,
+          "first_detected_at": "2026-11-29T11:17:25.689363Z",
+          "last_detected_at": "2026-11-29T11:17:25.689363Z",
+          "created_at": "2026-11-29T11:17:26.577958Z",
+          "updated_at": "2026-11-29T11:17:31.765527Z",
+          "resolved_at": null,
+          "closed_at": null,
+          "record_version": 4
+        }
+      ],
+      "completed_at": "2026-11-29T11:17:32.853523+00:00",
+      "rule_based": {
+        "detection_id": "7a644fabd7bf48cea6d13111460c4b1b",
+        "trace_id": "b09eb492a8b1d9214c03127a9520f470",
+        "detection_source": "rule_based",
+        "detection_status": "ANOMALY",
+        "is_anomaly": true,
+        "matched_rules": [
+          {
+            "rule_id": "R01",
+            "anomaly_type": "HTTP_SERVER_ERROR",
+            "evidence_event_ids": [
+              "c61c3c992d564871a8cc2e8dbf43774f"
+            ]
+          },
+          {
+            "rule_id": "R03",
+            "anomaly_type": "DATABASE_FAILURE",
+            "evidence_event_ids": [
+              "fafb3ebb91be47f2a7f4d51030b526d0"
+            ]
+          }
+        ],
+        "anomaly_types": [
+          "HTTP_SERVER_ERROR",
+          "DATABASE_FAILURE"
+        ],
+        "severity": "high",
+        "observed_services": [
+          "order",
+          "product",
+          "user"
+        ],
+        "affected_services": [
+          "order"
+        ],
+        "evidence_event_ids": [
+          "c61c3c992d564871a8cc2e8dbf43774f",
+          "fafb3ebb91be47f2a7f4d51030b526d0"
+        ],
+        "context_completeness": "partial",
+        "detection_timestamp": "2026-11-29T11:17:32.867543Z",
+        "latency_ms": 11.703,
+        "rule_version": "1.0.0",
+        "model_score": null,
+        "diagnostics": []
+      },
+      "hybrid": {
+        "detection_id": "6e98e0e210ea43c98d23397cdbfc5f06",
+        "trace_id": "b09eb492a8b1d9214c03127a9520f470",
+        "detection_source": "rule_based",
+        "detection_status": "ANOMALY",
+        "is_anomaly": true,
+        "matched_rules": [
+          {
+            "rule_id": "R01",
+            "anomaly_type": "HTTP_SERVER_ERROR",
+            "evidence_event_ids": [
+              "c61c3c992d564871a8cc2e8dbf43774f"
+            ]
+          },
+          {
+            "rule_id": "R03",
+            "anomaly_type": "DATABASE_FAILURE",
+            "evidence_event_ids": [
+              "fafb3ebb91be47f2a7f4d51030b526d0"
+            ]
+          }
+        ],
+        "anomaly_types": [
+          "HTTP_SERVER_ERROR",
+          "DATABASE_FAILURE"
+        ],
+        "severity": "high",
+        "observed_services": [
+          "order",
+          "product",
+          "user"
+        ],
+        "affected_services": [
+          "order"
+        ],
+        "evidence_event_ids": [
+          "c61c3c992d564871a8cc2e8dbf43774f",
+          "fafb3ebb91be47f2a7f4d51030b526d0"
+        ],
+        "context_completeness": "partial",
+        "detection_timestamp": "2026-11-29T11:17:32.882548Z",
+        "latency_ms": 10.881,
+        "rule_version": "1.0.0",
+        "model_score": null,
+        "diagnostics": [],
+        "requested_mode": "AUTO",
+        "executed_mode": "RULE_BASED",
+        "fallback_used": true,
+        "fallback_reason": "DOMAIN_NOT_VALIDATED",
+        "model_readiness": {
+          "checkpoint_available": null,
+          "runtime_available": false,
+          "configuration_compatible": null,
+          "input_compatible": null,
+          "domain_validated": false,
+          "approved_runtime_available": false
+        },
+        "error": null,
+        "router_version": "1.0.0"
+      },
+      "context_jobs": [
+        {
+          "event_id": "46a327dd0a95ba687a8e0160bde9ed4dc9a3cdeab841128a187040639c33dcbb",
+          "trace_id": "b09eb492a8b1d9214c03127a9520f470",
+          "trace_version": 4,
+          "document": "{\"detection_id\":\"63b0c84b25c147dc8310ca9a8f23a25c\",\"trace_id\":\"b09eb492a8b1d9214c03127a9520f470\",\"detection_source\":\"rule_based\",\"detection_status\":\"ANOMALY\",\"is_anomaly\":true,\"matched_rules\":[{\"rule_id\":\"R01\",\"anomaly_type\":\"HTTP_SERVER_ERROR\",\"evidence_event_ids\":[\"c61c3c992d564871a8cc2e8dbf43774f\"]},{\"rule_id\":\"R03\",\"anomaly_type\":\"DATABASE_FAILURE\",\"evidence_event_ids\":[\"fafb3ebb91be47f2a7f4d51030b526d0\"]}],\"anomaly_types\":[\"HTTP_SERVER_ERROR\",\"DATABASE_FAILURE\"],\"severity\":\"high\",\"observed_services\":[\"order\",\"product\",\"user\"],\"affected_services\":[\"order\"],\"evidence_event_ids\":[\"c61c3c992d564871a8cc2e8dbf43774f\",\"fafb3ebb91be47f2a7f4d51030b526d0\"],\"context_completeness\":\"partial\",\"detection_timestamp\":\"2026-11-29T11:17:25.689363Z\",\"latency_ms\":16.82,\"rule_version\":\"1.0.0\",\"model_score\":null,\"diagnostics\":[],\"requested_mode\":\"AUTO\",\"executed_mode\":\"RULE_BASED\",\"fallback_used\":true,\"fallback_reason\":\"DOMAIN_NOT_VALIDATED\",\"model_readiness\":{\"checkpoint_available\":null,\"runtime_available\":false,\"configuration_compatible\":null,\"input_compatible\":null,\"domain_validated\":false,\"approved_runtime_available\":false},\"error\":null,\"router_version\":\"1.0.0\",\"detection_event_id\":\"46a327dd0a95ba687a8e0160bde9ed4dc9a3cdeab841128a187040639c33dcbb\",\"idempotency_key\":\"46a327dd0a95ba687a8e0160bde9ed4dc9a3cdeab841128a187040639c33dcbb\",\"trace_version\":4,\"worker_observed_event_ids\":[\"30d15114ba4648cf897a5fae796ef69e\",\"7878aed217ac455d9776ca77792a9dd9\",\"c61c3c992d564871a8cc2e8dbf43774f\",\"fafb3ebb91be47f2a7f4d51030b526d0\"],\"worker_observed_services\":[\"order\",\"product\",\"user\"],\"unobserved_evidence_event_ids\":[],\"conflicting_evidence_event_ids\":[],\"incident_eligibility\":\"ELIGIBLE\",\"eligibility_reason\":\"OBSERVED_HTTP_5XX_COMPLETION\",\"detected_at\":\"2026-11-29T11:17:25.689363Z\",\"persisted_at\":\"2026-11-29T11:17:25.691480Z\"}",
+          "state": "READY_FOR_ANALYSIS",
+          "attempts": 1,
+          "next_at": 0.0,
+          "token": null,
+          "lease_until": null,
+          "last_error": null,
+          "updated_at": 1795951046.0469122
+        }
+      ],
+      "context_packages": [
+        {
+          "package_id": "c0312c52d5c38d61521784f400f340ad2088135e758f5c8bc4d62cb5755a1155",
+          "event_id": "46a327dd0a95ba687a8e0160bde9ed4dc9a3cdeab841128a187040639c33dcbb",
+          "trace_id": "b09eb492a8b1d9214c03127a9520f470",
+          "trace_version": 4,
+          "document": "{\"context_package_id\":\"c0312c52d5c38d61521784f400f340ad2088135e758f5c8bc4d62cb5755a1155\",\"idempotency_key\":\"c0312c52d5c38d61521784f400f340ad2088135e758f5c8bc4d62cb5755a1155\",\"detection_event_id\":\"46a327dd0a95ba687a8e0160bde9ed4dc9a3cdeab841128a187040639c33dcbb\",\"detection_id\":\"63b0c84b25c147dc8310ca9a8f23a25c\",\"trace_id\":\"b09eb492a8b1d9214c03127a9520f470\",\"trace_version\":4,\"incident_correlation_key\":\"38692faa0e7497e30a579dc6c2031ccdf6eab8d5e18311ba42d05b5ac59ba8d1\",\"context_mode\":\"cross_service\",\"context_schema_version\":\"incident-context-v1\",\"processing_version\":\"1.0.0\",\"detection_source\":\"rule_based\",\"detection_status\":\"ANOMALY\",\"anomaly_types\":[\"HTTP_SERVER_ERROR\",\"DATABASE_FAILURE\"],\"matched_rules\":[{\"rule_id\":\"R01\",\"anomaly_type\":\"HTTP_SERVER_ERROR\",\"evidence_event_ids\":[\"c61c3c992d564871a8cc2e8dbf43774f\"]},{\"rule_id\":\"R03\",\"anomaly_type\":\"DATABASE_FAILURE\",\"evidence_event_ids\":[\"fafb3ebb91be47f2a7f4d51030b526d0\"]}],\"severity\":\"high\",\"incident_eligibility\":\"ELIGIBLE\",\"eligibility_reason\":\"OBSERVED_HTTP_5XX_COMPLETION\",\"observed_services\":[\"order\",\"product\",\"user\"],\"affected_services\":[\"order\"],\"monitoring_observed_event_ids\":[\"30d15114ba4648cf897a5fae796ef69e\",\"7878aed217ac455d9776ca77792a9dd9\",\"c61c3c992d564871a8cc2e8dbf43774f\",\"fafb3ebb91be47f2a7f4d51030b526d0\"],\"detection_evidence_ids\":[\"c61c3c992d564871a8cc2e8dbf43774f\",\"fafb3ebb91be47f2a7f4d51030b526d0\"],\"context_event_ids\":[\"30d15114ba4648cf897a5fae796ef69e\",\"7878aed217ac455d9776ca77792a9dd9\",\"c61c3c992d564871a8cc2e8dbf43774f\",\"fafb3ebb91be47f2a7f4d51030b526d0\"],\"matched_evidence_ids\":[\"c61c3c992d564871a8cc2e8dbf43774f\",\"fafb3ebb91be47f2a7f4d51030b526d0\"],\"missing_evidence_ids\":[],\"conflicting_evidence_ids\":[],\"context_reported_conflict_count\":0,\"additional_context_event_ids\":[\"30d15114ba4648cf897a5fae796ef69e\",\"7878aed217ac455d9776ca77792a9dd9\"],\"evidence_reconciliation_status\":\"MATCHED\",\"context_completeness\":\"PARTIAL\",\"context_payload\":{\"trace_id\":\"b09eb492a8b1d9214c03127a9520f470\",\"mode\":\"cross_service\",\"selected_service\":null,\"services\":[\"order\",\"product\",\"user\"],\"start_time\":\"2026-11-29T11:16:54.216270Z\",\"end_time\":\"2026-11-29T11:16:54.266911Z\",\"event_count\":4,\"events\":[{\"event_id\":\"30d15114ba4648cf897a5fae796ef69e\",\"timestamp\":\"2026-11-29T11:16:54.216270Z\",\"service_name\":\"user\",\"trace_id\":\"b09eb492a8b1d9214c03127a9520f470\",\"span_id\":\"bffe96ff2e3ca1ee\",\"level\":\"INFO\",\"message\":\"request_completed\",\"status_code\":200,\"dependency_service\":null,\"error_type\":null},{\"event_id\":\"7878aed217ac455d9776ca77792a9dd9\",\"timestamp\":\"2026-11-29T11:16:54.253352Z\",\"service_name\":\"product\",\"trace_id\":\"b09eb492a8b1d9214c03127a9520f470\",\"span_id\":\"d06680bdd175ab84\",\"level\":\"INFO\",\"message\":\"request_completed\",\"status_code\":200,\"dependency_service\":null,\"error_type\":null},{\"event_id\":\"fafb3ebb91be47f2a7f4d51030b526d0\",\"timestamp\":\"2026-11-29T11:16:54.264332Z\",\"service_name\":\"order\",\"trace_id\":\"b09eb492a8b1d9214c03127a9520f470\",\"span_id\":\"0024a8b9be8a021c\",\"level\":\"ERROR\",\"message\":\"database_connection_failed\",\"status_code\":null,\"dependency_service\":null,\"error_type\":\"database_unavailable\"},{\"event_id\":\"c61c3c992d564871a8cc2e8dbf43774f\",\"timestamp\":\"2026-11-29T11:16:54.266911Z\",\"service_name\":\"order\",\"trace_id\":\"b09eb492a8b1d9214c03127a9520f470\",\"span_id\":\"0024a8b9be8a021c\",\"level\":\"ERROR\",\"message\":\"request_completed\",\"status_code\":503,\"dependency_service\":null,\"error_type\":null}],\"timeline\":[{\"timestamp\":\"2026-11-29T11:16:54.216270Z\",\"service_name\":\"user\",\"observation\":\"request_completed\",\"status_code\":200,\"evidence_event_ids\":[\"30d15114ba4648cf897a5fae796ef69e\"]},{\"timestamp\":\"2026-11-29T11:16:54.253352Z\",\"service_name\":\"product\",\"observation\":\"request_completed\",\"status_code\":200,\"evidence_event_ids\":[\"7878aed217ac455d9776ca77792a9dd9\"]},{\"timestamp\":\"2026-11-29T11:16:54.264332Z\",\"service_name\":\"order\",\"observation\":\"database_connection_failed\",\"status_code\":null,\"evidence_event_ids\":[\"fafb3ebb91be47f2a7f4d51030b526d0\"]},{\"timestamp\":\"2026-11-29T11:16:54.266911Z\",\"service_name\":\"order\",\"observation\":\"request_completed\",\"status_code\":503,\"evidence_event_ids\":[\"c61c3c992d564871a8cc2e8dbf43774f\"]}],\"dependencies\":[],\"evidence_event_ids\":[\"30d15114ba4648cf897a5fae796ef69e\",\"7878aed217ac455d9776ca77792a9dd9\",\"fafb3ebb91be47f2a7f4d51030b526d0\",\"c61c3c992d564871a8cc2e8dbf43774f\"],\"completeness_status\":\"PARTIAL\",\"retrieval_warnings\":[\"DEPENDENCY_LINKS_UNVERIFIED\",\"ORDER_COMPLETION_OBSERVED\",\"ROOT_SPAN_OR_INGESTION_WATERMARK_UNVERIFIED\"],\"data_quality\":{\"documents_read\":4,\"polls\":1,\"conflicting_event_ids\":0,\"missing_span_id\":0,\"timestamp_ties\":0}},\"context_payload_sha256\":\"e8423c4ab70b83a671a032fd9328015bce730e1e3e2b0c02fde3dc11d17b5d4f\",\"detection_timestamp\":\"2026-11-29T11:17:25.689363Z\",\"context_retrieved_at\":\"2026-11-29T11:17:26.045153Z\",\"persisted_at\":\"2026-11-29T11:17:26.046314Z\",\"analysis_readiness\":\"READY_FOR_ANALYSIS\",\"readiness_reason\":\"EVIDENCE_RECONCILED_LIMITED_CONTEXT\",\"retry_count\":0,\"last_error_code\":null,\"supersedes_package_id\":null}"
+        }
+      ],
+      "workflow_results": [
+        {
+          "job_id": "95744e6c6e01b73c66dd5f3789c956578b5d5286b28c3df892325131fd49a306",
+          "package_id": "c0312c52d5c38d61521784f400f340ad2088135e758f5c8bc4d62cb5755a1155",
+          "detection_event_id": "46a327dd0a95ba687a8e0160bde9ed4dc9a3cdeab841128a187040639c33dcbb",
+          "trace_id": "b09eb492a8b1d9214c03127a9520f470",
+          "trace_version": 4,
+          "incident_correlation_key": "38692faa0e7497e30a579dc6c2031ccdf6eab8d5e18311ba42d05b5ac59ba8d1",
+          "context_payload_sha256": "e8423c4ab70b83a671a032fd9328015bce730e1e3e2b0c02fde3dc11d17b5d4f",
+          "response_sha256": "9f401c48a9ca77609f3ed1c344f6417fa634621e2fd9669eccba46f8cb28130c",
+          "evidence_event_ids": "[\"c61c3c992d564871a8cc2e8dbf43774f\"]",
+          "validation_status": "CONTEXT_ID_AND_OBSERVABLE_FIELDS",
+          "document": "{\"schema_version\":\"1.0\",\"analysis_job_id\":\"95744e6c6e01b73c66dd5f3789c956578b5d5286b28c3df892325131fd49a306\",\"context_package_id\":\"c0312c52d5c38d61521784f400f340ad2088135e758f5c8bc4d62cb5755a1155\",\"trace_id\":\"b09eb492a8b1d9214c03127a9520f470\",\"trace_version\":4,\"context_payload_sha256\":\"e8423c4ab70b83a671a032fd9328015bce730e1e3e2b0c02fde3dc11d17b5d4f\",\"idempotency_key\":\"95744e6c6e01b73c66dd5f3789c956578b5d5286b28c3df892325131fd49a306\",\"analysis_provider\":\"gemini\",\"analysis_mode\":\"REAL\",\"is_mock\":false,\"analysis_status\":\"ANALYZED\",\"evidence_validation_scope\":\"CONTEXT_ID_AND_OBSERVABLE_FIELDS\",\"observations\":[{\"event_id\":\"c61c3c992d564871a8cc2e8dbf43774f\",\"service_name\":\"order\",\"kind\":\"http_server_error\",\"status_code\":503}],\"analysis\":{\"analysis_status\":\"ANALYZED\",\"suspected_root_cause\":{\"text\":\"The order service experienced a database connection failure leading to a 503 service unavailable response.\",\"event_ids\":[\"fafb3ebb91be47f2a7f4d51030b526d0\",\"c61c3c992d564871a8cc2e8dbf43774f\"]},\"suspected_root_cause_service\":\"order\",\"affected_services\":[\"order\"],\"observations\":[{\"event_id\":\"fafb3ebb91be47f2a7f4d51030b526d0\",\"service_name\":\"order\",\"kind\":\"message\",\"value\":\"database_connection_failed\"},{\"event_id\":\"c61c3c992d564871a8cc2e8dbf43774f\",\"service_name\":\"order\",\"kind\":\"status\",\"value\":\"503\"}],\"hypotheses\":[{\"text\":\"The order service database is either down, overloaded, or experiencing network connectivity issues causing a 503 error.\",\"event_ids\":[\"fafb3ebb91be47f2a7f4d51030b526d0\",\"c61c3c992d564871a8cc2e8dbf43774f\"]}],\"evidence\":[{\"event_id\":\"fafb3ebb91be47f2a7f4d51030b526d0\",\"service_name\":\"order\",\"observation\":{\"event_id\":\"fafb3ebb91be47f2a7f4d51030b526d0\",\"service_name\":\"order\",\"kind\":\"message\",\"value\":\"database_connection_failed\"},\"supports_claim\":\"The order service failed to connect to its database.\"},{\"event_id\":\"c61c3c992d564871a8cc2e8dbf43774f\",\"service_name\":\"order\",\"observation\":{\"event_id\":\"c61c3c992d564871a8cc2e8dbf43774f\",\"service_name\":\"order\",\"kind\":\"status\",\"value\":\"503\"},\"supports_claim\":\"The order service returned a 503 error following the connection failure.\"}],\"missing_information\":[\"Logs from the database server itself to confirm its health state.\",\"Infrastructure metrics regarding network latency between the order service and the database.\"],\"recommended_checks\":[\"Verify the status of the database instance supporting the order service.\",\"Check connection pool settings for the order service to ensure resources are not exhausted.\",\"Review recent configuration changes or deployments affecting the order service.\"],\"suggested_remediations\":[\"Restart or scale the database instance if overloaded.\",\"Roll back recent configuration changes if applicable.\"],\"limitations\":[\"Only partial trace information is provided, limiting visibility into the wider ecosystem state.\"],\"analysis_id\":\"8f76c44ad1df45618ba31125247414c4\",\"trace_id\":\"b09eb492a8b1d9214c03127a9520f470\",\"analysis_mode\":\"cross_service\",\"selected_service\":null,\"model_name\":\"gemini-3.1-flash-lite\",\"configured_model\":\"gemini-3.1-flash-lite\",\"provider\":\"gemini\",\"provider_response_status\":\"completed\",\"prompt_version\":\"rca-evidence-v4\",\"analysis_config_id\":\"rca-v1\",\"context_completeness\":\"PARTIAL\",\"input_event_ids\":[\"30d15114ba4648cf897a5fae796ef69e\",\"7878aed217ac455d9776ca77792a9dd9\",\"fafb3ebb91be47f2a7f4d51030b526d0\",\"c61c3c992d564871a8cc2e8dbf43774f\"],\"omitted_event_ids\":[],\"omitted_event_count\":0,\"redacted_event_count\":0,\"validation_status\":\"FACTS_CHECKED_HYPOTHESES_UNVERIFIED\",\"validation_warnings\":[\"CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW\",\"CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE\"],\"processing_time_ms\":4069.808,\"token_usage\":{\"input_tokens\":987,\"output_tokens\":910,\"total_tokens\":1897},\"estimated_cost\":null}}",
+          "persisted_at": 1795951050.9174657
+        }
+      ],
+      "business_http_matches": true,
+      "detection_matches": true,
+      "rule_hybrid_agree": true,
+      "incident_created": true,
+      "analysis_valid": true,
+      "timeline": {
+        "items": [
+          {
+            "id": 12,
+            "incident_id": "c4e407188a4a4ef9b8436f924e27e9d4",
+            "event": "ANOMALY_DETECTED",
+            "occurred_at": "2026-11-29T11:17:25.689363+00:00",
+            "source": "DETECTION",
+            "trace_version": 4
+          },
+          {
+            "id": 13,
+            "incident_id": "c4e407188a4a4ef9b8436f924e27e9d4",
+            "event": "DETECTION_PERSISTED",
+            "occurred_at": "2026-11-29T11:17:25.691480+00:00",
+            "source": "DETECTION_PERSISTENCE",
+            "trace_version": 4
+          },
+          {
+            "id": 14,
+            "incident_id": "c4e407188a4a4ef9b8436f924e27e9d4",
+            "event": "CONTEXT_RETRIEVAL_STARTED",
+            "occurred_at": "2026-11-29T11:17:26.022068+00:00",
+            "source": "CONTEXT",
+            "trace_version": 4
+          },
+          {
+            "id": 15,
+            "incident_id": "c4e407188a4a4ef9b8436f924e27e9d4",
+            "event": "CONTEXT_PACKAGE_PERSISTED",
+            "occurred_at": "2026-11-29T11:17:26.046314+00:00",
+            "source": "CONTEXT_PERSISTENCE",
+            "trace_version": 4
+          },
+          {
+            "id": 11,
+            "incident_id": "c4e407188a4a4ef9b8436f924e27e9d4",
+            "event": "INCIDENT_CREATED",
+            "occurred_at": "2026-11-29T11:17:26.577958+00:00",
+            "source": "INCIDENT_PERSISTENCE",
+            "trace_version": 4
+          },
+          {
+            "id": 16,
+            "incident_id": "c4e407188a4a4ef9b8436f924e27e9d4",
+            "event": "WORKFLOW_DISPATCHED",
+            "occurred_at": "2026-11-29T11:17:26.722690+00:00",
+            "source": "WORKFLOW",
+            "trace_version": 4
+          },
+          {
+            "id": 17,
+            "incident_id": "c4e407188a4a4ef9b8436f924e27e9d4",
+            "event": "WORKFLOW_ACCEPTED",
+            "occurred_at": "2026-11-29T11:17:26.809410+00:00",
+            "source": "WORKFLOW",
+            "trace_version": 4
+          },
+          {
+            "id": 18,
+            "incident_id": "c4e407188a4a4ef9b8436f924e27e9d4",
+            "event": "ANALYSIS_STARTED",
+            "occurred_at": "2026-11-29T11:17:26.809410+00:00",
+            "source": "WORKFLOW",
+            "trace_version": 4
+          },
+          {
+            "id": 19,
+            "incident_id": "c4e407188a4a4ef9b8436f924e27e9d4",
+            "event": "ANALYSIS_COMPLETED",
+            "occurred_at": "2026-11-29T11:17:30.917470+00:00",
+            "source": "WORKFLOW",
+            "trace_version": 4
+          },
+          {
+            "id": 20,
+            "incident_id": "c4e407188a4a4ef9b8436f924e27e9d4",
+            "event": "EVIDENCE_VALIDATION_COMPLETED",
+            "occurred_at": "2026-11-29T11:17:30.917470+00:00",
+            "source": "WORKFLOW_PERSISTENCE",
+            "trace_version": 4
+          }
+        ],
+        "limit": 50,
+        "offset": 0
+      },
+      "dashboard": {
+        "incident": {
+          "incident_id": "c4e407188a4a4ef9b8436f924e27e9d4",
+          "trace_id": "b09eb492a8b1d9214c03127a9520f470",
+          "trigger_type": "detection",
+          "analysis_mode": "cross_service",
+          "selected_service": null,
+          "provider_type": "gemini",
+          "model_name": "gemini-3.1-flash-lite",
+          "context_completeness": "PARTIAL",
+          "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+          "created_at": "2026-11-29T11:17:26.577958+00:00",
+          "analysis_status": "COMPLETED",
+          "pipeline_analysis_status": "ANALYZED",
+          "analysis_error_code": null,
+          "review_required": true,
+          "notification_status": "NOT_CONFIGURED",
+          "report": {
+            "analysis_status": "ANALYZED",
+            "suspected_root_cause": {
+              "text": "The order service experienced a database connection failure leading to a 503 service unavailable response.",
+              "event_ids": [
+                "fafb3ebb91be47f2a7f4d51030b526d0",
+                "c61c3c992d564871a8cc2e8dbf43774f"
+              ]
+            },
+            "suspected_root_cause_service": "order",
+            "affected_services": [
+              "order"
+            ],
+            "observations": [
+              {
+                "event_id": "fafb3ebb91be47f2a7f4d51030b526d0",
+                "service_name": "order",
+                "kind": "message",
+                "value": "database_connection_failed"
+              },
+              {
+                "event_id": "c61c3c992d564871a8cc2e8dbf43774f",
+                "service_name": "order",
+                "kind": "status",
+                "value": "503"
+              }
+            ],
+            "hypotheses": [
+              {
+                "text": "The order service database is either down, overloaded, or experiencing network connectivity issues causing a 503 error.",
+                "event_ids": [
+                  "fafb3ebb91be47f2a7f4d51030b526d0",
+                  "c61c3c992d564871a8cc2e8dbf43774f"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "event_id": "fafb3ebb91be47f2a7f4d51030b526d0",
+                "service_name": "order",
+                "observation": {
+                  "event_id": "fafb3ebb91be47f2a7f4d51030b526d0",
+                  "service_name": "order",
+                  "kind": "message",
+                  "value": "database_connection_failed"
+                },
+                "supports_claim": "The order service failed to connect to its database."
+              },
+              {
+                "event_id": "c61c3c992d564871a8cc2e8dbf43774f",
+                "service_name": "order",
+                "observation": {
+                  "event_id": "c61c3c992d564871a8cc2e8dbf43774f",
+                  "service_name": "order",
+                  "kind": "status",
+                  "value": "503"
+                },
+                "supports_claim": "The order service returned a 503 error following the connection failure."
+              }
+            ],
+            "missing_information": [
+              "Logs from the database server itself to confirm its health state.",
+              "Infrastructure metrics regarding network latency between the order service and the database."
+            ],
+            "recommended_checks": [
+              "Verify the status of the database instance supporting the order service.",
+              "Check connection pool settings for the order service to ensure resources are not exhausted.",
+              "Review recent configuration changes or deployments affecting the order service."
+            ],
+            "suggested_remediations": [
+              "Restart or scale the database instance if overloaded.",
+              "Roll back recent configuration changes if applicable."
+            ],
+            "limitations": [
+              "Only partial trace information is provided, limiting visibility into the wider ecosystem state."
+            ],
+            "analysis_id": "8f76c44ad1df45618ba31125247414c4",
+            "trace_id": "b09eb492a8b1d9214c03127a9520f470",
+            "analysis_mode": "cross_service",
+            "selected_service": null,
+            "model_name": "gemini-3.1-flash-lite",
+            "configured_model": "gemini-3.1-flash-lite",
+            "provider": "gemini",
+            "provider_response_status": "completed",
+            "prompt_version": "rca-evidence-v4",
+            "analysis_config_id": "rca-v1",
+            "context_completeness": "PARTIAL",
+            "input_event_ids": [
+              "30d15114ba4648cf897a5fae796ef69e",
+              "7878aed217ac455d9776ca77792a9dd9",
+              "fafb3ebb91be47f2a7f4d51030b526d0",
+              "c61c3c992d564871a8cc2e8dbf43774f"
+            ],
+            "omitted_event_ids": [],
+            "omitted_event_count": 0,
+            "redacted_event_count": 0,
+            "validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+            "validation_warnings": [
+              "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+              "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+            ],
+            "processing_time_ms": 4069.808,
+            "token_usage": {
+              "input_tokens": 987,
+              "output_tokens": 910,
+              "total_tokens": 1897
+            },
+            "estimated_cost": null,
+            "evidence_event_ids": [
+              "30d15114ba4648cf897a5fae796ef69e",
+              "7878aed217ac455d9776ca77792a9dd9",
+              "fafb3ebb91be47f2a7f4d51030b526d0",
+              "c61c3c992d564871a8cc2e8dbf43774f"
+            ]
+          },
+          "processing_time_ms": 4069.808,
+          "detection_source": "rule_based",
+          "matched_rules": [
+            {
+              "rule_id": "R01",
+              "anomaly_type": "HTTP_SERVER_ERROR",
+              "evidence_event_ids": [
+                "c61c3c992d564871a8cc2e8dbf43774f"
+              ]
+            },
+            {
+              "rule_id": "R03",
+              "anomaly_type": "DATABASE_FAILURE",
+              "evidence_event_ids": [
+                "fafb3ebb91be47f2a7f4d51030b526d0"
+              ]
+            }
+          ],
+          "prompt_version": "rca-evidence-v4",
+          "token_usage": {
+            "input_tokens": 987,
+            "output_tokens": 910,
+            "total_tokens": 1897
+          }
+        },
+        "replay_count": 0,
+        "last_replayed_at": null,
+        "context": {
+          "events": [
+            {
+              "event_id": "30d15114ba4648cf897a5fae796ef69e",
+              "timestamp": "2026-11-29T11:16:54.216270Z",
+              "service_name": "user",
+              "trace_id": "b09eb492a8b1d9214c03127a9520f470",
+              "span_id": "bffe96ff2e3ca1ee",
+              "level": "INFO",
+              "message": "request_completed",
+              "status_code": 200,
+              "dependency_service": null,
+              "error_type": null
+            },
+            {
+              "event_id": "7878aed217ac455d9776ca77792a9dd9",
+              "timestamp": "2026-11-29T11:16:54.253352Z",
+              "service_name": "product",
+              "trace_id": "b09eb492a8b1d9214c03127a9520f470",
+              "span_id": "d06680bdd175ab84",
+              "level": "INFO",
+              "message": "request_completed",
+              "status_code": 200,
+              "dependency_service": null,
+              "error_type": null
+            },
+            {
+              "event_id": "fafb3ebb91be47f2a7f4d51030b526d0",
+              "timestamp": "2026-11-29T11:16:54.264332Z",
+              "service_name": "order",
+              "trace_id": "b09eb492a8b1d9214c03127a9520f470",
+              "span_id": "0024a8b9be8a021c",
+              "level": "ERROR",
+              "message": "database_connection_failed",
+              "status_code": null,
+              "dependency_service": null,
+              "error_type": "database_unavailable"
+            },
+            {
+              "event_id": "c61c3c992d564871a8cc2e8dbf43774f",
+              "timestamp": "2026-11-29T11:16:54.266911Z",
+              "service_name": "order",
+              "trace_id": "b09eb492a8b1d9214c03127a9520f470",
+              "span_id": "0024a8b9be8a021c",
+              "level": "ERROR",
+              "message": "request_completed",
+              "status_code": 503,
+              "dependency_service": null,
+              "error_type": null
+            }
+          ],
+          "completeness_status": "PARTIAL"
+        },
+        "context_source": "snapshot_at_analysis"
+      }
+    },
+    {
+      "scenario": "timeout",
+      "started_at": "2026-11-29T11:17:37.099097+00:00",
+      "ground_truth": {
+        "scenario_id": "timeout",
+        "root_cause_service": "product",
+        "root_cause_type": "response_timeout",
+        "affected_services": [
+          "product",
+          "order"
+        ],
+        "expected_behavior": {
+          "request_service": "order",
+          "status": 504,
+          "error": "dependency_timeout",
+          "attempts": 1
+        },
+        "observed": {
+          "status": 504,
+          "error": "dependency_timeout",
+          "trace_id": "2b61f889004b6c676d31fee094b21d56"
+        }
+      },
+      "trace_id": "2b61f889004b6c676d31fee094b21d56",
+      "scenario_elapsed_seconds": 20.63527339999564,
+      "first_detection_observed_seconds": 39.91431439999724,
+      "first_incident_observed_seconds": 36.86237709999841,
+      "detections": [
+        {
+          "idempotency_key": "c54ad6c4d9e0bd18a76bd85b7130193fb19466ac17b215e927e74c5dfdb47ba7",
+          "trace_id": "2b61f889004b6c676d31fee094b21d56",
+          "trace_version": 5,
+          "detected_at": 1795951092.823008,
+          "document": "{\"detection_id\":\"733ba69280004c0a93c46362a57eb961\",\"trace_id\":\"2b61f889004b6c676d31fee094b21d56\",\"detection_source\":\"rule_based\",\"detection_status\":\"ANOMALY\",\"is_anomaly\":true,\"matched_rules\":[{\"rule_id\":\"R01\",\"anomaly_type\":\"HTTP_SERVER_ERROR\",\"evidence_event_ids\":[\"fd4fdfbf93154c4688380997043bdc53\"]},{\"rule_id\":\"R02\",\"anomaly_type\":\"REQUEST_TIMEOUT\",\"evidence_event_ids\":[\"1654fb132cf443adb896f44793c0492a\",\"5d3047dccf1f4c208e09014a54515c58\"]},{\"rule_id\":\"R06\",\"anomaly_type\":\"RETRY_EXHAUSTED\",\"evidence_event_ids\":[\"5d3047dccf1f4c208e09014a54515c58\"]}],\"anomaly_types\":[\"HTTP_SERVER_ERROR\",\"REQUEST_TIMEOUT\",\"RETRY_EXHAUSTED\"],\"severity\":\"high\",\"observed_services\":[\"order\",\"product\",\"user\"],\"affected_services\":[\"order\"],\"evidence_event_ids\":[\"1654fb132cf443adb896f44793c0492a\",\"5d3047dccf1f4c208e09014a54515c58\",\"fd4fdfbf93154c4688380997043bdc53\"],\"context_completeness\":\"partial\",\"detection_timestamp\":\"2026-11-29T11:18:12.823008Z\",\"latency_ms\":20.216,\"rule_version\":\"1.0.0\",\"model_score\":null,\"diagnostics\":[\"MISSING_OUTCOME_EVIDENCE\"],\"requested_mode\":\"AUTO\",\"executed_mode\":\"RULE_BASED\",\"fallback_used\":true,\"fallback_reason\":\"DOMAIN_NOT_VALIDATED\",\"model_readiness\":{\"checkpoint_available\":null,\"runtime_available\":false,\"configuration_compatible\":null,\"input_compatible\":null,\"domain_validated\":false,\"approved_runtime_available\":false},\"error\":null,\"router_version\":\"1.0.0\",\"detection_event_id\":\"c54ad6c4d9e0bd18a76bd85b7130193fb19466ac17b215e927e74c5dfdb47ba7\",\"idempotency_key\":\"c54ad6c4d9e0bd18a76bd85b7130193fb19466ac17b215e927e74c5dfdb47ba7\",\"trace_version\":5,\"worker_observed_event_ids\":[\"0e1377ea789e432a895fc1dea1798975\",\"1654fb132cf443adb896f44793c0492a\",\"5d3047dccf1f4c208e09014a54515c58\",\"d4a5fb8e073b437aa46cb4ee34179ae4\",\"fd4fdfbf93154c4688380997043bdc53\"],\"worker_observed_services\":[\"order\",\"product\",\"user\"],\"unobserved_evidence_event_ids\":[],\"conflicting_evidence_event_ids\":[],\"incident_eligibility\":\"ELIGIBLE\",\"eligibility_reason\":\"OBSERVED_HTTP_5XX_COMPLETION\",\"detected_at\":\"2026-11-29T11:18:12.823008Z\",\"persisted_at\":\"2026-11-29T11:18:12.828300Z\"}"
+        }
+      ],
+      "workflow_jobs": [
+        {
+          "package_id": "71cfaad10cc086d7d395eca60199592a81fad4a7940bd4b74d412d8b9636c96c",
+          "trace_id": "2b61f889004b6c676d31fee094b21d56",
+          "trace_version": 5,
+          "job_id": "788449de34003028d99775cef77e4332fb2fb82f69843aee77f50321c7b836b6",
+          "signature": "5c2d74f2c10c4f7d83392137c24eb93349b5a81928b354bec34bac408ec9504c",
+          "state": "COMPLETED",
+          "attempts": 1,
+          "next_at": 0.0,
+          "claim_token": null,
+          "lease_until": null,
+          "execution_token": null,
+          "execution_id": "27",
+          "error_code": null,
+          "created_at": 1795951093.0,
+          "dispatched_at": 1795951093.950507,
+          "analysis_started_at": 1795951094.0919397,
+          "analysis_completed_at": 1795951098.1887956,
+          "persisted_at": 1795951098.1887956,
+          "accepted_at": 1795951094.0919397,
+          "superseded": 0
+        }
+      ],
+      "incidents": [
+        {
+          "incident_id": "8c4b2be0f20a45789390919c76685804",
+          "incident_correlation_key": "021572fd08c4e99d9932e4aaf2483f55d9e1fb0e6241b5685be2e4e6799c8622",
+          "source_namespace": "pipeline-live-001",
+          "trace_id": "2b61f889004b6c676d31fee094b21d56",
+          "current_trace_version": 5,
+          "incident_status": "OPEN",
+          "analysis_status": "ANALYZED",
+          "severity": "high",
+          "detection_source": "rule_based",
+          "anomaly_types": [
+            "HTTP_SERVER_ERROR",
+            "REQUEST_TIMEOUT",
+            "RETRY_EXHAUSTED"
+          ],
+          "matched_rules": [
+            {
+              "rule_id": "R01",
+              "anomaly_type": "HTTP_SERVER_ERROR",
+              "evidence_event_ids": [
+                "fd4fdfbf93154c4688380997043bdc53"
+              ]
+            },
+            {
+              "rule_id": "R02",
+              "anomaly_type": "REQUEST_TIMEOUT",
+              "evidence_event_ids": [
+                "1654fb132cf443adb896f44793c0492a",
+                "5d3047dccf1f4c208e09014a54515c58"
+              ]
+            },
+            {
+              "rule_id": "R06",
+              "anomaly_type": "RETRY_EXHAUSTED",
+              "evidence_event_ids": [
+                "5d3047dccf1f4c208e09014a54515c58"
+              ]
+            }
+          ],
+          "observed_services": [
+            "order",
+            "product",
+            "user"
+          ],
+          "affected_services": [
+            "order"
+          ],
+          "context_completeness": "PARTIAL",
+          "proposed_root_cause": "The order service experienced a timeout when communicating with the product service.",
+          "root_cause_verification_status": "NEEDS_REVIEW",
+          "analysis_provider": "gemini",
+          "is_mock": false,
+          "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+          "latest_detection_event_id": "c54ad6c4d9e0bd18a76bd85b7130193fb19466ac17b215e927e74c5dfdb47ba7",
+          "latest_context_package_id": "71cfaad10cc086d7d395eca60199592a81fad4a7940bd4b74d412d8b9636c96c",
+          "latest_analysis_job_id": "788449de34003028d99775cef77e4332fb2fb82f69843aee77f50321c7b836b6",
+          "last_error_code": null,
+          "first_detected_at": "2026-11-29T11:18:12.823008Z",
+          "last_detected_at": "2026-11-29T11:18:12.823008Z",
+          "created_at": "2026-11-29T11:18:13.102919Z",
+          "updated_at": "2026-11-29T11:18:18.427497Z",
+          "resolved_at": null,
+          "closed_at": null,
+          "record_version": 4
+        }
+      ],
+      "completed_at": "2026-11-29T11:18:20.139021+00:00",
+      "rule_based": {
+        "detection_id": "e67cd7fa94fd418a947bb06da750e259",
+        "trace_id": "2b61f889004b6c676d31fee094b21d56",
+        "detection_source": "rule_based",
+        "detection_status": "ANOMALY",
+        "is_anomaly": true,
+        "matched_rules": [
+          {
+            "rule_id": "R01",
+            "anomaly_type": "HTTP_SERVER_ERROR",
+            "evidence_event_ids": [
+              "fd4fdfbf93154c4688380997043bdc53"
+            ]
+          },
+          {
+            "rule_id": "R02",
+            "anomaly_type": "REQUEST_TIMEOUT",
+            "evidence_event_ids": [
+              "1654fb132cf443adb896f44793c0492a",
+              "5d3047dccf1f4c208e09014a54515c58"
+            ]
+          },
+          {
+            "rule_id": "R06",
+            "anomaly_type": "RETRY_EXHAUSTED",
+            "evidence_event_ids": [
+              "5d3047dccf1f4c208e09014a54515c58"
+            ]
+          }
+        ],
+        "anomaly_types": [
+          "HTTP_SERVER_ERROR",
+          "REQUEST_TIMEOUT",
+          "RETRY_EXHAUSTED"
+        ],
+        "severity": "high",
+        "observed_services": [
+          "order",
+          "product",
+          "user"
+        ],
+        "affected_services": [
+          "order"
+        ],
+        "evidence_event_ids": [
+          "1654fb132cf443adb896f44793c0492a",
+          "5d3047dccf1f4c208e09014a54515c58",
+          "fd4fdfbf93154c4688380997043bdc53"
+        ],
+        "context_completeness": "partial",
+        "detection_timestamp": "2026-11-29T11:18:20.179135Z",
+        "latency_ms": 14.012,
+        "rule_version": "1.0.0",
+        "model_score": null,
+        "diagnostics": [
+          "MISSING_OUTCOME_EVIDENCE"
+        ]
+      },
+      "hybrid": {
+        "detection_id": "0b385d7159834f7499238ebb75a33af0",
+        "trace_id": "2b61f889004b6c676d31fee094b21d56",
+        "detection_source": "rule_based",
+        "detection_status": "ANOMALY",
+        "is_anomaly": true,
+        "matched_rules": [
+          {
+            "rule_id": "R01",
+            "anomaly_type": "HTTP_SERVER_ERROR",
+            "evidence_event_ids": [
+              "fd4fdfbf93154c4688380997043bdc53"
+            ]
+          },
+          {
+            "rule_id": "R02",
+            "anomaly_type": "REQUEST_TIMEOUT",
+            "evidence_event_ids": [
+              "1654fb132cf443adb896f44793c0492a",
+              "5d3047dccf1f4c208e09014a54515c58"
+            ]
+          },
+          {
+            "rule_id": "R06",
+            "anomaly_type": "RETRY_EXHAUSTED",
+            "evidence_event_ids": [
+              "5d3047dccf1f4c208e09014a54515c58"
+            ]
+          }
+        ],
+        "anomaly_types": [
+          "HTTP_SERVER_ERROR",
+          "REQUEST_TIMEOUT",
+          "RETRY_EXHAUSTED"
+        ],
+        "severity": "high",
+        "observed_services": [
+          "order",
+          "product",
+          "user"
+        ],
+        "affected_services": [
+          "order"
+        ],
+        "evidence_event_ids": [
+          "1654fb132cf443adb896f44793c0492a",
+          "5d3047dccf1f4c208e09014a54515c58",
+          "fd4fdfbf93154c4688380997043bdc53"
+        ],
+        "context_completeness": "partial",
+        "detection_timestamp": "2026-11-29T11:18:20.200604Z",
+        "latency_ms": 16.557,
+        "rule_version": "1.0.0",
+        "model_score": null,
+        "diagnostics": [
+          "MISSING_OUTCOME_EVIDENCE"
+        ],
+        "requested_mode": "AUTO",
+        "executed_mode": "RULE_BASED",
+        "fallback_used": true,
+        "fallback_reason": "DOMAIN_NOT_VALIDATED",
+        "model_readiness": {
+          "checkpoint_available": null,
+          "runtime_available": false,
+          "configuration_compatible": null,
+          "input_compatible": null,
+          "domain_validated": false,
+          "approved_runtime_available": false
+        },
+        "error": null,
+        "router_version": "1.0.0"
+      },
+      "context_jobs": [
+        {
+          "event_id": "c54ad6c4d9e0bd18a76bd85b7130193fb19466ac17b215e927e74c5dfdb47ba7",
+          "trace_id": "2b61f889004b6c676d31fee094b21d56",
+          "trace_version": 5,
+          "document": "{\"detection_id\":\"733ba69280004c0a93c46362a57eb961\",\"trace_id\":\"2b61f889004b6c676d31fee094b21d56\",\"detection_source\":\"rule_based\",\"detection_status\":\"ANOMALY\",\"is_anomaly\":true,\"matched_rules\":[{\"rule_id\":\"R01\",\"anomaly_type\":\"HTTP_SERVER_ERROR\",\"evidence_event_ids\":[\"fd4fdfbf93154c4688380997043bdc53\"]},{\"rule_id\":\"R02\",\"anomaly_type\":\"REQUEST_TIMEOUT\",\"evidence_event_ids\":[\"1654fb132cf443adb896f44793c0492a\",\"5d3047dccf1f4c208e09014a54515c58\"]},{\"rule_id\":\"R06\",\"anomaly_type\":\"RETRY_EXHAUSTED\",\"evidence_event_ids\":[\"5d3047dccf1f4c208e09014a54515c58\"]}],\"anomaly_types\":[\"HTTP_SERVER_ERROR\",\"REQUEST_TIMEOUT\",\"RETRY_EXHAUSTED\"],\"severity\":\"high\",\"observed_services\":[\"order\",\"product\",\"user\"],\"affected_services\":[\"order\"],\"evidence_event_ids\":[\"1654fb132cf443adb896f44793c0492a\",\"5d3047dccf1f4c208e09014a54515c58\",\"fd4fdfbf93154c4688380997043bdc53\"],\"context_completeness\":\"partial\",\"detection_timestamp\":\"2026-11-29T11:18:12.823008Z\",\"latency_ms\":20.216,\"rule_version\":\"1.0.0\",\"model_score\":null,\"diagnostics\":[\"MISSING_OUTCOME_EVIDENCE\"],\"requested_mode\":\"AUTO\",\"executed_mode\":\"RULE_BASED\",\"fallback_used\":true,\"fallback_reason\":\"DOMAIN_NOT_VALIDATED\",\"model_readiness\":{\"checkpoint_available\":null,\"runtime_available\":false,\"configuration_compatible\":null,\"input_compatible\":null,\"domain_validated\":false,\"approved_runtime_available\":false},\"error\":null,\"router_version\":\"1.0.0\",\"detection_event_id\":\"c54ad6c4d9e0bd18a76bd85b7130193fb19466ac17b215e927e74c5dfdb47ba7\",\"idempotency_key\":\"c54ad6c4d9e0bd18a76bd85b7130193fb19466ac17b215e927e74c5dfdb47ba7\",\"trace_version\":5,\"worker_observed_event_ids\":[\"0e1377ea789e432a895fc1dea1798975\",\"1654fb132cf443adb896f44793c0492a\",\"5d3047dccf1f4c208e09014a54515c58\",\"d4a5fb8e073b437aa46cb4ee34179ae4\",\"fd4fdfbf93154c4688380997043bdc53\"],\"worker_observed_services\":[\"order\",\"product\",\"user\"],\"unobserved_evidence_event_ids\":[],\"conflicting_evidence_event_ids\":[],\"incident_eligibility\":\"ELIGIBLE\",\"eligibility_reason\":\"OBSERVED_HTTP_5XX_COMPLETION\",\"detected_at\":\"2026-11-29T11:18:12.823008Z\",\"persisted_at\":\"2026-11-29T11:18:12.828300Z\"}",
+          "state": "READY_FOR_ANALYSIS",
+          "attempts": 1,
+          "next_at": 0.0,
+          "token": null,
+          "lease_until": null,
+          "last_error": null,
+          "updated_at": 1795951093.3891048
+        }
+      ],
+      "context_packages": [
+        {
+          "package_id": "71cfaad10cc086d7d395eca60199592a81fad4a7940bd4b74d412d8b9636c96c",
+          "event_id": "c54ad6c4d9e0bd18a76bd85b7130193fb19466ac17b215e927e74c5dfdb47ba7",
+          "trace_id": "2b61f889004b6c676d31fee094b21d56",
+          "trace_version": 5,
+          "document": "{\"context_package_id\":\"71cfaad10cc086d7d395eca60199592a81fad4a7940bd4b74d412d8b9636c96c\",\"idempotency_key\":\"71cfaad10cc086d7d395eca60199592a81fad4a7940bd4b74d412d8b9636c96c\",\"detection_event_id\":\"c54ad6c4d9e0bd18a76bd85b7130193fb19466ac17b215e927e74c5dfdb47ba7\",\"detection_id\":\"733ba69280004c0a93c46362a57eb961\",\"trace_id\":\"2b61f889004b6c676d31fee094b21d56\",\"trace_version\":5,\"incident_correlation_key\":\"021572fd08c4e99d9932e4aaf2483f55d9e1fb0e6241b5685be2e4e6799c8622\",\"context_mode\":\"cross_service\",\"context_schema_version\":\"incident-context-v1\",\"processing_version\":\"1.0.0\",\"detection_source\":\"rule_based\",\"detection_status\":\"ANOMALY\",\"anomaly_types\":[\"HTTP_SERVER_ERROR\",\"REQUEST_TIMEOUT\",\"RETRY_EXHAUSTED\"],\"matched_rules\":[{\"rule_id\":\"R01\",\"anomaly_type\":\"HTTP_SERVER_ERROR\",\"evidence_event_ids\":[\"fd4fdfbf93154c4688380997043bdc53\"]},{\"rule_id\":\"R02\",\"anomaly_type\":\"REQUEST_TIMEOUT\",\"evidence_event_ids\":[\"1654fb132cf443adb896f44793c0492a\",\"5d3047dccf1f4c208e09014a54515c58\"]},{\"rule_id\":\"R06\",\"anomaly_type\":\"RETRY_EXHAUSTED\",\"evidence_event_ids\":[\"5d3047dccf1f4c208e09014a54515c58\"]}],\"severity\":\"high\",\"incident_eligibility\":\"ELIGIBLE\",\"eligibility_reason\":\"OBSERVED_HTTP_5XX_COMPLETION\",\"observed_services\":[\"order\",\"product\",\"user\"],\"affected_services\":[\"order\"],\"monitoring_observed_event_ids\":[\"0e1377ea789e432a895fc1dea1798975\",\"1654fb132cf443adb896f44793c0492a\",\"5d3047dccf1f4c208e09014a54515c58\",\"d4a5fb8e073b437aa46cb4ee34179ae4\",\"fd4fdfbf93154c4688380997043bdc53\"],\"detection_evidence_ids\":[\"1654fb132cf443adb896f44793c0492a\",\"5d3047dccf1f4c208e09014a54515c58\",\"fd4fdfbf93154c4688380997043bdc53\"],\"context_event_ids\":[\"0e1377ea789e432a895fc1dea1798975\",\"1654fb132cf443adb896f44793c0492a\",\"5d3047dccf1f4c208e09014a54515c58\",\"d4a5fb8e073b437aa46cb4ee34179ae4\",\"fd4fdfbf93154c4688380997043bdc53\"],\"matched_evidence_ids\":[\"1654fb132cf443adb896f44793c0492a\",\"5d3047dccf1f4c208e09014a54515c58\",\"fd4fdfbf93154c4688380997043bdc53\"],\"missing_evidence_ids\":[],\"conflicting_evidence_ids\":[],\"context_reported_conflict_count\":0,\"additional_context_event_ids\":[\"0e1377ea789e432a895fc1dea1798975\",\"d4a5fb8e073b437aa46cb4ee34179ae4\"],\"evidence_reconciliation_status\":\"MATCHED\",\"context_completeness\":\"PARTIAL\",\"context_payload\":{\"trace_id\":\"2b61f889004b6c676d31fee094b21d56\",\"mode\":\"cross_service\",\"selected_service\":null,\"services\":[\"order\",\"product\",\"user\"],\"start_time\":\"2026-11-29T11:17:47.305654Z\",\"end_time\":\"2026-11-29T11:17:49.579953Z\",\"event_count\":5,\"events\":[{\"event_id\":\"d4a5fb8e073b437aa46cb4ee34179ae4\",\"timestamp\":\"2026-11-29T11:17:47.305654Z\",\"service_name\":\"user\",\"trace_id\":\"2b61f889004b6c676d31fee094b21d56\",\"span_id\":\"fc2cb66c3a42e6ad\",\"level\":\"INFO\",\"message\":\"request_completed\",\"status_code\":200,\"dependency_service\":null,\"error_type\":null},{\"event_id\":\"1654fb132cf443adb896f44793c0492a\",\"timestamp\":\"2026-11-29T11:17:49.313147Z\",\"service_name\":\"order\",\"trace_id\":\"2b61f889004b6c676d31fee094b21d56\",\"span_id\":\"db137f688145af91\",\"level\":\"WARNING\",\"message\":\"dependency_attempt_failed\",\"status_code\":504,\"dependency_service\":\"product\",\"error_type\":\"dependency_timeout\"},{\"event_id\":\"5d3047dccf1f4c208e09014a54515c58\",\"timestamp\":\"2026-11-29T11:17:49.313608Z\",\"service_name\":\"order\",\"trace_id\":\"2b61f889004b6c676d31fee094b21d56\",\"span_id\":\"0ad93c04cd8f9c62\",\"level\":\"ERROR\",\"message\":\"dependency_exhausted\",\"status_code\":504,\"dependency_service\":\"product\",\"error_type\":\"dependency_timeout\"},{\"event_id\":\"fd4fdfbf93154c4688380997043bdc53\",\"timestamp\":\"2026-11-29T11:17:49.313909Z\",\"service_name\":\"order\",\"trace_id\":\"2b61f889004b6c676d31fee094b21d56\",\"span_id\":\"0ad93c04cd8f9c62\",\"level\":\"ERROR\",\"message\":\"request_completed\",\"status_code\":504,\"dependency_service\":null,\"error_type\":null},{\"event_id\":\"0e1377ea789e432a895fc1dea1798975\",\"timestamp\":\"2026-11-29T11:17:49.579953Z\",\"service_name\":\"product\",\"trace_id\":\"2b61f889004b6c676d31fee094b21d56\",\"span_id\":\"91d2533943eaf54a\",\"level\":\"INFO\",\"message\":\"request_completed\",\"status_code\":200,\"dependency_service\":null,\"error_type\":null}],\"timeline\":[{\"timestamp\":\"2026-11-29T11:17:47.305654Z\",\"service_name\":\"user\",\"observation\":\"request_completed\",\"status_code\":200,\"evidence_event_ids\":[\"d4a5fb8e073b437aa46cb4ee34179ae4\"]},{\"timestamp\":\"2026-11-29T11:17:49.313147Z\",\"service_name\":\"order\",\"observation\":\"dependency_attempt_failed\",\"status_code\":504,\"evidence_event_ids\":[\"1654fb132cf443adb896f44793c0492a\"]},{\"timestamp\":\"2026-11-29T11:17:49.313608Z\",\"service_name\":\"order\",\"observation\":\"dependency_exhausted\",\"status_code\":504,\"evidence_event_ids\":[\"5d3047dccf1f4c208e09014a54515c58\"]},{\"timestamp\":\"2026-11-29T11:17:49.313909Z\",\"service_name\":\"order\",\"observation\":\"request_completed\",\"status_code\":504,\"evidence_event_ids\":[\"fd4fdfbf93154c4688380997043bdc53\"]},{\"timestamp\":\"2026-11-29T11:17:49.579953Z\",\"service_name\":\"product\",\"observation\":\"request_completed\",\"status_code\":200,\"evidence_event_ids\":[\"0e1377ea789e432a895fc1dea1798975\"]}],\"dependencies\":[{\"source_service\":\"order\",\"target_service\":\"product\",\"outcome\":\"failure_reported\",\"caller_status_code\":504,\"evidence_event_ids\":[\"1654fb132cf443adb896f44793c0492a\"]}],\"evidence_event_ids\":[\"d4a5fb8e073b437aa46cb4ee34179ae4\",\"1654fb132cf443adb896f44793c0492a\",\"5d3047dccf1f4c208e09014a54515c58\",\"fd4fdfbf93154c4688380997043bdc53\",\"0e1377ea789e432a895fc1dea1798975\"],\"completeness_status\":\"PARTIAL\",\"retrieval_warnings\":[\"DEPENDENCY_LINKS_UNVERIFIED\",\"ORDER_COMPLETION_OBSERVED\",\"ROOT_SPAN_OR_INGESTION_WATERMARK_UNVERIFIED\"],\"data_quality\":{\"documents_read\":5,\"polls\":1,\"conflicting_event_ids\":0,\"missing_span_id\":0,\"timestamp_ties\":0}},\"context_payload_sha256\":\"64213f83bc5708a8664d1c041becec38ab9f6fca862bbaf6c43a910de943256a\",\"detection_timestamp\":\"2026-11-29T11:18:12.823008Z\",\"context_retrieved_at\":\"2026-11-29T11:18:13.385277Z\",\"persisted_at\":\"2026-11-29T11:18:13.387784Z\",\"analysis_readiness\":\"READY_FOR_ANALYSIS\",\"readiness_reason\":\"EVIDENCE_RECONCILED_LIMITED_CONTEXT\",\"retry_count\":0,\"last_error_code\":null,\"supersedes_package_id\":null}"
+        }
+      ],
+      "workflow_results": [
+        {
+          "job_id": "788449de34003028d99775cef77e4332fb2fb82f69843aee77f50321c7b836b6",
+          "package_id": "71cfaad10cc086d7d395eca60199592a81fad4a7940bd4b74d412d8b9636c96c",
+          "detection_event_id": "c54ad6c4d9e0bd18a76bd85b7130193fb19466ac17b215e927e74c5dfdb47ba7",
+          "trace_id": "2b61f889004b6c676d31fee094b21d56",
+          "trace_version": 5,
+          "incident_correlation_key": "021572fd08c4e99d9932e4aaf2483f55d9e1fb0e6241b5685be2e4e6799c8622",
+          "context_payload_sha256": "64213f83bc5708a8664d1c041becec38ab9f6fca862bbaf6c43a910de943256a",
+          "response_sha256": "597864cd55f84456f37ea933d2ce215eb86c5b840339654417d1d0d1ad6246c9",
+          "evidence_event_ids": "[\"1654fb132cf443adb896f44793c0492a\", \"fd4fdfbf93154c4688380997043bdc53\"]",
+          "validation_status": "CONTEXT_ID_AND_OBSERVABLE_FIELDS",
+          "document": "{\"schema_version\":\"1.0\",\"analysis_job_id\":\"788449de34003028d99775cef77e4332fb2fb82f69843aee77f50321c7b836b6\",\"context_package_id\":\"71cfaad10cc086d7d395eca60199592a81fad4a7940bd4b74d412d8b9636c96c\",\"trace_id\":\"2b61f889004b6c676d31fee094b21d56\",\"trace_version\":5,\"context_payload_sha256\":\"64213f83bc5708a8664d1c041becec38ab9f6fca862bbaf6c43a910de943256a\",\"idempotency_key\":\"788449de34003028d99775cef77e4332fb2fb82f69843aee77f50321c7b836b6\",\"analysis_provider\":\"gemini\",\"analysis_mode\":\"REAL\",\"is_mock\":false,\"analysis_status\":\"ANALYZED\",\"evidence_validation_scope\":\"CONTEXT_ID_AND_OBSERVABLE_FIELDS\",\"observations\":[{\"event_id\":\"1654fb132cf443adb896f44793c0492a\",\"service_name\":\"order\",\"kind\":\"dependency_failure\",\"status_code\":504},{\"event_id\":\"fd4fdfbf93154c4688380997043bdc53\",\"service_name\":\"order\",\"kind\":\"http_server_error\",\"status_code\":504}],\"analysis\":{\"analysis_status\":\"ANALYZED\",\"suspected_root_cause\":{\"text\":\"The order service experienced a timeout when communicating with the product service.\",\"event_ids\":[\"1654fb132cf443adb896f44793c0492a\",\"5d3047dccf1f4c208e09014a54515c58\"]},\"suspected_root_cause_service\":\"order\",\"affected_services\":[\"user\",\"order\",\"product\"],\"observations\":[{\"event_id\":\"d4a5fb8e073b437aa46cb4ee34179ae4\",\"service_name\":\"user\",\"kind\":\"message\",\"value\":\"request_completed\"},{\"event_id\":\"1654fb132cf443adb896f44793c0492a\",\"service_name\":\"order\",\"kind\":\"message\",\"value\":\"dependency_attempt_failed\"},{\"event_id\":\"1654fb132cf443adb896f44793c0492a\",\"service_name\":\"order\",\"kind\":\"status\",\"value\":\"504\"},{\"event_id\":\"1654fb132cf443adb896f44793c0492a\",\"service_name\":\"order\",\"kind\":\"dependency_failure\",\"value\":\"product\"},{\"event_id\":\"5d3047dccf1f4c208e09014a54515c58\",\"service_name\":\"order\",\"kind\":\"message\",\"value\":\"dependency_exhausted\"},{\"event_id\":\"5d3047dccf1f4c208e09014a54515c58\",\"service_name\":\"order\",\"kind\":\"status\",\"value\":\"504\"},{\"event_id\":\"5d3047dccf1f4c208e09014a54515c58\",\"service_name\":\"order\",\"kind\":\"dependency_failure\",\"value\":\"product\"},{\"event_id\":\"fd4fdfbf93154c4688380997043bdc53\",\"service_name\":\"order\",\"kind\":\"message\",\"value\":\"request_completed\"},{\"event_id\":\"0e1377ea789e432a895fc1dea1798975\",\"service_name\":\"product\",\"kind\":\"message\",\"value\":\"request_completed\"}],\"hypotheses\":[{\"text\":\"The order service reached a timeout while waiting for a response from the product service.\",\"event_ids\":[\"1654fb132cf443adb896f44793c0492a\",\"5d3047dccf1f4c208e09014a54515c58\"]},{\"text\":\"Product service might have experienced transient latency which resolved by the time its own request_completed event was logged.\",\"event_ids\":[\"0e1377ea789e432a895fc1dea1798975\"]}],\"evidence\":[{\"event_id\":\"1654fb132cf443adb896f44793c0492a\",\"service_name\":\"order\",\"observation\":{\"event_id\":\"1654fb132cf443adb896f44793c0492a\",\"service_name\":\"order\",\"kind\":\"dependency_failure\",\"value\":\"product\"},\"supports_claim\":\"The order service failed to reach the product service due to a timeout.\"}],\"missing_information\":[\"Latency metrics for the product service during the failure window.\",\"Internal product service logs to determine if it received the requests.\"],\"recommended_checks\":[\"Review product service latency metrics at 2026-11-29T11:17:49.\",\"Inspect network connectivity logs between order and product services.\"],\"suggested_remediations\":[\"Adjust timeout thresholds if the product service latency is within expected bounds.\",\"Implement retry logic with exponential backoff if not already present.\"],\"limitations\":[\"The provided evidence shows the order service timed out but does not confirm the state of the product service during that exact timeframe.\"],\"analysis_id\":\"54b99bd696814fa7971e7de2ea34ef45\",\"trace_id\":\"2b61f889004b6c676d31fee094b21d56\",\"analysis_mode\":\"cross_service\",\"selected_service\":null,\"model_name\":\"gemini-3.1-flash-lite\",\"configured_model\":\"gemini-3.1-flash-lite\",\"provider\":\"gemini\",\"provider_response_status\":\"completed\",\"prompt_version\":\"rca-evidence-v4\",\"analysis_config_id\":\"rca-v1\",\"context_completeness\":\"PARTIAL\",\"input_event_ids\":[\"d4a5fb8e073b437aa46cb4ee34179ae4\",\"1654fb132cf443adb896f44793c0492a\",\"5d3047dccf1f4c208e09014a54515c58\",\"fd4fdfbf93154c4688380997043bdc53\",\"0e1377ea789e432a895fc1dea1798975\"],\"omitted_event_ids\":[],\"omitted_event_count\":0,\"redacted_event_count\":0,\"validation_status\":\"FACTS_CHECKED_HYPOTHESES_UNVERIFIED\",\"validation_warnings\":[\"CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW\",\"CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE\"],\"processing_time_ms\":4058.465,\"token_usage\":{\"input_tokens\":1117,\"output_tokens\":1353,\"total_tokens\":2470},\"estimated_cost\":null}}",
+          "persisted_at": 1795951098.1887956
+        }
+      ],
+      "business_http_matches": true,
+      "detection_matches": true,
+      "rule_hybrid_agree": true,
+      "incident_created": true,
+      "analysis_valid": true,
+      "timeline": {
+        "items": [
+          {
+            "id": 22,
+            "incident_id": "8c4b2be0f20a45789390919c76685804",
+            "event": "ANOMALY_DETECTED",
+            "occurred_at": "2026-11-29T11:18:12.823008+00:00",
+            "source": "DETECTION",
+            "trace_version": 5
+          },
+          {
+            "id": 23,
+            "incident_id": "8c4b2be0f20a45789390919c76685804",
+            "event": "DETECTION_PERSISTED",
+            "occurred_at": "2026-11-29T11:18:12.828300+00:00",
+            "source": "DETECTION_PERSISTENCE",
+            "trace_version": 5
+          },
+          {
+            "id": 21,
+            "incident_id": "8c4b2be0f20a45789390919c76685804",
+            "event": "INCIDENT_CREATED",
+            "occurred_at": "2026-11-29T11:18:13.102919+00:00",
+            "source": "INCIDENT_PERSISTENCE",
+            "trace_version": 5
+          },
+          {
+            "id": 24,
+            "incident_id": "8c4b2be0f20a45789390919c76685804",
+            "event": "CONTEXT_RETRIEVAL_STARTED",
+            "occurred_at": "2026-11-29T11:18:13.306576+00:00",
+            "source": "CONTEXT",
+            "trace_version": 5
+          },
+          {
+            "id": 25,
+            "incident_id": "8c4b2be0f20a45789390919c76685804",
+            "event": "CONTEXT_PACKAGE_PERSISTED",
+            "occurred_at": "2026-11-29T11:18:13.387784+00:00",
+            "source": "CONTEXT_PERSISTENCE",
+            "trace_version": 5
+          },
+          {
+            "id": 26,
+            "incident_id": "8c4b2be0f20a45789390919c76685804",
+            "event": "WORKFLOW_DISPATCHED",
+            "occurred_at": "2026-11-29T11:18:13.950510+00:00",
+            "source": "WORKFLOW",
+            "trace_version": 5
+          },
+          {
+            "id": 27,
+            "incident_id": "8c4b2be0f20a45789390919c76685804",
+            "event": "WORKFLOW_ACCEPTED",
+            "occurred_at": "2026-11-29T11:18:14.091940+00:00",
+            "source": "WORKFLOW",
+            "trace_version": 5
+          },
+          {
+            "id": 28,
+            "incident_id": "8c4b2be0f20a45789390919c76685804",
+            "event": "ANALYSIS_STARTED",
+            "occurred_at": "2026-11-29T11:18:14.091940+00:00",
+            "source": "WORKFLOW",
+            "trace_version": 5
+          },
+          {
+            "id": 29,
+            "incident_id": "8c4b2be0f20a45789390919c76685804",
+            "event": "ANALYSIS_COMPLETED",
+            "occurred_at": "2026-11-29T11:18:18.188800+00:00",
+            "source": "WORKFLOW",
+            "trace_version": 5
+          },
+          {
+            "id": 30,
+            "incident_id": "8c4b2be0f20a45789390919c76685804",
+            "event": "EVIDENCE_VALIDATION_COMPLETED",
+            "occurred_at": "2026-11-29T11:18:18.188800+00:00",
+            "source": "WORKFLOW_PERSISTENCE",
+            "trace_version": 5
+          }
+        ],
+        "limit": 50,
+        "offset": 0
+      },
+      "dashboard": {
+        "incident": {
+          "incident_id": "8c4b2be0f20a45789390919c76685804",
+          "trace_id": "2b61f889004b6c676d31fee094b21d56",
+          "trigger_type": "detection",
+          "analysis_mode": "cross_service",
+          "selected_service": null,
+          "provider_type": "gemini",
+          "model_name": "gemini-3.1-flash-lite",
+          "context_completeness": "PARTIAL",
+          "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+          "created_at": "2026-11-29T11:18:13.102919+00:00",
+          "analysis_status": "COMPLETED",
+          "pipeline_analysis_status": "ANALYZED",
+          "analysis_error_code": null,
+          "review_required": true,
+          "notification_status": "NOT_CONFIGURED",
+          "report": {
+            "analysis_status": "ANALYZED",
+            "suspected_root_cause": {
+              "text": "The order service experienced a timeout when communicating with the product service.",
+              "event_ids": [
+                "1654fb132cf443adb896f44793c0492a",
+                "5d3047dccf1f4c208e09014a54515c58"
+              ]
+            },
+            "suspected_root_cause_service": "order",
+            "affected_services": [
+              "user",
+              "order",
+              "product"
+            ],
+            "observations": [
+              {
+                "event_id": "d4a5fb8e073b437aa46cb4ee34179ae4",
+                "service_name": "user",
+                "kind": "message",
+                "value": "request_completed"
+              },
+              {
+                "event_id": "1654fb132cf443adb896f44793c0492a",
+                "service_name": "order",
+                "kind": "message",
+                "value": "dependency_attempt_failed"
+              },
+              {
+                "event_id": "1654fb132cf443adb896f44793c0492a",
+                "service_name": "order",
+                "kind": "status",
+                "value": "504"
+              },
+              {
+                "event_id": "1654fb132cf443adb896f44793c0492a",
+                "service_name": "order",
+                "kind": "dependency_failure",
+                "value": "product"
+              },
+              {
+                "event_id": "5d3047dccf1f4c208e09014a54515c58",
+                "service_name": "order",
+                "kind": "message",
+                "value": "dependency_exhausted"
+              },
+              {
+                "event_id": "5d3047dccf1f4c208e09014a54515c58",
+                "service_name": "order",
+                "kind": "status",
+                "value": "504"
+              },
+              {
+                "event_id": "5d3047dccf1f4c208e09014a54515c58",
+                "service_name": "order",
+                "kind": "dependency_failure",
+                "value": "product"
+              },
+              {
+                "event_id": "fd4fdfbf93154c4688380997043bdc53",
+                "service_name": "order",
+                "kind": "message",
+                "value": "request_completed"
+              },
+              {
+                "event_id": "0e1377ea789e432a895fc1dea1798975",
+                "service_name": "product",
+                "kind": "message",
+                "value": "request_completed"
+              }
+            ],
+            "hypotheses": [
+              {
+                "text": "The order service reached a timeout while waiting for a response from the product service.",
+                "event_ids": [
+                  "1654fb132cf443adb896f44793c0492a",
+                  "5d3047dccf1f4c208e09014a54515c58"
+                ]
+              },
+              {
+                "text": "Product service might have experienced transient latency which resolved by the time its own request_completed event was logged.",
+                "event_ids": [
+                  "0e1377ea789e432a895fc1dea1798975"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "event_id": "1654fb132cf443adb896f44793c0492a",
+                "service_name": "order",
+                "observation": {
+                  "event_id": "1654fb132cf443adb896f44793c0492a",
+                  "service_name": "order",
+                  "kind": "dependency_failure",
+                  "value": "product"
+                },
+                "supports_claim": "The order service failed to reach the product service due to a timeout."
+              }
+            ],
+            "missing_information": [
+              "Latency metrics for the product service during the failure window.",
+              "Internal product service logs to determine if it received the requests."
+            ],
+            "recommended_checks": [
+              "Review product service latency metrics at 2026-11-29T11:17:49.",
+              "Inspect network connectivity logs between order and product services."
+            ],
+            "suggested_remediations": [
+              "Adjust timeout thresholds if the product service latency is within expected bounds.",
+              "Implement retry logic with exponential backoff if not already present."
+            ],
+            "limitations": [
+              "The provided evidence shows the order service timed out but does not confirm the state of the product service during that exact timeframe."
+            ],
+            "analysis_id": "54b99bd696814fa7971e7de2ea34ef45",
+            "trace_id": "2b61f889004b6c676d31fee094b21d56",
+            "analysis_mode": "cross_service",
+            "selected_service": null,
+            "model_name": "gemini-3.1-flash-lite",
+            "configured_model": "gemini-3.1-flash-lite",
+            "provider": "gemini",
+            "provider_response_status": "completed",
+            "prompt_version": "rca-evidence-v4",
+            "analysis_config_id": "rca-v1",
+            "context_completeness": "PARTIAL",
+            "input_event_ids": [
+              "d4a5fb8e073b437aa46cb4ee34179ae4",
+              "1654fb132cf443adb896f44793c0492a",
+              "5d3047dccf1f4c208e09014a54515c58",
+              "fd4fdfbf93154c4688380997043bdc53",
+              "0e1377ea789e432a895fc1dea1798975"
+            ],
+            "omitted_event_ids": [],
+            "omitted_event_count": 0,
+            "redacted_event_count": 0,
+            "validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+            "validation_warnings": [
+              "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+              "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+            ],
+            "processing_time_ms": 4058.465,
+            "token_usage": {
+              "input_tokens": 1117,
+              "output_tokens": 1353,
+              "total_tokens": 2470
+            },
+            "estimated_cost": null,
+            "evidence_event_ids": [
+              "d4a5fb8e073b437aa46cb4ee34179ae4",
+              "1654fb132cf443adb896f44793c0492a",
+              "5d3047dccf1f4c208e09014a54515c58",
+              "fd4fdfbf93154c4688380997043bdc53",
+              "0e1377ea789e432a895fc1dea1798975"
+            ]
+          },
+          "processing_time_ms": 4058.465,
+          "detection_source": "rule_based",
+          "matched_rules": [
+            {
+              "rule_id": "R01",
+              "anomaly_type": "HTTP_SERVER_ERROR",
+              "evidence_event_ids": [
+                "fd4fdfbf93154c4688380997043bdc53"
+              ]
+            },
+            {
+              "rule_id": "R02",
+              "anomaly_type": "REQUEST_TIMEOUT",
+              "evidence_event_ids": [
+                "1654fb132cf443adb896f44793c0492a",
+                "5d3047dccf1f4c208e09014a54515c58"
+              ]
+            },
+            {
+              "rule_id": "R06",
+              "anomaly_type": "RETRY_EXHAUSTED",
+              "evidence_event_ids": [
+                "5d3047dccf1f4c208e09014a54515c58"
+              ]
+            }
+          ],
+          "prompt_version": "rca-evidence-v4",
+          "token_usage": {
+            "input_tokens": 1117,
+            "output_tokens": 1353,
+            "total_tokens": 2470
+          }
+        },
+        "replay_count": 0,
+        "last_replayed_at": null,
+        "context": {
+          "events": [
+            {
+              "event_id": "d4a5fb8e073b437aa46cb4ee34179ae4",
+              "timestamp": "2026-11-29T11:17:47.305654Z",
+              "service_name": "user",
+              "trace_id": "2b61f889004b6c676d31fee094b21d56",
+              "span_id": "fc2cb66c3a42e6ad",
+              "level": "INFO",
+              "message": "request_completed",
+              "status_code": 200,
+              "dependency_service": null,
+              "error_type": null
+            },
+            {
+              "event_id": "1654fb132cf443adb896f44793c0492a",
+              "timestamp": "2026-11-29T11:17:49.313147Z",
+              "service_name": "order",
+              "trace_id": "2b61f889004b6c676d31fee094b21d56",
+              "span_id": "db137f688145af91",
+              "level": "WARNING",
+              "message": "dependency_attempt_failed",
+              "status_code": 504,
+              "dependency_service": "product",
+              "error_type": "dependency_timeout"
+            },
+            {
+              "event_id": "5d3047dccf1f4c208e09014a54515c58",
+              "timestamp": "2026-11-29T11:17:49.313608Z",
+              "service_name": "order",
+              "trace_id": "2b61f889004b6c676d31fee094b21d56",
+              "span_id": "0ad93c04cd8f9c62",
+              "level": "ERROR",
+              "message": "dependency_exhausted",
+              "status_code": 504,
+              "dependency_service": "product",
+              "error_type": "dependency_timeout"
+            },
+            {
+              "event_id": "fd4fdfbf93154c4688380997043bdc53",
+              "timestamp": "2026-11-29T11:17:49.313909Z",
+              "service_name": "order",
+              "trace_id": "2b61f889004b6c676d31fee094b21d56",
+              "span_id": "0ad93c04cd8f9c62",
+              "level": "ERROR",
+              "message": "request_completed",
+              "status_code": 504,
+              "dependency_service": null,
+              "error_type": null
+            },
+            {
+              "event_id": "0e1377ea789e432a895fc1dea1798975",
+              "timestamp": "2026-11-29T11:17:49.579953Z",
+              "service_name": "product",
+              "trace_id": "2b61f889004b6c676d31fee094b21d56",
+              "span_id": "91d2533943eaf54a",
+              "level": "INFO",
+              "message": "request_completed",
+              "status_code": 200,
+              "dependency_service": null,
+              "error_type": null
+            }
+          ],
+          "completeness_status": "PARTIAL"
+        },
+        "context_source": "snapshot_at_analysis"
+      }
+    },
+    {
+      "scenario": "cascade",
+      "started_at": "2026-11-29T11:18:23.902812+00:00",
+      "ground_truth": {
+        "scenario_id": "cascade",
+        "root_cause_service": "product",
+        "root_cause_type": "cascading_dependency_failure",
+        "affected_services": [
+          "product",
+          "order"
+        ],
+        "expected_behavior": {
+          "request_service": "order",
+          "status": 502,
+          "error": "dependency_unavailable",
+          "attempts": 1
+        },
+        "observed": {
+          "status": 502,
+          "error": "dependency_unavailable",
+          "trace_id": "d73b09860c8e8cbbc8ba259123492d84"
+        }
+      },
+      "trace_id": "d73b09860c8e8cbbc8ba259123492d84",
+      "scenario_elapsed_seconds": 15.612128599997959,
+      "first_detection_observed_seconds": 29.233261199988192,
+      "first_incident_observed_seconds": 29.233261499990476,
+      "detections": [
+        {
+          "idempotency_key": "4206716c1c50cbb324a01c132aad7f01569c0dc6c9f587f1fa3e02d1f434b768",
+          "trace_id": "d73b09860c8e8cbbc8ba259123492d84",
+          "trace_version": 5,
+          "detected_at": 1795951130.89973,
+          "document": "{\"detection_id\":\"6a51748131a1490f9347e38673f01fb6\",\"trace_id\":\"d73b09860c8e8cbbc8ba259123492d84\",\"detection_source\":\"rule_based\",\"detection_status\":\"ANOMALY\",\"is_anomaly\":true,\"matched_rules\":[{\"rule_id\":\"R01\",\"anomaly_type\":\"HTTP_SERVER_ERROR\",\"evidence_event_ids\":[\"61e06688018441ec880f6c324922bd96\",\"91a8069f9c64442da5a823267a3304b1\"]},{\"rule_id\":\"R05\",\"anomaly_type\":\"DEPENDENCY_UNAVAILABLE\",\"evidence_event_ids\":[\"683913876bdd45bbbbfe0ee4c6563c4b\"]},{\"rule_id\":\"R06\",\"anomaly_type\":\"RETRY_EXHAUSTED\",\"evidence_event_ids\":[\"683913876bdd45bbbbfe0ee4c6563c4b\"]},{\"rule_id\":\"R07\",\"anomaly_type\":\"CASCADE_FAILURE\",\"evidence_event_ids\":[\"61e06688018441ec880f6c324922bd96\",\"683913876bdd45bbbbfe0ee4c6563c4b\",\"91a8069f9c64442da5a823267a3304b1\",\"a0a64546c90846a994aa80e144188c6e\"]}],\"anomaly_types\":[\"HTTP_SERVER_ERROR\",\"DEPENDENCY_UNAVAILABLE\",\"RETRY_EXHAUSTED\",\"CASCADE_FAILURE\"],\"severity\":\"high\",\"observed_services\":[\"order\",\"product\",\"user\"],\"affected_services\":[\"order\",\"product\"],\"evidence_event_ids\":[\"61e06688018441ec880f6c324922bd96\",\"683913876bdd45bbbbfe0ee4c6563c4b\",\"91a8069f9c64442da5a823267a3304b1\",\"a0a64546c90846a994aa80e144188c6e\"],\"context_completeness\":\"partial\",\"detection_timestamp\":\"2026-11-29T11:18:50.899730Z\",\"latency_ms\":9.495,\"rule_version\":\"1.0.0\",\"model_score\":null,\"diagnostics\":[\"MISSING_OUTCOME_EVIDENCE\"],\"requested_mode\":\"AUTO\",\"executed_mode\":\"RULE_BASED\",\"fallback_used\":true,\"fallback_reason\":\"DOMAIN_NOT_VALIDATED\",\"model_readiness\":{\"checkpoint_available\":null,\"runtime_available\":false,\"configuration_compatible\":null,\"input_compatible\":null,\"domain_validated\":false,\"approved_runtime_available\":false},\"error\":null,\"router_version\":\"1.0.0\",\"detection_event_id\":\"4206716c1c50cbb324a01c132aad7f01569c0dc6c9f587f1fa3e02d1f434b768\",\"idempotency_key\":\"4206716c1c50cbb324a01c132aad7f01569c0dc6c9f587f1fa3e02d1f434b768\",\"trace_version\":5,\"worker_observed_event_ids\":[\"1fc0fbb50b654d028019cb3150c3b841\",\"61e06688018441ec880f6c324922bd96\",\"683913876bdd45bbbbfe0ee4c6563c4b\",\"91a8069f9c64442da5a823267a3304b1\",\"a0a64546c90846a994aa80e144188c6e\"],\"worker_observed_services\":[\"order\",\"product\",\"user\"],\"unobserved_evidence_event_ids\":[],\"conflicting_evidence_event_ids\":[],\"incident_eligibility\":\"ELIGIBLE\",\"eligibility_reason\":\"OBSERVED_HTTP_5XX_COMPLETION\",\"detected_at\":\"2026-11-29T11:18:50.899730Z\",\"persisted_at\":\"2026-11-29T11:18:50.901448Z\"}"
+        }
+      ],
+      "workflow_jobs": [
+        {
+          "package_id": "7457e54f8dbdb84b492554902faa514b84d5b3c3a839e0f0aad6ddb33e4cbf5a",
+          "trace_id": "d73b09860c8e8cbbc8ba259123492d84",
+          "trace_version": 5,
+          "job_id": "df66cfc42e9d4822ceea1453c69ea7f0d9bf50416b602851e9da01821a9979e9",
+          "signature": "d7925af31a61c5a45f1d782840fb435efb0dc03469816fb487101f42a9316a5f",
+          "state": "COMPLETED",
+          "attempts": 1,
+          "next_at": 0.0,
+          "claim_token": null,
+          "lease_until": null,
+          "execution_token": null,
+          "execution_id": "28",
+          "error_code": null,
+          "created_at": 1795951131.0,
+          "dispatched_at": 1795951131.863386,
+          "analysis_started_at": 1795951131.9253602,
+          "analysis_completed_at": 1795951158.317435,
+          "persisted_at": 1795951158.317435,
+          "accepted_at": 1795951131.9253602,
+          "superseded": 0
+        }
+      ],
+      "incidents": [
+        {
+          "incident_id": "f5dbff5064e6452ba1de221465437c37",
+          "incident_correlation_key": "b6d86e1a605dea8e103f67fa517c3eb08e544ca4b0bbb1e7c07188003bba9846",
+          "source_namespace": "pipeline-live-001",
+          "trace_id": "d73b09860c8e8cbbc8ba259123492d84",
+          "current_trace_version": 5,
+          "incident_status": "OPEN",
+          "analysis_status": "ANALYZED",
+          "severity": "high",
+          "detection_source": "rule_based",
+          "anomaly_types": [
+            "HTTP_SERVER_ERROR",
+            "DEPENDENCY_UNAVAILABLE",
+            "RETRY_EXHAUSTED",
+            "CASCADE_FAILURE"
+          ],
+          "matched_rules": [
+            {
+              "rule_id": "R01",
+              "anomaly_type": "HTTP_SERVER_ERROR",
+              "evidence_event_ids": [
+                "61e06688018441ec880f6c324922bd96",
+                "91a8069f9c64442da5a823267a3304b1"
+              ]
+            },
+            {
+              "rule_id": "R05",
+              "anomaly_type": "DEPENDENCY_UNAVAILABLE",
+              "evidence_event_ids": [
+                "683913876bdd45bbbbfe0ee4c6563c4b"
+              ]
+            },
+            {
+              "rule_id": "R06",
+              "anomaly_type": "RETRY_EXHAUSTED",
+              "evidence_event_ids": [
+                "683913876bdd45bbbbfe0ee4c6563c4b"
+              ]
+            },
+            {
+              "rule_id": "R07",
+              "anomaly_type": "CASCADE_FAILURE",
+              "evidence_event_ids": [
+                "61e06688018441ec880f6c324922bd96",
+                "683913876bdd45bbbbfe0ee4c6563c4b",
+                "91a8069f9c64442da5a823267a3304b1",
+                "a0a64546c90846a994aa80e144188c6e"
+              ]
+            }
+          ],
+          "observed_services": [
+            "order",
+            "product",
+            "user"
+          ],
+          "affected_services": [
+            "order",
+            "product"
+          ],
+          "context_completeness": "PARTIAL",
+          "proposed_root_cause": "The product service returned a 503 error, causing a dependency failure for the order service.",
+          "root_cause_verification_status": "NEEDS_REVIEW",
+          "analysis_provider": "gemini",
+          "is_mock": false,
+          "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+          "latest_detection_event_id": "4206716c1c50cbb324a01c132aad7f01569c0dc6c9f587f1fa3e02d1f434b768",
+          "latest_context_package_id": "7457e54f8dbdb84b492554902faa514b84d5b3c3a839e0f0aad6ddb33e4cbf5a",
+          "latest_analysis_job_id": "df66cfc42e9d4822ceea1453c69ea7f0d9bf50416b602851e9da01821a9979e9",
+          "last_error_code": null,
+          "first_detected_at": "2026-11-29T11:18:50.899730Z",
+          "last_detected_at": "2026-11-29T11:18:50.899730Z",
+          "created_at": "2026-11-29T11:18:51.631578Z",
+          "updated_at": "2026-11-29T11:19:18.873961Z",
+          "resolved_at": null,
+          "closed_at": null,
+          "record_version": 4
+        }
+      ],
+      "completed_at": "2026-11-29T11:19:19.285664+00:00",
+      "rule_based": {
+        "detection_id": "90a2f37eefce4621b5b85a2ca5260ae9",
+        "trace_id": "d73b09860c8e8cbbc8ba259123492d84",
+        "detection_source": "rule_based",
+        "detection_status": "ANOMALY",
+        "is_anomaly": true,
+        "matched_rules": [
+          {
+            "rule_id": "R01",
+            "anomaly_type": "HTTP_SERVER_ERROR",
+            "evidence_event_ids": [
+              "61e06688018441ec880f6c324922bd96",
+              "91a8069f9c64442da5a823267a3304b1"
+            ]
+          },
+          {
+            "rule_id": "R05",
+            "anomaly_type": "DEPENDENCY_UNAVAILABLE",
+            "evidence_event_ids": [
+              "683913876bdd45bbbbfe0ee4c6563c4b"
+            ]
+          },
+          {
+            "rule_id": "R06",
+            "anomaly_type": "RETRY_EXHAUSTED",
+            "evidence_event_ids": [
+              "683913876bdd45bbbbfe0ee4c6563c4b"
+            ]
+          },
+          {
+            "rule_id": "R07",
+            "anomaly_type": "CASCADE_FAILURE",
+            "evidence_event_ids": [
+              "61e06688018441ec880f6c324922bd96",
+              "683913876bdd45bbbbfe0ee4c6563c4b",
+              "91a8069f9c64442da5a823267a3304b1",
+              "a0a64546c90846a994aa80e144188c6e"
+            ]
+          }
+        ],
+        "anomaly_types": [
+          "HTTP_SERVER_ERROR",
+          "DEPENDENCY_UNAVAILABLE",
+          "RETRY_EXHAUSTED",
+          "CASCADE_FAILURE"
+        ],
+        "severity": "high",
+        "observed_services": [
+          "order",
+          "product",
+          "user"
+        ],
+        "affected_services": [
+          "order",
+          "product"
+        ],
+        "evidence_event_ids": [
+          "61e06688018441ec880f6c324922bd96",
+          "683913876bdd45bbbbfe0ee4c6563c4b",
+          "91a8069f9c64442da5a823267a3304b1",
+          "a0a64546c90846a994aa80e144188c6e"
+        ],
+        "context_completeness": "partial",
+        "detection_timestamp": "2026-11-29T11:19:19.323631Z",
+        "latency_ms": 9.243,
+        "rule_version": "1.0.0",
+        "model_score": null,
+        "diagnostics": [
+          "MISSING_OUTCOME_EVIDENCE"
+        ]
+      },
+      "hybrid": {
+        "detection_id": "dadfa3523d7f47038de09bdfb7c6b8de",
+        "trace_id": "d73b09860c8e8cbbc8ba259123492d84",
+        "detection_source": "rule_based",
+        "detection_status": "ANOMALY",
+        "is_anomaly": true,
+        "matched_rules": [
+          {
+            "rule_id": "R01",
+            "anomaly_type": "HTTP_SERVER_ERROR",
+            "evidence_event_ids": [
+              "61e06688018441ec880f6c324922bd96",
+              "91a8069f9c64442da5a823267a3304b1"
+            ]
+          },
+          {
+            "rule_id": "R05",
+            "anomaly_type": "DEPENDENCY_UNAVAILABLE",
+            "evidence_event_ids": [
+              "683913876bdd45bbbbfe0ee4c6563c4b"
+            ]
+          },
+          {
+            "rule_id": "R06",
+            "anomaly_type": "RETRY_EXHAUSTED",
+            "evidence_event_ids": [
+              "683913876bdd45bbbbfe0ee4c6563c4b"
+            ]
+          },
+          {
+            "rule_id": "R07",
+            "anomaly_type": "CASCADE_FAILURE",
+            "evidence_event_ids": [
+              "61e06688018441ec880f6c324922bd96",
+              "683913876bdd45bbbbfe0ee4c6563c4b",
+              "91a8069f9c64442da5a823267a3304b1",
+              "a0a64546c90846a994aa80e144188c6e"
+            ]
+          }
+        ],
+        "anomaly_types": [
+          "HTTP_SERVER_ERROR",
+          "DEPENDENCY_UNAVAILABLE",
+          "RETRY_EXHAUSTED",
+          "CASCADE_FAILURE"
+        ],
+        "severity": "high",
+        "observed_services": [
+          "order",
+          "product",
+          "user"
+        ],
+        "affected_services": [
+          "order",
+          "product"
+        ],
+        "evidence_event_ids": [
+          "61e06688018441ec880f6c324922bd96",
+          "683913876bdd45bbbbfe0ee4c6563c4b",
+          "91a8069f9c64442da5a823267a3304b1",
+          "a0a64546c90846a994aa80e144188c6e"
+        ],
+        "context_completeness": "partial",
+        "detection_timestamp": "2026-11-29T11:19:19.336146Z",
+        "latency_ms": 9.08,
+        "rule_version": "1.0.0",
+        "model_score": null,
+        "diagnostics": [
+          "MISSING_OUTCOME_EVIDENCE"
+        ],
+        "requested_mode": "AUTO",
+        "executed_mode": "RULE_BASED",
+        "fallback_used": true,
+        "fallback_reason": "DOMAIN_NOT_VALIDATED",
+        "model_readiness": {
+          "checkpoint_available": null,
+          "runtime_available": false,
+          "configuration_compatible": null,
+          "input_compatible": null,
+          "domain_validated": false,
+          "approved_runtime_available": false
+        },
+        "error": null,
+        "router_version": "1.0.0"
+      },
+      "context_jobs": [
+        {
+          "event_id": "4206716c1c50cbb324a01c132aad7f01569c0dc6c9f587f1fa3e02d1f434b768",
+          "trace_id": "d73b09860c8e8cbbc8ba259123492d84",
+          "trace_version": 5,
+          "document": "{\"detection_id\":\"6a51748131a1490f9347e38673f01fb6\",\"trace_id\":\"d73b09860c8e8cbbc8ba259123492d84\",\"detection_source\":\"rule_based\",\"detection_status\":\"ANOMALY\",\"is_anomaly\":true,\"matched_rules\":[{\"rule_id\":\"R01\",\"anomaly_type\":\"HTTP_SERVER_ERROR\",\"evidence_event_ids\":[\"61e06688018441ec880f6c324922bd96\",\"91a8069f9c64442da5a823267a3304b1\"]},{\"rule_id\":\"R05\",\"anomaly_type\":\"DEPENDENCY_UNAVAILABLE\",\"evidence_event_ids\":[\"683913876bdd45bbbbfe0ee4c6563c4b\"]},{\"rule_id\":\"R06\",\"anomaly_type\":\"RETRY_EXHAUSTED\",\"evidence_event_ids\":[\"683913876bdd45bbbbfe0ee4c6563c4b\"]},{\"rule_id\":\"R07\",\"anomaly_type\":\"CASCADE_FAILURE\",\"evidence_event_ids\":[\"61e06688018441ec880f6c324922bd96\",\"683913876bdd45bbbbfe0ee4c6563c4b\",\"91a8069f9c64442da5a823267a3304b1\",\"a0a64546c90846a994aa80e144188c6e\"]}],\"anomaly_types\":[\"HTTP_SERVER_ERROR\",\"DEPENDENCY_UNAVAILABLE\",\"RETRY_EXHAUSTED\",\"CASCADE_FAILURE\"],\"severity\":\"high\",\"observed_services\":[\"order\",\"product\",\"user\"],\"affected_services\":[\"order\",\"product\"],\"evidence_event_ids\":[\"61e06688018441ec880f6c324922bd96\",\"683913876bdd45bbbbfe0ee4c6563c4b\",\"91a8069f9c64442da5a823267a3304b1\",\"a0a64546c90846a994aa80e144188c6e\"],\"context_completeness\":\"partial\",\"detection_timestamp\":\"2026-11-29T11:18:50.899730Z\",\"latency_ms\":9.495,\"rule_version\":\"1.0.0\",\"model_score\":null,\"diagnostics\":[\"MISSING_OUTCOME_EVIDENCE\"],\"requested_mode\":\"AUTO\",\"executed_mode\":\"RULE_BASED\",\"fallback_used\":true,\"fallback_reason\":\"DOMAIN_NOT_VALIDATED\",\"model_readiness\":{\"checkpoint_available\":null,\"runtime_available\":false,\"configuration_compatible\":null,\"input_compatible\":null,\"domain_validated\":false,\"approved_runtime_available\":false},\"error\":null,\"router_version\":\"1.0.0\",\"detection_event_id\":\"4206716c1c50cbb324a01c132aad7f01569c0dc6c9f587f1fa3e02d1f434b768\",\"idempotency_key\":\"4206716c1c50cbb324a01c132aad7f01569c0dc6c9f587f1fa3e02d1f434b768\",\"trace_version\":5,\"worker_observed_event_ids\":[\"1fc0fbb50b654d028019cb3150c3b841\",\"61e06688018441ec880f6c324922bd96\",\"683913876bdd45bbbbfe0ee4c6563c4b\",\"91a8069f9c64442da5a823267a3304b1\",\"a0a64546c90846a994aa80e144188c6e\"],\"worker_observed_services\":[\"order\",\"product\",\"user\"],\"unobserved_evidence_event_ids\":[],\"conflicting_evidence_event_ids\":[],\"incident_eligibility\":\"ELIGIBLE\",\"eligibility_reason\":\"OBSERVED_HTTP_5XX_COMPLETION\",\"detected_at\":\"2026-11-29T11:18:50.899730Z\",\"persisted_at\":\"2026-11-29T11:18:50.901448Z\"}",
+          "state": "READY_FOR_ANALYSIS",
+          "attempts": 1,
+          "next_at": 0.0,
+          "token": null,
+          "lease_until": null,
+          "last_error": null,
+          "updated_at": 1795951131.0369875
+        }
+      ],
+      "context_packages": [
+        {
+          "package_id": "7457e54f8dbdb84b492554902faa514b84d5b3c3a839e0f0aad6ddb33e4cbf5a",
+          "event_id": "4206716c1c50cbb324a01c132aad7f01569c0dc6c9f587f1fa3e02d1f434b768",
+          "trace_id": "d73b09860c8e8cbbc8ba259123492d84",
+          "trace_version": 5,
+          "document": "{\"context_package_id\":\"7457e54f8dbdb84b492554902faa514b84d5b3c3a839e0f0aad6ddb33e4cbf5a\",\"idempotency_key\":\"7457e54f8dbdb84b492554902faa514b84d5b3c3a839e0f0aad6ddb33e4cbf5a\",\"detection_event_id\":\"4206716c1c50cbb324a01c132aad7f01569c0dc6c9f587f1fa3e02d1f434b768\",\"detection_id\":\"6a51748131a1490f9347e38673f01fb6\",\"trace_id\":\"d73b09860c8e8cbbc8ba259123492d84\",\"trace_version\":5,\"incident_correlation_key\":\"b6d86e1a605dea8e103f67fa517c3eb08e544ca4b0bbb1e7c07188003bba9846\",\"context_mode\":\"cross_service\",\"context_schema_version\":\"incident-context-v1\",\"processing_version\":\"1.0.0\",\"detection_source\":\"rule_based\",\"detection_status\":\"ANOMALY\",\"anomaly_types\":[\"HTTP_SERVER_ERROR\",\"DEPENDENCY_UNAVAILABLE\",\"RETRY_EXHAUSTED\",\"CASCADE_FAILURE\"],\"matched_rules\":[{\"rule_id\":\"R01\",\"anomaly_type\":\"HTTP_SERVER_ERROR\",\"evidence_event_ids\":[\"61e06688018441ec880f6c324922bd96\",\"91a8069f9c64442da5a823267a3304b1\"]},{\"rule_id\":\"R05\",\"anomaly_type\":\"DEPENDENCY_UNAVAILABLE\",\"evidence_event_ids\":[\"683913876bdd45bbbbfe0ee4c6563c4b\"]},{\"rule_id\":\"R06\",\"anomaly_type\":\"RETRY_EXHAUSTED\",\"evidence_event_ids\":[\"683913876bdd45bbbbfe0ee4c6563c4b\"]},{\"rule_id\":\"R07\",\"anomaly_type\":\"CASCADE_FAILURE\",\"evidence_event_ids\":[\"61e06688018441ec880f6c324922bd96\",\"683913876bdd45bbbbfe0ee4c6563c4b\",\"91a8069f9c64442da5a823267a3304b1\",\"a0a64546c90846a994aa80e144188c6e\"]}],\"severity\":\"high\",\"incident_eligibility\":\"ELIGIBLE\",\"eligibility_reason\":\"OBSERVED_HTTP_5XX_COMPLETION\",\"observed_services\":[\"order\",\"product\",\"user\"],\"affected_services\":[\"order\",\"product\"],\"monitoring_observed_event_ids\":[\"1fc0fbb50b654d028019cb3150c3b841\",\"61e06688018441ec880f6c324922bd96\",\"683913876bdd45bbbbfe0ee4c6563c4b\",\"91a8069f9c64442da5a823267a3304b1\",\"a0a64546c90846a994aa80e144188c6e\"],\"detection_evidence_ids\":[\"61e06688018441ec880f6c324922bd96\",\"683913876bdd45bbbbfe0ee4c6563c4b\",\"91a8069f9c64442da5a823267a3304b1\",\"a0a64546c90846a994aa80e144188c6e\"],\"context_event_ids\":[\"1fc0fbb50b654d028019cb3150c3b841\",\"61e06688018441ec880f6c324922bd96\",\"683913876bdd45bbbbfe0ee4c6563c4b\",\"91a8069f9c64442da5a823267a3304b1\",\"a0a64546c90846a994aa80e144188c6e\"],\"matched_evidence_ids\":[\"61e06688018441ec880f6c324922bd96\",\"683913876bdd45bbbbfe0ee4c6563c4b\",\"91a8069f9c64442da5a823267a3304b1\",\"a0a64546c90846a994aa80e144188c6e\"],\"missing_evidence_ids\":[],\"conflicting_evidence_ids\":[],\"context_reported_conflict_count\":0,\"additional_context_event_ids\":[\"1fc0fbb50b654d028019cb3150c3b841\"],\"evidence_reconciliation_status\":\"MATCHED\",\"context_completeness\":\"PARTIAL\",\"context_payload\":{\"trace_id\":\"d73b09860c8e8cbbc8ba259123492d84\",\"mode\":\"cross_service\",\"selected_service\":null,\"services\":[\"order\",\"product\",\"user\"],\"start_time\":\"2026-11-29T11:18:32.816125Z\",\"end_time\":\"2026-11-29T11:18:32.824943Z\",\"event_count\":5,\"events\":[{\"event_id\":\"1fc0fbb50b654d028019cb3150c3b841\",\"timestamp\":\"2026-11-29T11:18:32.816125Z\",\"service_name\":\"user\",\"trace_id\":\"d73b09860c8e8cbbc8ba259123492d84\",\"span_id\":\"63b6c63d41855fa1\",\"level\":\"INFO\",\"message\":\"request_completed\",\"status_code\":200,\"dependency_service\":null,\"error_type\":null},{\"event_id\":\"61e06688018441ec880f6c324922bd96\",\"timestamp\":\"2026-11-29T11:18:32.822170Z\",\"service_name\":\"product\",\"trace_id\":\"d73b09860c8e8cbbc8ba259123492d84\",\"span_id\":\"ffe26ae257a54925\",\"level\":\"ERROR\",\"message\":\"request_completed\",\"status_code\":503,\"dependency_service\":null,\"error_type\":null},{\"event_id\":\"a0a64546c90846a994aa80e144188c6e\",\"timestamp\":\"2026-11-29T11:18:32.824090Z\",\"service_name\":\"order\",\"trace_id\":\"d73b09860c8e8cbbc8ba259123492d84\",\"span_id\":\"02f1cb2077bbcfa7\",\"level\":\"WARNING\",\"message\":\"dependency_attempt_failed\",\"status_code\":502,\"dependency_service\":\"product\",\"error_type\":\"dependency_unavailable\"},{\"event_id\":\"683913876bdd45bbbbfe0ee4c6563c4b\",\"timestamp\":\"2026-11-29T11:18:32.824654Z\",\"service_name\":\"order\",\"trace_id\":\"d73b09860c8e8cbbc8ba259123492d84\",\"span_id\":\"828514e2a31dc116\",\"level\":\"ERROR\",\"message\":\"dependency_exhausted\",\"status_code\":502,\"dependency_service\":\"product\",\"error_type\":\"dependency_unavailable\"},{\"event_id\":\"91a8069f9c64442da5a823267a3304b1\",\"timestamp\":\"2026-11-29T11:18:32.824943Z\",\"service_name\":\"order\",\"trace_id\":\"d73b09860c8e8cbbc8ba259123492d84\",\"span_id\":\"828514e2a31dc116\",\"level\":\"ERROR\",\"message\":\"request_completed\",\"status_code\":502,\"dependency_service\":null,\"error_type\":null}],\"timeline\":[{\"timestamp\":\"2026-11-29T11:18:32.816125Z\",\"service_name\":\"user\",\"observation\":\"request_completed\",\"status_code\":200,\"evidence_event_ids\":[\"1fc0fbb50b654d028019cb3150c3b841\"]},{\"timestamp\":\"2026-11-29T11:18:32.822170Z\",\"service_name\":\"product\",\"observation\":\"request_completed\",\"status_code\":503,\"evidence_event_ids\":[\"61e06688018441ec880f6c324922bd96\"]},{\"timestamp\":\"2026-11-29T11:18:32.824090Z\",\"service_name\":\"order\",\"observation\":\"dependency_attempt_failed\",\"status_code\":502,\"evidence_event_ids\":[\"a0a64546c90846a994aa80e144188c6e\"]},{\"timestamp\":\"2026-11-29T11:18:32.824654Z\",\"service_name\":\"order\",\"observation\":\"dependency_exhausted\",\"status_code\":502,\"evidence_event_ids\":[\"683913876bdd45bbbbfe0ee4c6563c4b\"]},{\"timestamp\":\"2026-11-29T11:18:32.824943Z\",\"service_name\":\"order\",\"observation\":\"request_completed\",\"status_code\":502,\"evidence_event_ids\":[\"91a8069f9c64442da5a823267a3304b1\"]}],\"dependencies\":[{\"source_service\":\"order\",\"target_service\":\"product\",\"outcome\":\"failure_reported\",\"caller_status_code\":502,\"evidence_event_ids\":[\"a0a64546c90846a994aa80e144188c6e\"]}],\"evidence_event_ids\":[\"1fc0fbb50b654d028019cb3150c3b841\",\"61e06688018441ec880f6c324922bd96\",\"a0a64546c90846a994aa80e144188c6e\",\"683913876bdd45bbbbfe0ee4c6563c4b\",\"91a8069f9c64442da5a823267a3304b1\"],\"completeness_status\":\"PARTIAL\",\"retrieval_warnings\":[\"DEPENDENCY_LINKS_UNVERIFIED\",\"ORDER_COMPLETION_OBSERVED\",\"ROOT_SPAN_OR_INGESTION_WATERMARK_UNVERIFIED\"],\"data_quality\":{\"documents_read\":5,\"polls\":1,\"conflicting_event_ids\":0,\"missing_span_id\":0,\"timestamp_ties\":0}},\"context_payload_sha256\":\"6b6e3da79afebc4376b5e09e3d6e1d4bb80f6f3a888993ff116b18b1328673dc\",\"detection_timestamp\":\"2026-11-29T11:18:50.899730Z\",\"context_retrieved_at\":\"2026-11-29T11:18:51.033873Z\",\"persisted_at\":\"2026-11-29T11:18:51.035112Z\",\"analysis_readiness\":\"READY_FOR_ANALYSIS\",\"readiness_reason\":\"EVIDENCE_RECONCILED_LIMITED_CONTEXT\",\"retry_count\":0,\"last_error_code\":null,\"supersedes_package_id\":null}"
+        }
+      ],
+      "workflow_results": [
+        {
+          "job_id": "df66cfc42e9d4822ceea1453c69ea7f0d9bf50416b602851e9da01821a9979e9",
+          "package_id": "7457e54f8dbdb84b492554902faa514b84d5b3c3a839e0f0aad6ddb33e4cbf5a",
+          "detection_event_id": "4206716c1c50cbb324a01c132aad7f01569c0dc6c9f587f1fa3e02d1f434b768",
+          "trace_id": "d73b09860c8e8cbbc8ba259123492d84",
+          "trace_version": 5,
+          "incident_correlation_key": "b6d86e1a605dea8e103f67fa517c3eb08e544ca4b0bbb1e7c07188003bba9846",
+          "context_payload_sha256": "6b6e3da79afebc4376b5e09e3d6e1d4bb80f6f3a888993ff116b18b1328673dc",
+          "response_sha256": "cd5931f1f2e2e22ed15262a12b09f7e81df152e34598d302da8f08f6cfeac886",
+          "evidence_event_ids": "[\"61e06688018441ec880f6c324922bd96\", \"a0a64546c90846a994aa80e144188c6e\", \"91a8069f9c64442da5a823267a3304b1\"]",
+          "validation_status": "CONTEXT_ID_AND_OBSERVABLE_FIELDS",
+          "document": "{\"schema_version\":\"1.0\",\"analysis_job_id\":\"df66cfc42e9d4822ceea1453c69ea7f0d9bf50416b602851e9da01821a9979e9\",\"context_package_id\":\"7457e54f8dbdb84b492554902faa514b84d5b3c3a839e0f0aad6ddb33e4cbf5a\",\"trace_id\":\"d73b09860c8e8cbbc8ba259123492d84\",\"trace_version\":5,\"context_payload_sha256\":\"6b6e3da79afebc4376b5e09e3d6e1d4bb80f6f3a888993ff116b18b1328673dc\",\"idempotency_key\":\"df66cfc42e9d4822ceea1453c69ea7f0d9bf50416b602851e9da01821a9979e9\",\"analysis_provider\":\"gemini\",\"analysis_mode\":\"REAL\",\"is_mock\":false,\"analysis_status\":\"ANALYZED\",\"evidence_validation_scope\":\"CONTEXT_ID_AND_OBSERVABLE_FIELDS\",\"observations\":[{\"event_id\":\"61e06688018441ec880f6c324922bd96\",\"service_name\":\"product\",\"kind\":\"http_server_error\",\"status_code\":503},{\"event_id\":\"a0a64546c90846a994aa80e144188c6e\",\"service_name\":\"order\",\"kind\":\"dependency_failure\",\"status_code\":502},{\"event_id\":\"91a8069f9c64442da5a823267a3304b1\",\"service_name\":\"order\",\"kind\":\"http_server_error\",\"status_code\":502}],\"analysis\":{\"analysis_status\":\"ANALYZED\",\"suspected_root_cause\":{\"text\":\"The product service returned a 503 error, causing a dependency failure for the order service.\",\"event_ids\":[\"61e06688018441ec880f6c324922bd96\",\"a0a64546c90846a994aa80e144188c6e\"]},\"suspected_root_cause_service\":\"product\",\"affected_services\":[\"product\",\"order\"],\"observations\":[{\"event_id\":\"61e06688018441ec880f6c324922bd96\",\"service_name\":\"product\",\"kind\":\"status\",\"value\":\"503\"},{\"event_id\":\"a0a64546c90846a994aa80e144188c6e\",\"service_name\":\"order\",\"kind\":\"dependency_failure\",\"value\":\"product\"},{\"event_id\":\"683913876bdd45bbbbfe0ee4c6563c4b\",\"service_name\":\"order\",\"kind\":\"dependency_failure\",\"value\":\"product\"},{\"event_id\":\"91a8069f9c64442da5a823267a3304b1\",\"service_name\":\"order\",\"kind\":\"status\",\"value\":\"502\"}],\"hypotheses\":[{\"text\":\"The product service experienced internal unavailability or capacity issues leading to a 503 error.\",\"event_ids\":[\"61e06688018441ec880f6c324922bd96\"]}],\"evidence\":[{\"event_id\":\"61e06688018441ec880f6c324922bd96\",\"service_name\":\"product\",\"observation\":{\"event_id\":\"61e06688018441ec880f6c324922bd96\",\"service_name\":\"product\",\"kind\":\"status\",\"value\":\"503\"},\"supports_claim\":\"product service reported 503 status\"},{\"event_id\":\"a0a64546c90846a994aa80e144188c6e\",\"service_name\":\"order\",\"observation\":{\"event_id\":\"a0a64546c90846a994aa80e144188c6e\",\"service_name\":\"order\",\"kind\":\"dependency_failure\",\"value\":\"product\"},\"supports_claim\":\"order service experienced dependency failure connecting to product\"}],\"missing_information\":[\"Internal logs from the product service explaining the 503 status.\",\"Resource utilization metrics for the product service during the incident.\"],\"recommended_checks\":[\"Check product service logs for internal exceptions or overload indicators.\",\"Verify health status and connectivity to product service databases or caches.\"],\"suggested_remediations\":[\"Restart or scale the product service if load or memory saturation is detected.\",\"Verify network pathing between order and product services.\"],\"limitations\":[\"The provided event logs are partial.\",\"No specific cause for the product service 503 error is present in the evidence.\"],\"analysis_id\":\"e55d8f18297e4a9ba781c766d41d46e5\",\"trace_id\":\"d73b09860c8e8cbbc8ba259123492d84\",\"analysis_mode\":\"cross_service\",\"selected_service\":null,\"model_name\":\"gemini-3.1-flash-lite\",\"configured_model\":\"gemini-3.1-flash-lite\",\"provider\":\"gemini\",\"provider_response_status\":\"completed\",\"prompt_version\":\"rca-evidence-v4\",\"analysis_config_id\":\"rca-v1\",\"context_completeness\":\"PARTIAL\",\"input_event_ids\":[\"1fc0fbb50b654d028019cb3150c3b841\",\"61e06688018441ec880f6c324922bd96\",\"a0a64546c90846a994aa80e144188c6e\",\"683913876bdd45bbbbfe0ee4c6563c4b\",\"91a8069f9c64442da5a823267a3304b1\"],\"omitted_event_ids\":[],\"omitted_event_count\":0,\"redacted_event_count\":0,\"validation_status\":\"FACTS_CHECKED_HYPOTHESES_UNVERIFIED\",\"validation_warnings\":[\"CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW\",\"CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE\"],\"processing_time_ms\":26366.615,\"token_usage\":{\"input_tokens\":1121,\"output_tokens\":1030,\"total_tokens\":2151},\"estimated_cost\":null}}",
+          "persisted_at": 1795951158.317435
+        }
+      ],
+      "business_http_matches": true,
+      "detection_matches": true,
+      "rule_hybrid_agree": true,
+      "incident_created": true,
+      "analysis_valid": true,
+      "timeline": {
+        "items": [
+          {
+            "id": 32,
+            "incident_id": "f5dbff5064e6452ba1de221465437c37",
+            "event": "ANOMALY_DETECTED",
+            "occurred_at": "2026-11-29T11:18:50.899730+00:00",
+            "source": "DETECTION",
+            "trace_version": 5
+          },
+          {
+            "id": 33,
+            "incident_id": "f5dbff5064e6452ba1de221465437c37",
+            "event": "DETECTION_PERSISTED",
+            "occurred_at": "2026-11-29T11:18:50.901448+00:00",
+            "source": "DETECTION_PERSISTENCE",
+            "trace_version": 5
+          },
+          {
+            "id": 34,
+            "incident_id": "f5dbff5064e6452ba1de221465437c37",
+            "event": "CONTEXT_RETRIEVAL_STARTED",
+            "occurred_at": "2026-11-29T11:18:50.972911+00:00",
+            "source": "CONTEXT",
+            "trace_version": 5
+          },
+          {
+            "id": 35,
+            "incident_id": "f5dbff5064e6452ba1de221465437c37",
+            "event": "CONTEXT_PACKAGE_PERSISTED",
+            "occurred_at": "2026-11-29T11:18:51.035112+00:00",
+            "source": "CONTEXT_PERSISTENCE",
+            "trace_version": 5
+          },
+          {
+            "id": 31,
+            "incident_id": "f5dbff5064e6452ba1de221465437c37",
+            "event": "INCIDENT_CREATED",
+            "occurred_at": "2026-11-29T11:18:51.631578+00:00",
+            "source": "INCIDENT_PERSISTENCE",
+            "trace_version": 5
+          },
+          {
+            "id": 36,
+            "incident_id": "f5dbff5064e6452ba1de221465437c37",
+            "event": "WORKFLOW_DISPATCHED",
+            "occurred_at": "2026-11-29T11:18:51.863390+00:00",
+            "source": "WORKFLOW",
+            "trace_version": 5
+          },
+          {
+            "id": 37,
+            "incident_id": "f5dbff5064e6452ba1de221465437c37",
+            "event": "WORKFLOW_ACCEPTED",
+            "occurred_at": "2026-11-29T11:18:51.925360+00:00",
+            "source": "WORKFLOW",
+            "trace_version": 5
+          },
+          {
+            "id": 38,
+            "incident_id": "f5dbff5064e6452ba1de221465437c37",
+            "event": "ANALYSIS_STARTED",
+            "occurred_at": "2026-11-29T11:18:51.925360+00:00",
+            "source": "WORKFLOW",
+            "trace_version": 5
+          },
+          {
+            "id": 39,
+            "incident_id": "f5dbff5064e6452ba1de221465437c37",
+            "event": "ANALYSIS_COMPLETED",
+            "occurred_at": "2026-11-29T11:19:18.317440+00:00",
+            "source": "WORKFLOW",
+            "trace_version": 5
+          },
+          {
+            "id": 40,
+            "incident_id": "f5dbff5064e6452ba1de221465437c37",
+            "event": "EVIDENCE_VALIDATION_COMPLETED",
+            "occurred_at": "2026-11-29T11:19:18.317440+00:00",
+            "source": "WORKFLOW_PERSISTENCE",
+            "trace_version": 5
+          }
+        ],
+        "limit": 50,
+        "offset": 0
+      },
+      "dashboard": {
+        "incident": {
+          "incident_id": "f5dbff5064e6452ba1de221465437c37",
+          "trace_id": "d73b09860c8e8cbbc8ba259123492d84",
+          "trigger_type": "detection",
+          "analysis_mode": "cross_service",
+          "selected_service": null,
+          "provider_type": "gemini",
+          "model_name": "gemini-3.1-flash-lite",
+          "context_completeness": "PARTIAL",
+          "evidence_validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+          "created_at": "2026-11-29T11:18:51.631578+00:00",
+          "analysis_status": "COMPLETED",
+          "pipeline_analysis_status": "ANALYZED",
+          "analysis_error_code": null,
+          "review_required": true,
+          "notification_status": "NOT_CONFIGURED",
+          "report": {
+            "analysis_status": "ANALYZED",
+            "suspected_root_cause": {
+              "text": "The product service returned a 503 error, causing a dependency failure for the order service.",
+              "event_ids": [
+                "61e06688018441ec880f6c324922bd96",
+                "a0a64546c90846a994aa80e144188c6e"
+              ]
+            },
+            "suspected_root_cause_service": "product",
+            "affected_services": [
+              "product",
+              "order"
+            ],
+            "observations": [
+              {
+                "event_id": "61e06688018441ec880f6c324922bd96",
+                "service_name": "product",
+                "kind": "status",
+                "value": "503"
+              },
+              {
+                "event_id": "a0a64546c90846a994aa80e144188c6e",
+                "service_name": "order",
+                "kind": "dependency_failure",
+                "value": "product"
+              },
+              {
+                "event_id": "683913876bdd45bbbbfe0ee4c6563c4b",
+                "service_name": "order",
+                "kind": "dependency_failure",
+                "value": "product"
+              },
+              {
+                "event_id": "91a8069f9c64442da5a823267a3304b1",
+                "service_name": "order",
+                "kind": "status",
+                "value": "502"
+              }
+            ],
+            "hypotheses": [
+              {
+                "text": "The product service experienced internal unavailability or capacity issues leading to a 503 error.",
+                "event_ids": [
+                  "61e06688018441ec880f6c324922bd96"
+                ]
+              }
+            ],
+            "evidence": [
+              {
+                "event_id": "61e06688018441ec880f6c324922bd96",
+                "service_name": "product",
+                "observation": {
+                  "event_id": "61e06688018441ec880f6c324922bd96",
+                  "service_name": "product",
+                  "kind": "status",
+                  "value": "503"
+                },
+                "supports_claim": "product service reported 503 status"
+              },
+              {
+                "event_id": "a0a64546c90846a994aa80e144188c6e",
+                "service_name": "order",
+                "observation": {
+                  "event_id": "a0a64546c90846a994aa80e144188c6e",
+                  "service_name": "order",
+                  "kind": "dependency_failure",
+                  "value": "product"
+                },
+                "supports_claim": "order service experienced dependency failure connecting to product"
+              }
+            ],
+            "missing_information": [
+              "Internal logs from the product service explaining the 503 status.",
+              "Resource utilization metrics for the product service during the incident."
+            ],
+            "recommended_checks": [
+              "Check product service logs for internal exceptions or overload indicators.",
+              "Verify health status and connectivity to product service databases or caches."
+            ],
+            "suggested_remediations": [
+              "Restart or scale the product service if load or memory saturation is detected.",
+              "Verify network pathing between order and product services."
+            ],
+            "limitations": [
+              "The provided event logs are partial.",
+              "No specific cause for the product service 503 error is present in the evidence."
+            ],
+            "analysis_id": "e55d8f18297e4a9ba781c766d41d46e5",
+            "trace_id": "d73b09860c8e8cbbc8ba259123492d84",
+            "analysis_mode": "cross_service",
+            "selected_service": null,
+            "model_name": "gemini-3.1-flash-lite",
+            "configured_model": "gemini-3.1-flash-lite",
+            "provider": "gemini",
+            "provider_response_status": "completed",
+            "prompt_version": "rca-evidence-v4",
+            "analysis_config_id": "rca-v1",
+            "context_completeness": "PARTIAL",
+            "input_event_ids": [
+              "1fc0fbb50b654d028019cb3150c3b841",
+              "61e06688018441ec880f6c324922bd96",
+              "a0a64546c90846a994aa80e144188c6e",
+              "683913876bdd45bbbbfe0ee4c6563c4b",
+              "91a8069f9c64442da5a823267a3304b1"
+            ],
+            "omitted_event_ids": [],
+            "omitted_event_count": 0,
+            "redacted_event_count": 0,
+            "validation_status": "FACTS_CHECKED_HYPOTHESES_UNVERIFIED",
+            "validation_warnings": [
+              "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+              "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+            ],
+            "processing_time_ms": 26366.615,
+            "token_usage": {
+              "input_tokens": 1121,
+              "output_tokens": 1030,
+              "total_tokens": 2151
+            },
+            "estimated_cost": null,
+            "evidence_event_ids": [
+              "1fc0fbb50b654d028019cb3150c3b841",
+              "61e06688018441ec880f6c324922bd96",
+              "a0a64546c90846a994aa80e144188c6e",
+              "683913876bdd45bbbbfe0ee4c6563c4b",
+              "91a8069f9c64442da5a823267a3304b1"
+            ]
+          },
+          "processing_time_ms": 26366.615,
+          "detection_source": "rule_based",
+          "matched_rules": [
+            {
+              "rule_id": "R01",
+              "anomaly_type": "HTTP_SERVER_ERROR",
+              "evidence_event_ids": [
+                "61e06688018441ec880f6c324922bd96",
+                "91a8069f9c64442da5a823267a3304b1"
+              ]
+            },
+            {
+              "rule_id": "R05",
+              "anomaly_type": "DEPENDENCY_UNAVAILABLE",
+              "evidence_event_ids": [
+                "683913876bdd45bbbbfe0ee4c6563c4b"
+              ]
+            },
+            {
+              "rule_id": "R06",
+              "anomaly_type": "RETRY_EXHAUSTED",
+              "evidence_event_ids": [
+                "683913876bdd45bbbbfe0ee4c6563c4b"
+              ]
+            },
+            {
+              "rule_id": "R07",
+              "anomaly_type": "CASCADE_FAILURE",
+              "evidence_event_ids": [
+                "61e06688018441ec880f6c324922bd96",
+                "683913876bdd45bbbbfe0ee4c6563c4b",
+                "91a8069f9c64442da5a823267a3304b1",
+                "a0a64546c90846a994aa80e144188c6e"
+              ]
+            }
+          ],
+          "prompt_version": "rca-evidence-v4",
+          "token_usage": {
+            "input_tokens": 1121,
+            "output_tokens": 1030,
+            "total_tokens": 2151
+          }
+        },
+        "replay_count": 0,
+        "last_replayed_at": null,
+        "context": {
+          "events": [
+            {
+              "event_id": "1fc0fbb50b654d028019cb3150c3b841",
+              "timestamp": "2026-11-29T11:18:32.816125Z",
+              "service_name": "user",
+              "trace_id": "d73b09860c8e8cbbc8ba259123492d84",
+              "span_id": "63b6c63d41855fa1",
+              "level": "INFO",
+              "message": "request_completed",
+              "status_code": 200,
+              "dependency_service": null,
+              "error_type": null
+            },
+            {
+              "event_id": "61e06688018441ec880f6c324922bd96",
+              "timestamp": "2026-11-29T11:18:32.822170Z",
+              "service_name": "product",
+              "trace_id": "d73b09860c8e8cbbc8ba259123492d84",
+              "span_id": "ffe26ae257a54925",
+              "level": "ERROR",
+              "message": "request_completed",
+              "status_code": 503,
+              "dependency_service": null,
+              "error_type": null
+            },
+            {
+              "event_id": "a0a64546c90846a994aa80e144188c6e",
+              "timestamp": "2026-11-29T11:18:32.824090Z",
+              "service_name": "order",
+              "trace_id": "d73b09860c8e8cbbc8ba259123492d84",
+              "span_id": "02f1cb2077bbcfa7",
+              "level": "WARNING",
+              "message": "dependency_attempt_failed",
+              "status_code": 502,
+              "dependency_service": "product",
+              "error_type": "dependency_unavailable"
+            },
+            {
+              "event_id": "683913876bdd45bbbbfe0ee4c6563c4b",
+              "timestamp": "2026-11-29T11:18:32.824654Z",
+              "service_name": "order",
+              "trace_id": "d73b09860c8e8cbbc8ba259123492d84",
+              "span_id": "828514e2a31dc116",
+              "level": "ERROR",
+              "message": "dependency_exhausted",
+              "status_code": 502,
+              "dependency_service": "product",
+              "error_type": "dependency_unavailable"
+            },
+            {
+              "event_id": "91a8069f9c64442da5a823267a3304b1",
+              "timestamp": "2026-11-29T11:18:32.824943Z",
+              "service_name": "order",
+              "trace_id": "d73b09860c8e8cbbc8ba259123492d84",
+              "span_id": "828514e2a31dc116",
+              "level": "ERROR",
+              "message": "request_completed",
+              "status_code": 502,
+              "dependency_service": null,
+              "error_type": null
+            }
+          ],
+          "completeness_status": "PARTIAL"
+        },
+        "context_source": "snapshot_at_analysis"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "at": "2026-11-29T11:15:03.714750+00:00",
+      "docker_stats": "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.52%\",\"Container\":\"3a0cc8e6d803f4ae67d3f72a11cec573a4de33e0510436914ea33d7a52913e0b\",\"ID\":\"3a0cc8e6d803\",\"MemPerc\":\"0.39%\",\"MemUsage\":\"38.16MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-incident-management-1\",\"NetIO\":\"2.61kB / 732B\",\"PIDs\":\"3\"}\n{\"BlockIO\":\"0B / 81.9kB\",\"CPUPerc\":\"0.17%\",\"Container\":\"75fb9fe32ca84b39208222157bdc1bdecb885354b3927eb5a327227cf36c9e2a\",\"ID\":\"75fb9fe32ca8\",\"MemPerc\":\"25.06%\",\"MemUsage\":\"64.15MiB / 256MiB\",\"Name\":\"thesis-log-anomaly-gemini-analysis-1\",\"NetIO\":\"2.68kB / 963B\",\"PIDs\":\"1\"}\n{\"BlockIO\":\"0B / 3.85MB\",\"CPUPerc\":\"0.27%\",\"Container\":\"2365b9773519bdad585f8d8c8e3fea40f43e56ca9f5aa978480e44172d367b3c\",\"ID\":\"2365b9773519\",\"MemPerc\":\"0.31%\",\"MemUsage\":\"29.93MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-workflow-dispatcher-1\",\"NetIO\":\"1.83kB / 767B\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 3.5MB\",\"CPUPerc\":\"0.59%\",\"Container\":\"94a6743bea9dee2f36a3f114cc94af9da63f0e8ab1cee7badc0da04377e56f92\",\"ID\":\"94a6743bea9d\",\"MemPerc\":\"0.31%\",\"MemUsage\":\"29.91MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-context-integration-1\",\"NetIO\":\"104kB / 134kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"32.8kB / 5.67MB\",\"CPUPerc\":\"0.00%\",\"Container\":\"1e19dca7cdf67ee60c6a232375fe0b18169eb7391eb1463b8bddf96d3f6d92d9\",\"ID\":\"1e19dca7cdf6\",\"MemPerc\":\"0.30%\",\"MemUsage\":\"29.74MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-monitoring-worker-1\",\"NetIO\":\"160kB / 292kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.27%\",\"Container\":\"9cd66fcf284515a0afeafbeae2c94b7c55292cf41b523f9410c9c57aaf433205\",\"ID\":\"9cd66fcf2845\",\"MemPerc\":\"18.09%\",\"MemUsage\":\"34.73MiB / 192MiB\",\"Name\":\"thesis-log-anomaly-detection-service-1\",\"NetIO\":\"2.87kB / 1.9kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.30%\",\"Container\":\"79bb5b7fccc40653f5ff4ca00f8bf12f12eb586861448ac0ea7a62161aca85e3\",\"ID\":\"79bb5b7fccc4\",\"MemPerc\":\"28.12%\",\"MemUsage\":\"35.99MiB / 128MiB\",\"Name\":\"thesis-log-anomaly-incident-adapter-1\",\"NetIO\":\"57.6kB / 212kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"9.08%\",\"Container\":\"0679f3c5f7a6e1378b73507a2f52ca272e546b69498a826c388f02be728071a9\",\"ID\":\"0679f3c5f7a6\",\"MemPerc\":\"23.26%\",\"MemUsage\":\"44.65MiB / 192MiB\",\"Name\":\"thesis-log-anomaly-llm-service-1\",\"NetIO\":\"2.52kB / 734B\",\"PIDs\":\"3\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.16%\",\"Container\":\"21584cb056ab6b0f39b36ce0f9a8706ac76adf92af738c3542b604efbf436d9a\",\"ID\":\"21584cb056ab\",\"MemPerc\":\"0.47%\",\"MemUsage\":\"46.31MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-order-service-1\",\"NetIO\":\"4.81kB / 3.32kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.28%\",\"Container\":\"99565aa97e1c2d0343f6f97b8e69517e85e5b061b9d2ffc80685f5f2225326a0\",\"ID\":\"99565aa97e1c\",\"MemPerc\":\"0.47%\",\"MemUsage\":\"46.34MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-product-service-1\",\"NetIO\":\"6.77kB / 4.94kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"3.35GB / 107MB\",\"CPUPerc\":\"0.05%\",\"Container\":\"3bb4fdd404853beca9ecec52f000adc56d2fc555cee4308eccec19b84cb7de5f\",\"ID\":\"3bb4fdd40485\",\"MemPerc\":\"66.46%\",\"MemUsage\":\"106.3MiB / 160MiB\",\"Name\":\"thesis-log-anomaly-filebeat-1\",\"NetIO\":\"1.55MB / 1.8MB\",\"PIDs\":\"16\"}\n{\"BlockIO\":\"290MB / 54.6MB\",\"CPUPerc\":\"1.33%\",\"Container\":\"0a3625a55e817c3a1bed3175b1bb3b2c20890c06bb006b4cefa8c9c94765b26a\",\"ID\":\"0a3625a55e81\",\"MemPerc\":\"81.30%\",\"MemUsage\":\"520.3MiB / 640MiB\",\"Name\":\"thesis-log-anomaly-n8n-1\",\"NetIO\":\"94.1kB / 72kB\",\"PIDs\":\"34\"}\n{\"BlockIO\":\"49.2kB / 0B\",\"CPUPerc\":\"0.70%\",\"Container\":\"426b728a1c470a64c591981440df6039cbb76b081d07d10aeab79178d2fecb9f\",\"ID\":\"426b728a1c47\",\"MemPerc\":\"19.33%\",\"MemUsage\":\"37.11MiB / 192MiB\",\"Name\":\"thesis-log-anomaly-context-service-1\",\"NetIO\":\"405kB / 596kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"188kB / 119kB\",\"CPUPerc\":\"0.14%\",\"Container\":\"b3c5d9da13c59f138e4ed51a5db490dcdbbf3052ad6bed69a99a4f3a94dd09b5\",\"ID\":\"b3c5d9da13c5\",\"MemPerc\":\"0.48%\",\"MemUsage\":\"46.65MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-user-service-1\",\"NetIO\":\"136kB / 104kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"210MB / 190MB\",\"CPUPerc\":\"1.31%\",\"Container\":\"7e1d82bb97fe8a9cebfdeec0fa53eb156574610b4ccee887a569f12f79c0e028\",\"ID\":\"7e1d82bb97fe\",\"MemPerc\":\"93.08%\",\"MemUsage\":\"1.047GiB / 1.125GiB\",\"Name\":\"thesis-log-anomaly-elasticsearch-1\",\"NetIO\":\"125MB / 46.7MB\",\"PIDs\":\"179\"}\n{\"BlockIO\":\"31.1MB / 705kB\",\"CPUPerc\":\"3.14%\",\"Container\":\"e86f1545be843965e151fc16cc5adb022a26f57ed7f8c6e35c4592c123b1614b\",\"ID\":\"e86f1545be84\",\"MemPerc\":\"0.41%\",\"MemUsage\":\"39.68MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-product-db-1\",\"NetIO\":\"75.4kB / 66.5kB\",\"PIDs\":\"6\"}\n{\"BlockIO\":\"2.4MB / 745kB\",\"CPUPerc\":\"3.17%\",\"Container\":\"b1c65ca0cf42e9115ba498099c4ac10ef529877480ae9a77cbfdcad82b595d47\",\"ID\":\"b1c65ca0cf42\",\"MemPerc\":\"0.22%\",\"MemUsage\":\"21.08MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-user-db-1\",\"NetIO\":\"85.4kB / 81.7kB\",\"PIDs\":\"6\"}\n{\"BlockIO\":\"1.46MB / 532kB\",\"CPUPerc\":\"3.37%\",\"Container\":\"bacd16c15d5b618b01067aedfe8cfcaa357a83ecdc402051aeb81c7d8b24de87\",\"ID\":\"bacd16c15d5b\",\"MemPerc\":\"0.21%\",\"MemUsage\":\"20.23MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-order-db-1\",\"NetIO\":\"59.6kB / 48.3kB\",\"PIDs\":\"6\"}\n"
+    },
+    {
+      "at": "2026-11-29T11:15:53.266302+00:00",
+      "docker_stats": "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.19%\",\"Container\":\"7efe5f13bca784af63176453735f6d7b007d5ddd2a4c3d41c068828410f49f0f\",\"ID\":\"7efe5f13bca7\",\"MemPerc\":\"0.48%\",\"MemUsage\":\"46.95MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-order-service-1\",\"NetIO\":\"4.81kB / 3.32kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.19%\",\"Container\":\"22606289035b08108408d601fdb1ca00917959cab4d4bdfa314a0561cdd2ea80\",\"ID\":\"22606289035b\",\"MemPerc\":\"0.47%\",\"MemUsage\":\"46.34MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-product-service-1\",\"NetIO\":\"6.77kB / 5kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.27%\",\"Container\":\"3a0cc8e6d803f4ae67d3f72a11cec573a4de33e0510436914ea33d7a52913e0b\",\"ID\":\"3a0cc8e6d803\",\"MemPerc\":\"0.39%\",\"MemUsage\":\"38.25MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-incident-management-1\",\"NetIO\":\"5.4kB / 2.71kB\",\"PIDs\":\"3\"}\n{\"BlockIO\":\"0B / 81.9kB\",\"CPUPerc\":\"0.18%\",\"Container\":\"75fb9fe32ca84b39208222157bdc1bdecb885354b3927eb5a327227cf36c9e2a\",\"ID\":\"75fb9fe32ca8\",\"MemPerc\":\"25.06%\",\"MemUsage\":\"64.15MiB / 256MiB\",\"Name\":\"thesis-log-anomaly-gemini-analysis-1\",\"NetIO\":\"2.81kB / 1kB\",\"PIDs\":\"1\"}\n{\"BlockIO\":\"0B / 4.71MB\",\"CPUPerc\":\"0.72%\",\"Container\":\"2365b9773519bdad585f8d8c8e3fea40f43e56ca9f5aa978480e44172d367b3c\",\"ID\":\"2365b9773519\",\"MemPerc\":\"0.31%\",\"MemUsage\":\"29.93MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-workflow-dispatcher-1\",\"NetIO\":\"1.83kB / 767B\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 4.82MB\",\"CPUPerc\":\"0.81%\",\"Container\":\"94a6743bea9dee2f36a3f114cc94af9da63f0e8ab1cee7badc0da04377e56f92\",\"ID\":\"94a6743bea9d\",\"MemPerc\":\"0.31%\",\"MemUsage\":\"29.92MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-context-integration-1\",\"NetIO\":\"127kB / 163kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"32.8kB / 10.1MB\",\"CPUPerc\":\"1.84%\",\"Container\":\"1e19dca7cdf67ee60c6a232375fe0b18169eb7391eb1463b8bddf96d3f6d92d9\",\"ID\":\"1e19dca7cdf6\",\"MemPerc\":\"0.31%\",\"MemUsage\":\"29.97MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-monitoring-worker-1\",\"NetIO\":\"252kB / 366kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.54%\",\"Container\":\"9cd66fcf284515a0afeafbeae2c94b7c55292cf41b523f9410c9c57aaf433205\",\"ID\":\"9cd66fcf2845\",\"MemPerc\":\"19.53%\",\"MemUsage\":\"37.5MiB / 192MiB\",\"Name\":\"thesis-log-anomaly-detection-service-1\",\"NetIO\":\"46.4kB / 80.3kB\",\"PIDs\":\"3\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.16%\",\"Container\":\"79bb5b7fccc40653f5ff4ca00f8bf12f12eb586861448ac0ea7a62161aca85e3\",\"ID\":\"79bb5b7fccc4\",\"MemPerc\":\"28.11%\",\"MemUsage\":\"35.98MiB / 128MiB\",\"Name\":\"thesis-log-anomaly-incident-adapter-1\",\"NetIO\":\"57.7kB / 212kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.18%\",\"Container\":\"0679f3c5f7a6e1378b73507a2f52ca272e546b69498a826c388f02be728071a9\",\"ID\":\"0679f3c5f7a6\",\"MemPerc\":\"18.51%\",\"MemUsage\":\"35.54MiB / 192MiB\",\"Name\":\"thesis-log-anomaly-llm-service-1\",\"NetIO\":\"2.6kB / 734B\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"3.36GB / 108MB\",\"CPUPerc\":\"0.14%\",\"Container\":\"3bb4fdd404853beca9ecec52f000adc56d2fc555cee4308eccec19b84cb7de5f\",\"ID\":\"3bb4fdd40485\",\"MemPerc\":\"64.37%\",\"MemUsage\":\"103MiB / 160MiB\",\"Name\":\"thesis-log-anomaly-filebeat-1\",\"NetIO\":\"1.56MB / 1.82MB\",\"PIDs\":\"16\"}\n{\"BlockIO\":\"290MB / 54.6MB\",\"CPUPerc\":\"0.58%\",\"Container\":\"0a3625a55e817c3a1bed3175b1bb3b2c20890c06bb006b4cefa8c9c94765b26a\",\"ID\":\"0a3625a55e81\",\"MemPerc\":\"80.44%\",\"MemUsage\":\"514.8MiB / 640MiB\",\"Name\":\"thesis-log-anomaly-n8n-1\",\"NetIO\":\"94.4kB / 72.3kB\",\"PIDs\":\"33\"}\n{\"BlockIO\":\"49.2kB / 0B\",\"CPUPerc\":\"0.45%\",\"Container\":\"426b728a1c470a64c591981440df6039cbb76b081d07d10aeab79178d2fecb9f\",\"ID\":\"426b728a1c47\",\"MemPerc\":\"19.33%\",\"MemUsage\":\"37.11MiB / 192MiB\",\"Name\":\"thesis-log-anomaly-context-service-1\",\"NetIO\":\"472kB / 679kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"188kB / 135kB\",\"CPUPerc\":\"0.17%\",\"Container\":\"b3c5d9da13c59f138e4ed51a5db490dcdbbf3052ad6bed69a99a4f3a94dd09b5\",\"ID\":\"b3c5d9da13c5\",\"MemPerc\":\"0.48%\",\"MemUsage\":\"46.66MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-user-service-1\",\"NetIO\":\"157kB / 121kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"210MB / 191MB\",\"CPUPerc\":\"6.80%\",\"Container\":\"7e1d82bb97fe8a9cebfdeec0fa53eb156574610b4ccee887a569f12f79c0e028\",\"ID\":\"7e1d82bb97fe\",\"MemPerc\":\"93.13%\",\"MemUsage\":\"1.048GiB / 1.125GiB\",\"Name\":\"thesis-log-anomaly-elasticsearch-1\",\"NetIO\":\"125MB / 46.8MB\",\"PIDs\":\"184\"}\n{\"BlockIO\":\"31.1MB / 721kB\",\"CPUPerc\":\"0.00%\",\"Container\":\"e86f1545be843965e151fc16cc5adb022a26f57ed7f8c6e35c4592c123b1614b\",\"ID\":\"e86f1545be84\",\"MemPerc\":\"0.41%\",\"MemUsage\":\"39.67MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-product-db-1\",\"NetIO\":\"86.9kB / 76.7kB\",\"PIDs\":\"6\"}\n{\"BlockIO\":\"2.4MB / 770kB\",\"CPUPerc\":\"2.83%\",\"Container\":\"b1c65ca0cf42e9115ba498099c4ac10ef529877480ae9a77cbfdcad82b595d47\",\"ID\":\"b1c65ca0cf42\",\"MemPerc\":\"0.22%\",\"MemUsage\":\"21.12MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-user-db-1\",\"NetIO\":\"98.5kB / 94.4kB\",\"PIDs\":\"6\"}\n{\"BlockIO\":\"1.46MB / 549kB\",\"CPUPerc\":\"2.82%\",\"Container\":\"bacd16c15d5b618b01067aedfe8cfcaa357a83ecdc402051aeb81c7d8b24de87\",\"ID\":\"bacd16c15d5b\",\"MemPerc\":\"0.21%\",\"MemUsage\":\"20.24MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-order-db-1\",\"NetIO\":\"68.6kB / 55.6kB\",\"PIDs\":\"6\"}\n"
+    },
+    {
+      "at": "2026-11-29T11:16:42.317644+00:00",
+      "docker_stats": "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.22%\",\"Container\":\"5f8400fd849d81022e0a889059eddc8bbc5bc7c654ffacd8327a1bc85ee1d14c\",\"ID\":\"5f8400fd849d\",\"MemPerc\":\"0.47%\",\"MemUsage\":\"46.32MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-order-service-1\",\"NetIO\":\"4.81kB / 3.32kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.25%\",\"Container\":\"074f12631187e50cee11fc9554013c93d4c2225dd75f5ce18b0c5fab0ada0c0d\",\"ID\":\"074f12631187\",\"MemPerc\":\"0.47%\",\"MemUsage\":\"46.32MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-product-service-1\",\"NetIO\":\"6.77kB / 4.88kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 733kB\",\"CPUPerc\":\"0.43%\",\"Container\":\"3a0cc8e6d803f4ae67d3f72a11cec573a4de33e0510436914ea33d7a52913e0b\",\"ID\":\"3a0cc8e6d803\",\"MemPerc\":\"0.40%\",\"MemUsage\":\"39.59MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-incident-management-1\",\"NetIO\":\"10.6kB / 12.4kB\",\"PIDs\":\"3\"}\n{\"BlockIO\":\"0B / 209kB\",\"CPUPerc\":\"0.24%\",\"Container\":\"75fb9fe32ca84b39208222157bdc1bdecb885354b3927eb5a327227cf36c9e2a\",\"ID\":\"75fb9fe32ca8\",\"MemPerc\":\"25.70%\",\"MemUsage\":\"65.79MiB / 256MiB\",\"Name\":\"thesis-log-anomaly-gemini-analysis-1\",\"NetIO\":\"14.6kB / 14.8kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 5.61MB\",\"CPUPerc\":\"0.45%\",\"Container\":\"2365b9773519bdad585f8d8c8e3fea40f43e56ca9f5aa978480e44172d367b3c\",\"ID\":\"2365b9773519\",\"MemPerc\":\"0.31%\",\"MemUsage\":\"30.18MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-workflow-dispatcher-1\",\"NetIO\":\"4.38kB / 4.72kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 6.53MB\",\"CPUPerc\":\"0.44%\",\"Container\":\"94a6743bea9dee2f36a3f114cc94af9da63f0e8ab1cee7badc0da04377e56f92\",\"ID\":\"94a6743bea9d\",\"MemPerc\":\"0.31%\",\"MemUsage\":\"29.98MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-context-integration-1\",\"NetIO\":\"151kB / 192kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"32.8kB / 15.2MB\",\"CPUPerc\":\"0.00%\",\"Container\":\"1e19dca7cdf67ee60c6a232375fe0b18169eb7391eb1463b8bddf96d3f6d92d9\",\"ID\":\"1e19dca7cdf6\",\"MemPerc\":\"0.31%\",\"MemUsage\":\"30.27MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-monitoring-worker-1\",\"NetIO\":\"402kB / 440kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"9.95%\",\"Container\":\"9cd66fcf284515a0afeafbeae2c94b7c55292cf41b523f9410c9c57aaf433205\",\"ID\":\"9cd66fcf2845\",\"MemPerc\":\"24.69%\",\"MemUsage\":\"47.41MiB / 192MiB\",\"Name\":\"thesis-log-anomaly-detection-service-1\",\"NetIO\":\"99.2kB / 176kB\",\"PIDs\":\"4\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.16%\",\"Container\":\"79bb5b7fccc40653f5ff4ca00f8bf12f12eb586861448ac0ea7a62161aca85e3\",\"ID\":\"79bb5b7fccc4\",\"MemPerc\":\"28.12%\",\"MemUsage\":\"36MiB / 128MiB\",\"Name\":\"thesis-log-anomaly-incident-adapter-1\",\"NetIO\":\"58.4kB / 218kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.14%\",\"Container\":\"0679f3c5f7a6e1378b73507a2f52ca272e546b69498a826c388f02be728071a9\",\"ID\":\"0679f3c5f7a6\",\"MemPerc\":\"18.51%\",\"MemUsage\":\"35.54MiB / 192MiB\",\"Name\":\"thesis-log-anomaly-llm-service-1\",\"NetIO\":\"2.72kB / 734B\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"3.37GB / 108MB\",\"CPUPerc\":\"0.11%\",\"Container\":\"3bb4fdd404853beca9ecec52f000adc56d2fc555cee4308eccec19b84cb7de5f\",\"ID\":\"3bb4fdd40485\",\"MemPerc\":\"64.50%\",\"MemUsage\":\"103.2MiB / 160MiB\",\"Name\":\"thesis-log-anomaly-filebeat-1\",\"NetIO\":\"1.56MB / 1.83MB\",\"PIDs\":\"16\"}\n{\"BlockIO\":\"290MB / 54.7MB\",\"CPUPerc\":\"12.05%\",\"Container\":\"0a3625a55e817c3a1bed3175b1bb3b2c20890c06bb006b4cefa8c9c94765b26a\",\"ID\":\"0a3625a55e81\",\"MemPerc\":\"81.00%\",\"MemUsage\":\"518.4MiB / 640MiB\",\"Name\":\"thesis-log-anomaly-n8n-1\",\"NetIO\":\"103kB / 78.7kB\",\"PIDs\":\"34\"}\n{\"BlockIO\":\"49.2kB / 0B\",\"CPUPerc\":\"0.41%\",\"Container\":\"426b728a1c470a64c591981440df6039cbb76b081d07d10aeab79178d2fecb9f\",\"ID\":\"426b728a1c47\",\"MemPerc\":\"19.33%\",\"MemUsage\":\"37.11MiB / 192MiB\",\"Name\":\"thesis-log-anomaly-context-service-1\",\"NetIO\":\"539kB / 765kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"188kB / 152kB\",\"CPUPerc\":\"0.15%\",\"Container\":\"b3c5d9da13c59f138e4ed51a5db490dcdbbf3052ad6bed69a99a4f3a94dd09b5\",\"ID\":\"b3c5d9da13c5\",\"MemPerc\":\"0.48%\",\"MemUsage\":\"46.68MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-user-service-1\",\"NetIO\":\"176kB / 135kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"210MB / 191MB\",\"CPUPerc\":\"1.25%\",\"Container\":\"7e1d82bb97fe8a9cebfdeec0fa53eb156574610b4ccee887a569f12f79c0e028\",\"ID\":\"7e1d82bb97fe\",\"MemPerc\":\"93.15%\",\"MemUsage\":\"1.048GiB / 1.125GiB\",\"Name\":\"thesis-log-anomaly-elasticsearch-1\",\"NetIO\":\"125MB / 47.1MB\",\"PIDs\":\"184\"}\n{\"BlockIO\":\"31.1MB / 737kB\",\"CPUPerc\":\"0.00%\",\"Container\":\"e86f1545be843965e151fc16cc5adb022a26f57ed7f8c6e35c4592c123b1614b\",\"ID\":\"e86f1545be84\",\"MemPerc\":\"0.41%\",\"MemUsage\":\"39.66MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-product-db-1\",\"NetIO\":\"97.8kB / 86.7kB\",\"PIDs\":\"6\"}\n{\"BlockIO\":\"2.4MB / 786kB\",\"CPUPerc\":\"0.00%\",\"Container\":\"b1c65ca0cf42e9115ba498099c4ac10ef529877480ae9a77cbfdcad82b595d47\",\"ID\":\"b1c65ca0cf42\",\"MemPerc\":\"0.22%\",\"MemUsage\":\"21.08MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-user-db-1\",\"NetIO\":\"110kB / 106kB\",\"PIDs\":\"6\"}\n{\"BlockIO\":\"1.46MB / 549kB\",\"CPUPerc\":\"0.00%\",\"Container\":\"bacd16c15d5b618b01067aedfe8cfcaa357a83ecdc402051aeb81c7d8b24de87\",\"ID\":\"bacd16c15d5b\",\"MemPerc\":\"0.21%\",\"MemUsage\":\"20.23MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-order-db-1\",\"NetIO\":\"75.9kB / 61.4kB\",\"PIDs\":\"6\"}\n"
+    },
+    {
+      "at": "2026-11-29T11:17:34.706735+00:00",
+      "docker_stats": "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.19%\",\"Container\":\"84cefd76b25ead32fe19c658a3312a03b25bcddab1cf86cc8cd5345076c4429d\",\"ID\":\"84cefd76b25e\",\"MemPerc\":\"0.47%\",\"MemUsage\":\"46.31MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-order-service-1\",\"NetIO\":\"4.73kB / 3.26kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.30%\",\"Container\":\"bf0c262290932fbca0d0bc34f035c4b5bf53ee6793b7668cd1b771771944734f\",\"ID\":\"bf0c26229093\",\"MemPerc\":\"0.47%\",\"MemUsage\":\"46.34MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-product-service-1\",\"NetIO\":\"5kB / 3.43kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 1.45MB\",\"CPUPerc\":\"0.49%\",\"Container\":\"3a0cc8e6d803f4ae67d3f72a11cec573a4de33e0510436914ea33d7a52913e0b\",\"ID\":\"3a0cc8e6d803\",\"MemPerc\":\"0.41%\",\"MemUsage\":\"39.84MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-incident-management-1\",\"NetIO\":\"16.1kB / 20.9kB\",\"PIDs\":\"3\"}\n{\"BlockIO\":\"0B / 336kB\",\"CPUPerc\":\"0.20%\",\"Container\":\"75fb9fe32ca84b39208222157bdc1bdecb885354b3927eb5a327227cf36c9e2a\",\"ID\":\"75fb9fe32ca8\",\"MemPerc\":\"25.77%\",\"MemUsage\":\"65.97MiB / 256MiB\",\"Name\":\"thesis-log-anomaly-gemini-analysis-1\",\"NetIO\":\"26.3kB / 28.6kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 6.68MB\",\"CPUPerc\":\"0.99%\",\"Container\":\"2365b9773519bdad585f8d8c8e3fea40f43e56ca9f5aa978480e44172d367b3c\",\"ID\":\"2365b9773519\",\"MemPerc\":\"0.31%\",\"MemUsage\":\"30.52MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-workflow-dispatcher-1\",\"NetIO\":\"6.99kB / 8.74kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 8.01MB\",\"CPUPerc\":\"1.87%\",\"Container\":\"94a6743bea9dee2f36a3f114cc94af9da63f0e8ab1cee7badc0da04377e56f92\",\"ID\":\"94a6743bea9d\",\"MemPerc\":\"0.31%\",\"MemUsage\":\"30MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-context-integration-1\",\"NetIO\":\"177kB / 222kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"32.8kB / 20.3MB\",\"CPUPerc\":\"3.02%\",\"Container\":\"1e19dca7cdf67ee60c6a232375fe0b18169eb7391eb1463b8bddf96d3f6d92d9\",\"ID\":\"1e19dca7cdf6\",\"MemPerc\":\"0.31%\",\"MemUsage\":\"30.52MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-monitoring-worker-1\",\"NetIO\":\"612kB / 518kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"1.00%\",\"Container\":\"9cd66fcf284515a0afeafbeae2c94b7c55292cf41b523f9410c9c57aaf433205\",\"ID\":\"9cd66fcf2845\",\"MemPerc\":\"19.57%\",\"MemUsage\":\"37.58MiB / 192MiB\",\"Name\":\"thesis-log-anomaly-detection-service-1\",\"NetIO\":\"150kB / 268kB\",\"PIDs\":\"3\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.18%\",\"Container\":\"79bb5b7fccc40653f5ff4ca00f8bf12f12eb586861448ac0ea7a62161aca85e3\",\"ID\":\"79bb5b7fccc4\",\"MemPerc\":\"28.12%\",\"MemUsage\":\"36MiB / 128MiB\",\"Name\":\"thesis-log-anomaly-incident-adapter-1\",\"NetIO\":\"59.2kB / 224kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"3.67%\",\"Container\":\"0679f3c5f7a6e1378b73507a2f52ca272e546b69498a826c388f02be728071a9\",\"ID\":\"0679f3c5f7a6\",\"MemPerc\":\"18.51%\",\"MemUsage\":\"35.54MiB / 192MiB\",\"Name\":\"thesis-log-anomaly-llm-service-1\",\"NetIO\":\"2.72kB / 734B\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"3.38GB / 109MB\",\"CPUPerc\":\"0.41%\",\"Container\":\"3bb4fdd404853beca9ecec52f000adc56d2fc555cee4308eccec19b84cb7de5f\",\"ID\":\"3bb4fdd40485\",\"MemPerc\":\"63.28%\",\"MemUsage\":\"101.2MiB / 160MiB\",\"Name\":\"thesis-log-anomaly-filebeat-1\",\"NetIO\":\"1.57MB / 1.85MB\",\"PIDs\":\"16\"}\n{\"BlockIO\":\"290MB / 54.9MB\",\"CPUPerc\":\"3.17%\",\"Container\":\"0a3625a55e817c3a1bed3175b1bb3b2c20890c06bb006b4cefa8c9c94765b26a\",\"ID\":\"0a3625a55e81\",\"MemPerc\":\"80.31%\",\"MemUsage\":\"514MiB / 640MiB\",\"Name\":\"thesis-log-anomaly-n8n-1\",\"NetIO\":\"111kB / 85.1kB\",\"PIDs\":\"34\"}\n{\"BlockIO\":\"49.2kB / 0B\",\"CPUPerc\":\"0.94%\",\"Container\":\"426b728a1c470a64c591981440df6039cbb76b081d07d10aeab79178d2fecb9f\",\"ID\":\"426b728a1c47\",\"MemPerc\":\"19.33%\",\"MemUsage\":\"37.11MiB / 192MiB\",\"Name\":\"thesis-log-anomaly-context-service-1\",\"NetIO\":\"611kB / 856kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"188kB / 168kB\",\"CPUPerc\":\"0.34%\",\"Container\":\"b3c5d9da13c59f138e4ed51a5db490dcdbbf3052ad6bed69a99a4f3a94dd09b5\",\"ID\":\"b3c5d9da13c5\",\"MemPerc\":\"0.48%\",\"MemUsage\":\"46.69MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-user-service-1\",\"NetIO\":\"193kB / 148kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"210MB / 191MB\",\"CPUPerc\":\"6.45%\",\"Container\":\"7e1d82bb97fe8a9cebfdeec0fa53eb156574610b4ccee887a569f12f79c0e028\",\"ID\":\"7e1d82bb97fe\",\"MemPerc\":\"93.51%\",\"MemUsage\":\"1.052GiB / 1.125GiB\",\"Name\":\"thesis-log-anomaly-elasticsearch-1\",\"NetIO\":\"125MB / 47.3MB\",\"PIDs\":\"190\"}\n{\"BlockIO\":\"31.1MB / 754kB\",\"CPUPerc\":\"0.00%\",\"Container\":\"e86f1545be843965e151fc16cc5adb022a26f57ed7f8c6e35c4592c123b1614b\",\"ID\":\"e86f1545be84\",\"MemPerc\":\"0.41%\",\"MemUsage\":\"39.67MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-product-db-1\",\"NetIO\":\"108kB / 95.4kB\",\"PIDs\":\"6\"}\n{\"BlockIO\":\"2.4MB / 803kB\",\"CPUPerc\":\"0.00%\",\"Container\":\"b1c65ca0cf42e9115ba498099c4ac10ef529877480ae9a77cbfdcad82b595d47\",\"ID\":\"b1c65ca0cf42\",\"MemPerc\":\"0.22%\",\"MemUsage\":\"21.07MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-user-db-1\",\"NetIO\":\"121kB / 116kB\",\"PIDs\":\"6\"}\n{\"BlockIO\":\"1.46MB / 549kB\",\"CPUPerc\":\"0.00%\",\"Container\":\"bacd16c15d5b618b01067aedfe8cfcaa357a83ecdc402051aeb81c7d8b24de87\",\"ID\":\"bacd16c15d5b\",\"MemPerc\":\"0.21%\",\"MemUsage\":\"20.23MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-order-db-1\",\"NetIO\":\"83.2kB / 67.2kB\",\"PIDs\":\"6\"}\n"
+    },
+    {
+      "at": "2026-11-29T11:18:21.628306+00:00",
+      "docker_stats": "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.25%\",\"Container\":\"0ebc00ee75048d1d5edd8ae284b7730d2402c1a5cb665092025a949dc14074a7\",\"ID\":\"0ebc00ee7504\",\"MemPerc\":\"0.47%\",\"MemUsage\":\"46.3MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-order-service-1\",\"NetIO\":\"4.89kB / 3.38kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.24%\",\"Container\":\"abcfc1f13f198debbb29f000575db82b4f57623838b9a7eb6d08429e55c3c0af\",\"ID\":\"abcfc1f13f19\",\"MemPerc\":\"0.47%\",\"MemUsage\":\"46.32MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-product-service-1\",\"NetIO\":\"6.78kB / 5.01kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 2.44MB\",\"CPUPerc\":\"0.29%\",\"Container\":\"3a0cc8e6d803f4ae67d3f72a11cec573a4de33e0510436914ea33d7a52913e0b\",\"ID\":\"3a0cc8e6d803\",\"MemPerc\":\"0.41%\",\"MemUsage\":\"39.91MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-incident-management-1\",\"NetIO\":\"20.1kB / 30.3kB\",\"PIDs\":\"3\"}\n{\"BlockIO\":\"0B / 463kB\",\"CPUPerc\":\"0.19%\",\"Container\":\"75fb9fe32ca84b39208222157bdc1bdecb885354b3927eb5a327227cf36c9e2a\",\"ID\":\"75fb9fe32ca8\",\"MemPerc\":\"25.83%\",\"MemUsage\":\"66.11MiB / 256MiB\",\"Name\":\"thesis-log-anomaly-gemini-analysis-1\",\"NetIO\":\"39.7kB / 43.5kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 7.39MB\",\"CPUPerc\":\"0.46%\",\"Container\":\"2365b9773519bdad585f8d8c8e3fea40f43e56ca9f5aa978480e44172d367b3c\",\"ID\":\"2365b9773519\",\"MemPerc\":\"0.31%\",\"MemUsage\":\"30.43MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-workflow-dispatcher-1\",\"NetIO\":\"9.66kB / 13.4kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 9.78MB\",\"CPUPerc\":\"0.82%\",\"Container\":\"94a6743bea9dee2f36a3f114cc94af9da63f0e8ab1cee7badc0da04377e56f92\",\"ID\":\"94a6743bea9d\",\"MemPerc\":\"0.31%\",\"MemUsage\":\"30.04MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-context-integration-1\",\"NetIO\":\"202kB / 250kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"32.8kB / 25.3MB\",\"CPUPerc\":\"2.06%\",\"Container\":\"1e19dca7cdf67ee60c6a232375fe0b18169eb7391eb1463b8bddf96d3f6d92d9\",\"ID\":\"1e19dca7cdf6\",\"MemPerc\":\"0.32%\",\"MemUsage\":\"30.91MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-monitoring-worker-1\",\"NetIO\":\"846kB / 589kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.59%\",\"Container\":\"9cd66fcf284515a0afeafbeae2c94b7c55292cf41b523f9410c9c57aaf433205\",\"ID\":\"9cd66fcf2845\",\"MemPerc\":\"19.58%\",\"MemUsage\":\"37.59MiB / 192MiB\",\"Name\":\"thesis-log-anomaly-detection-service-1\",\"NetIO\":\"198kB / 356kB\",\"PIDs\":\"3\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.16%\",\"Container\":\"79bb5b7fccc40653f5ff4ca00f8bf12f12eb586861448ac0ea7a62161aca85e3\",\"ID\":\"79bb5b7fccc4\",\"MemPerc\":\"28.13%\",\"MemUsage\":\"36MiB / 128MiB\",\"Name\":\"thesis-log-anomaly-incident-adapter-1\",\"NetIO\":\"60.1kB / 232kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.21%\",\"Container\":\"0679f3c5f7a6e1378b73507a2f52ca272e546b69498a826c388f02be728071a9\",\"ID\":\"0679f3c5f7a6\",\"MemPerc\":\"18.51%\",\"MemUsage\":\"35.54MiB / 192MiB\",\"Name\":\"thesis-log-anomaly-llm-service-1\",\"NetIO\":\"2.72kB / 734B\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"3.39GB / 109MB\",\"CPUPerc\":\"0.07%\",\"Container\":\"3bb4fdd404853beca9ecec52f000adc56d2fc555cee4308eccec19b84cb7de5f\",\"ID\":\"3bb4fdd40485\",\"MemPerc\":\"62.53%\",\"MemUsage\":\"100.1MiB / 160MiB\",\"Name\":\"thesis-log-anomaly-filebeat-1\",\"NetIO\":\"1.58MB / 1.86MB\",\"PIDs\":\"16\"}\n{\"BlockIO\":\"290MB / 55MB\",\"CPUPerc\":\"0.60%\",\"Container\":\"0a3625a55e817c3a1bed3175b1bb3b2c20890c06bb006b4cefa8c9c94765b26a\",\"ID\":\"0a3625a55e81\",\"MemPerc\":\"80.81%\",\"MemUsage\":\"517.2MiB / 640MiB\",\"Name\":\"thesis-log-anomaly-n8n-1\",\"NetIO\":\"121kB / 92.4kB\",\"PIDs\":\"34\"}\n{\"BlockIO\":\"49.2kB / 0B\",\"CPUPerc\":\"0.41%\",\"Container\":\"426b728a1c470a64c591981440df6039cbb76b081d07d10aeab79178d2fecb9f\",\"ID\":\"426b728a1c47\",\"MemPerc\":\"19.33%\",\"MemUsage\":\"37.11MiB / 192MiB\",\"Name\":\"thesis-log-anomaly-context-service-1\",\"NetIO\":\"675kB / 939kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"188kB / 188kB\",\"CPUPerc\":\"0.23%\",\"Container\":\"b3c5d9da13c59f138e4ed51a5db490dcdbbf3052ad6bed69a99a4f3a94dd09b5\",\"ID\":\"b3c5d9da13c5\",\"MemPerc\":\"0.48%\",\"MemUsage\":\"46.69MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-user-service-1\",\"NetIO\":\"212kB / 163kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"210MB / 192MB\",\"CPUPerc\":\"3.36%\",\"Container\":\"7e1d82bb97fe8a9cebfdeec0fa53eb156574610b4ccee887a569f12f79c0e028\",\"ID\":\"7e1d82bb97fe\",\"MemPerc\":\"93.15%\",\"MemUsage\":\"1.048GiB / 1.125GiB\",\"Name\":\"thesis-log-anomaly-elasticsearch-1\",\"NetIO\":\"126MB / 47.6MB\",\"PIDs\":\"184\"}\n{\"BlockIO\":\"31.1MB / 823kB\",\"CPUPerc\":\"0.70%\",\"Container\":\"e86f1545be843965e151fc16cc5adb022a26f57ed7f8c6e35c4592c123b1614b\",\"ID\":\"e86f1545be84\",\"MemPerc\":\"0.44%\",\"MemUsage\":\"42.93MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-product-db-1\",\"NetIO\":\"118kB / 106kB\",\"PIDs\":\"12\"}\n{\"BlockIO\":\"2.4MB / 881kB\",\"CPUPerc\":\"3.42%\",\"Container\":\"b1c65ca0cf42e9115ba498099c4ac10ef529877480ae9a77cbfdcad82b595d47\",\"ID\":\"b1c65ca0cf42\",\"MemPerc\":\"0.22%\",\"MemUsage\":\"21.07MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-user-db-1\",\"NetIO\":\"132kB / 127kB\",\"PIDs\":\"6\"}\n{\"BlockIO\":\"1.46MB / 602kB\",\"CPUPerc\":\"0.00%\",\"Container\":\"bacd16c15d5b618b01067aedfe8cfcaa357a83ecdc402051aeb81c7d8b24de87\",\"ID\":\"bacd16c15d5b\",\"MemPerc\":\"0.21%\",\"MemUsage\":\"20.23MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-order-db-1\",\"NetIO\":\"90.3kB / 73.1kB\",\"PIDs\":\"6\"}\n"
+    },
+    {
+      "at": "2026-11-29T11:19:20.885726+00:00",
+      "docker_stats": "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.20%\",\"Container\":\"78aa15787d7b3127b52077f2b28ce22d77b20d318995cc9910d7debc053be6e9\",\"ID\":\"78aa15787d7b\",\"MemPerc\":\"0.47%\",\"MemUsage\":\"46.31MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-order-service-1\",\"NetIO\":\"4.73kB / 3.26kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.15%\",\"Container\":\"8fffac4499153ad69be350f7a9bb1313b30fabafaee8fe19c1d6583cf89c140e\",\"ID\":\"8fffac449915\",\"MemPerc\":\"0.47%\",\"MemUsage\":\"46.32MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-product-service-1\",\"NetIO\":\"5.14kB / 3.49kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 3.81MB\",\"CPUPerc\":\"0.54%\",\"Container\":\"3a0cc8e6d803f4ae67d3f72a11cec573a4de33e0510436914ea33d7a52913e0b\",\"ID\":\"3a0cc8e6d803\",\"MemPerc\":\"0.41%\",\"MemUsage\":\"39.97MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-incident-management-1\",\"NetIO\":\"27.4kB / 55.9kB\",\"PIDs\":\"3\"}\n{\"BlockIO\":\"0B / 594kB\",\"CPUPerc\":\"0.18%\",\"Container\":\"75fb9fe32ca84b39208222157bdc1bdecb885354b3927eb5a327227cf36c9e2a\",\"ID\":\"75fb9fe32ca8\",\"MemPerc\":\"25.86%\",\"MemUsage\":\"66.21MiB / 256MiB\",\"Name\":\"thesis-log-anomaly-gemini-analysis-1\",\"NetIO\":\"52.2kB / 57.9kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 7.98MB\",\"CPUPerc\":\"0.34%\",\"Container\":\"2365b9773519bdad585f8d8c8e3fea40f43e56ca9f5aa978480e44172d367b3c\",\"ID\":\"2365b9773519\",\"MemPerc\":\"0.31%\",\"MemUsage\":\"30.49MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-workflow-dispatcher-1\",\"NetIO\":\"12.3kB / 18.2kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 11.5MB\",\"CPUPerc\":\"1.00%\",\"Container\":\"94a6743bea9dee2f36a3f114cc94af9da63f0e8ab1cee7badc0da04377e56f92\",\"ID\":\"94a6743bea9d\",\"MemPerc\":\"0.31%\",\"MemUsage\":\"30.3MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-context-integration-1\",\"NetIO\":\"231kB / 284kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"32.8kB / 31.6MB\",\"CPUPerc\":\"1.55%\",\"Container\":\"1e19dca7cdf67ee60c6a232375fe0b18169eb7391eb1463b8bddf96d3f6d92d9\",\"ID\":\"1e19dca7cdf6\",\"MemPerc\":\"0.32%\",\"MemUsage\":\"31.09MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-monitoring-worker-1\",\"NetIO\":\"1.21MB / 680kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.18%\",\"Container\":\"9cd66fcf284515a0afeafbeae2c94b7c55292cf41b523f9410c9c57aaf433205\",\"ID\":\"9cd66fcf2845\",\"MemPerc\":\"19.58%\",\"MemUsage\":\"37.59MiB / 192MiB\",\"Name\":\"thesis-log-anomaly-detection-service-1\",\"NetIO\":\"260kB / 469kB\",\"PIDs\":\"3\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.23%\",\"Container\":\"79bb5b7fccc40653f5ff4ca00f8bf12f12eb586861448ac0ea7a62161aca85e3\",\"ID\":\"79bb5b7fccc4\",\"MemPerc\":\"28.13%\",\"MemUsage\":\"36.01MiB / 128MiB\",\"Name\":\"thesis-log-anomaly-incident-adapter-1\",\"NetIO\":\"60.8kB / 239kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.24%\",\"Container\":\"0679f3c5f7a6e1378b73507a2f52ca272e546b69498a826c388f02be728071a9\",\"ID\":\"0679f3c5f7a6\",\"MemPerc\":\"18.51%\",\"MemUsage\":\"35.54MiB / 192MiB\",\"Name\":\"thesis-log-anomaly-llm-service-1\",\"NetIO\":\"2.72kB / 734B\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"3.41GB / 109MB\",\"CPUPerc\":\"0.13%\",\"Container\":\"3bb4fdd404853beca9ecec52f000adc56d2fc555cee4308eccec19b84cb7de5f\",\"ID\":\"3bb4fdd40485\",\"MemPerc\":\"63.01%\",\"MemUsage\":\"100.8MiB / 160MiB\",\"Name\":\"thesis-log-anomaly-filebeat-1\",\"NetIO\":\"1.58MB / 1.88MB\",\"PIDs\":\"16\"}\n{\"BlockIO\":\"290MB / 55.2MB\",\"CPUPerc\":\"0.21%\",\"Container\":\"0a3625a55e817c3a1bed3175b1bb3b2c20890c06bb006b4cefa8c9c94765b26a\",\"ID\":\"0a3625a55e81\",\"MemPerc\":\"80.67%\",\"MemUsage\":\"516.3MiB / 640MiB\",\"Name\":\"thesis-log-anomaly-n8n-1\",\"NetIO\":\"130kB / 99.6kB\",\"PIDs\":\"34\"}\n{\"BlockIO\":\"49.2kB / 0B\",\"CPUPerc\":\"5.53%\",\"Container\":\"426b728a1c470a64c591981440df6039cbb76b081d07d10aeab79178d2fecb9f\",\"ID\":\"426b728a1c47\",\"MemPerc\":\"21.22%\",\"MemUsage\":\"40.75MiB / 192MiB\",\"Name\":\"thesis-log-anomaly-context-service-1\",\"NetIO\":\"755kB / 1.04MB\",\"PIDs\":\"8\"}\n{\"BlockIO\":\"188kB / 205kB\",\"CPUPerc\":\"0.19%\",\"Container\":\"b3c5d9da13c59f138e4ed51a5db490dcdbbf3052ad6bed69a99a4f3a94dd09b5\",\"ID\":\"b3c5d9da13c5\",\"MemPerc\":\"0.48%\",\"MemUsage\":\"46.69MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-user-service-1\",\"NetIO\":\"231kB / 177kB\",\"PIDs\":\"2\"}\n{\"BlockIO\":\"210MB / 192MB\",\"CPUPerc\":\"2.64%\",\"Container\":\"7e1d82bb97fe8a9cebfdeec0fa53eb156574610b4ccee887a569f12f79c0e028\",\"ID\":\"7e1d82bb97fe\",\"MemPerc\":\"93.09%\",\"MemUsage\":\"1.047GiB / 1.125GiB\",\"Name\":\"thesis-log-anomaly-elasticsearch-1\",\"NetIO\":\"126MB / 48.1MB\",\"PIDs\":\"185\"}\n{\"BlockIO\":\"31.1MB / 848kB\",\"CPUPerc\":\"5.10%\",\"Container\":\"e86f1545be843965e151fc16cc5adb022a26f57ed7f8c6e35c4592c123b1614b\",\"ID\":\"e86f1545be84\",\"MemPerc\":\"0.41%\",\"MemUsage\":\"39.67MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-product-db-1\",\"NetIO\":\"127kB / 113kB\",\"PIDs\":\"6\"}\n{\"BlockIO\":\"2.4MB / 897kB\",\"CPUPerc\":\"0.00%\",\"Container\":\"b1c65ca0cf42e9115ba498099c4ac10ef529877480ae9a77cbfdcad82b595d47\",\"ID\":\"b1c65ca0cf42\",\"MemPerc\":\"0.22%\",\"MemUsage\":\"21.07MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-user-db-1\",\"NetIO\":\"144kB / 138kB\",\"PIDs\":\"6\"}\n{\"BlockIO\":\"1.46MB / 602kB\",\"CPUPerc\":\"0.00%\",\"Container\":\"bacd16c15d5b618b01067aedfe8cfcaa357a83ecdc402051aeb81c7d8b24de87\",\"ID\":\"bacd16c15d5b\",\"MemPerc\":\"0.21%\",\"MemUsage\":\"20.23MiB / 9.552GiB\",\"Name\":\"thesis-log-anomaly-order-db-1\",\"NetIO\":\"97.6kB / 78.9kB\",\"PIDs\":\"6\"}\n"
+    }
+  ],
+  "mechanisms": {
+    "unauthorized_webhook_status": 401,
+    "webhook_replay": {
+      "status": 200,
+      "same_result": true,
+      "generation_count_before": 4,
+      "generation_count_after": 4
+    },
+    "restart": {
+      "generation_count_before": 4,
+      "generation_count_after": 4,
+      "jobs": [
+        {
+          "trace_id": "bada24b62c6e43c4e5daa113dd75523f",
+          "trace_version": 4,
+          "state": "COMPLETED"
+        },
+        {
+          "trace_id": "b09eb492a8b1d9214c03127a9520f470",
+          "trace_version": 4,
+          "state": "COMPLETED"
+        },
+        {
+          "trace_id": "2b61f889004b6c676d31fee094b21d56",
+          "trace_version": 5,
+          "state": "COMPLETED"
+        },
+        {
+          "trace_id": "d73b09860c8e8cbbc8ba259123492d84",
+          "trace_version": 5,
+          "state": "COMPLETED"
+        }
+      ]
+    }
+  },
+  "capabilities": {
+    "rule_based_available": true,
+    "auto_available": true,
+    "mecolog_available": false,
+    "mecolog_block_reason": "DOMAIN_NOT_VALIDATED",
+    "model_readiness": {
+      "checkpoint_available": null,
+      "runtime_available": false,
+      "configuration_compatible": null,
+      "input_compatible": null,
+      "domain_validated": false,
+      "approved_runtime_available": false
+    },
+    "supported_modes": [
+      "AUTO",
+      "RULE_BASED",
+      "MECOLOG_ONLY"
+    ],
+    "rule_version": "1.0.0",
+    "router_version": "1.0.0"
+  },
+  "generation_attempts": [
+    {
+      "job_id": "187fc2093b64eb29d15c4c1f8f141b6af9a693af47155f4568fc09d0e0b7a692",
+      "run_id": "pipeline-live-001",
+      "started_at": "2026-11-29T11:16:33.740895+00:00"
+    },
+    {
+      "job_id": "95744e6c6e01b73c66dd5f3789c956578b5d5286b28c3df892325131fd49a306",
+      "run_id": "pipeline-live-001",
+      "started_at": "2026-11-29T11:17:26.828561+00:00"
+    },
+    {
+      "job_id": "788449de34003028d99775cef77e4332fb2fb82f69843aee77f50321c7b836b6",
+      "run_id": "pipeline-live-001",
+      "started_at": "2026-11-29T11:18:14.112739+00:00"
+    },
+    {
+      "job_id": "df66cfc42e9d4822ceea1453c69ea7f0d9bf50416b602851e9da01821a9979e9",
+      "run_id": "pipeline-live-001",
+      "started_at": "2026-11-29T11:18:51.941234+00:00"
+    }
+  ],
+  "completed_at": "2026-11-29T11:19:49.937483+00:00"
+}

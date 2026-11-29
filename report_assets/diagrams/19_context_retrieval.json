@@ -1,0 +1,88 @@
+{
+  "title": "Context Retrieval và Context Package",
+  "chapter": 6,
+  "nodes": [
+    {
+      "id": "trace",
+      "text": "Detection event: trace_id + version + evidence IDs",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "search",
+      "text": "Context API: term trace_id; PIT + search_after",
+      "x": 50.0,
+      "y": 279,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "project",
+      "text": "Allowlist → dedup → timeline → dependency evidence",
+      "x": 50.0,
+      "y": 433,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "reconcile",
+      "text": "Context Integration: đối chiếu evidence Detection với Context",
+      "x": 50.0,
+      "y": 587,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "package",
+      "text": "Canonical JSON + SHA-256 + binding namespace/version",
+      "x": 50.0,
+      "y": 741,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "gate",
+      "text": "READY_FOR_ANALYSIS / NEEDS_MORE_EVIDENCE / NEEDS_REVIEW",
+      "x": 50.0,
+      "y": 895,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    }
+  ],
+  "edges": [
+    [
+      "trace",
+      "search"
+    ],
+    [
+      "search",
+      "project"
+    ],
+    [
+      "project",
+      "reconcile"
+    ],
+    [
+      "reconcile",
+      "package"
+    ],
+    [
+      "package",
+      "gate"
+    ]
+  ],
+  "note": "Giới hạn Context tối đa 512 raw documents; COMPLETE cần proof tin cậy, không suy từ quiet period.",
+  "sources": [
+    "thesis-log-anomaly/app/context_store.py",
+    "thesis-log-anomaly/app/incident_context.py",
+    "thesis-log-anomaly/app/context_integration_models.py"
+  ]
+}

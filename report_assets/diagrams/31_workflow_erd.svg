@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170mm" height="133.45mm" viewBox="0 0 1000 785">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="45" font-family="Arial, sans-serif" font-size="25" fill="#172B3A" text-anchor="start" font-weight="bold">D31  |  ERD Workflow và ngân sách generation</text>
+<rect x="40" y="100" width="450" height="250" rx="7" fill="#EAF1F7" stroke="#24577B" stroke-width="1.7"/>
+<text x="58" y="134" font-family="Arial, sans-serif" font-size="21" fill="#172B3A" text-anchor="start" font-weight="bold">workflow_jobs</text>
+<line x1="40" y1="150" x2="490" y2="150" stroke="#24577B" stroke-width="1.7"/>
+<text x="58" y="180" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">PK package_id; UNIQUE job_id</text>
+<text x="58" y="207" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">trace_id, trace_version, state</text>
+<text x="58" y="234" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">claim_token, execution_token</text>
+<text x="58" y="261" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">execution_id, timestamps</text>
+<rect x="530" y="100" width="450" height="250" rx="7" fill="#E5F3EF" stroke="#16847C" stroke-width="1.7"/>
+<text x="548" y="134" font-family="Arial, sans-serif" font-size="21" fill="#172B3A" text-anchor="start" font-weight="bold">workflow_attempts</text>
+<line x1="530" y1="150" x2="980" y2="150" stroke="#16847C" stroke-width="1.7"/>
+<text x="548" y="180" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">PK id</text>
+<text x="548" y="207" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">FK package_id → workflow_jobs</text>
+<text x="548" y="234" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">phase, code, latency_ms</text>
+<rect x="40" y="385" width="450" height="250" rx="7" fill="#FCF2DC" stroke="#B57B28" stroke-width="1.7"/>
+<text x="58" y="419" font-family="Arial, sans-serif" font-size="21" fill="#172B3A" text-anchor="start" font-weight="bold">workflow_results</text>
+<line x1="40" y1="435" x2="490" y2="435" stroke="#B57B28" stroke-width="1.7"/>
+<text x="58" y="465" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">PK/FK job_id → workflow_jobs.job_id</text>
+<text x="58" y="492" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">UNIQUE package_id; detection_event_id</text>
+<text x="58" y="519" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">context_payload_sha256, response_sha256</text>
+<text x="58" y="546" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">evidence_event_ids, document</text>
+<rect x="530" y="385" width="450" height="250" rx="7" fill="#EAF1F7" stroke="#24577B" stroke-width="1.7"/>
+<text x="548" y="419" font-family="Arial, sans-serif" font-size="21" fill="#172B3A" text-anchor="start" font-weight="bold">gemini_generation_attempts</text>
+<line x1="530" y1="435" x2="980" y2="435" stroke="#24577B" stroke-width="1.7"/>
+<text x="548" y="465" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">PK job_id</text>
+<text x="548" y="492" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">run_id</text>
+<text x="548" y="519" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">started_at</text>
+<text x="548" y="546" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">Không khai báo FK trong SQL</text>
+<text x="40" y="730.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="start">PK: khóa chính; FK: khóa ngoại SQL. Quan hệ logic liên store không phải FK. Xem schema_complete.sql.</text>
+<line x1="490" y1="225.0" x2="527" y2="225.0" stroke="#24577B" stroke-width="2"/>
+<line x1="527" y1="225.0" x2="519.1017569429866" y2="229.31482984743784" stroke="#24577B" stroke-width="2"/>
+<line x1="527" y1="225.0" x2="519.1017569429866" y2="220.68517015256216" stroke="#24577B" stroke-width="2"/>
+<line x1="265.0" y1="350" x2="265.0" y2="382" stroke="#24577B" stroke-width="2"/>
+<line x1="265.0" y1="382" x2="260.6851701525622" y2="374.10175694298664" stroke="#24577B" stroke-width="2"/>
+<line x1="265.0" y1="382" x2="269.3148298474378" y2="374.10175694298664" stroke="#24577B" stroke-width="2"/>
+</svg>

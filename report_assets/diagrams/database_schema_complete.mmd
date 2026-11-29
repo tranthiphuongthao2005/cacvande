@@ -1,0 +1,292 @@
+erDiagram
+  monitoring_context_settings {
+    INTEGER id PK
+    TEXT namespace
+    TEXT version
+  }
+  monitoring_context_jobs {
+    TEXT event_id PK
+    TEXT trace_id
+    INTEGER trace_version
+    TEXT document
+    TEXT state
+    INTEGER attempts
+    REAL next_at
+    TEXT token
+    REAL lease_until
+    TEXT last_error
+    REAL updated_at
+    trace_version UNIQUE(trace_id,
+  }
+  monitoring_context_packages {
+    TEXT package_id PK
+    TEXT event_id FK
+    TEXT trace_id
+    INTEGER trace_version
+    TEXT document
+  }
+  monitoring_context_attempts {
+    INTEGER id PK
+    TEXT event_id FK
+    REAL attempted_at
+    INTEGER attempt
+    TEXT code
+    REAL retrieval_ms
+    REAL processing_ms
+  }
+  monitoring_context_status {
+    INTEGER id PK
+    TEXT state
+    REAL heartbeat
+    REAL last_success
+    TEXT error_code
+  }
+  monitoring_context_counters {
+    TEXT name PK
+    INTEGER value
+  }
+  monitoring_gemini_generation_attempts {
+    TEXT job_id PK
+    TEXT run_id
+    TEXT started_at
+  }
+  monitoring_incident_outbox_source {
+    INTEGER id PK
+    TEXT source_id
+  }
+  monitoring_incident_outbox {
+    INTEGER id PK
+    TEXT namespace
+    TEXT trace_id
+    INTEGER trace_version
+    TEXT detection_event_id
+    TEXT phase
+    TEXT source_state
+    REAL occurred_at
+    TEXT detection
+    TEXT context_package
+    TEXT workflow
+    TEXT source_error
+    TEXT outcome
+    INTEGER attempts
+    REAL next_at
+    TEXT claim_token
+    REAL lease_until
+    TEXT error_code
+  }
+  incident_managed_incidents {
+    TEXT id PK
+    TEXT correlation
+    TEXT namespace
+    TEXT trace_id
+    INTEGER trace_version
+    INTEGER phase_rank
+    REAL created_at
+    REAL last_detected
+    TEXT document
+    text UNIQUE(namespace,trace_id)
+  }
+  incident_incident_revisions {
+    TEXT incident_id FK
+    TEXT kind
+    TEXT source_id
+    INTEGER trace_version
+    TEXT payload_sha256
+    TEXT document
+  }
+  incident_incident_timeline {
+    INTEGER id PK
+    TEXT incident_id FK
+    TEXT event_key
+    TEXT event
+    REAL occurred_at
+    TEXT source
+    INTEGER trace_version
+    text UNIQUE(incident_id,event_key)
+  }
+  incident_incident_status_history {
+    INTEGER id PK
+    TEXT incident_id FK
+    TEXT previous_status
+    TEXT new_status
+    TEXT actor_id
+    TEXT reason
+    REAL changed_at
+    INTEGER record_version
+  }
+  incident_incident_receipts {
+    TEXT source_id
+    INTEGER outbox_id
+    TEXT incident_id
+    TEXT outcome
+    REAL processed_at
+    REAL latency_ms
+  }
+  incident_incident_metrics {
+    TEXT name PK
+    INTEGER value
+  }
+  monitoring_checkpoint {
+    INTEGER id PK
+    TEXT source
+    TEXT fingerprint
+    TEXT worker_version
+    REAL floor
+    REAL cursor
+    TEXT tiebreaker
+    TEXT last_event
+    REAL last_poll
+    REAL updated_at
+  }
+  monitoring_traces {
+    TEXT trace_id PK
+    REAL first_seen
+    REAL last_seen
+    REAL window_start
+    INTEGER version
+    TEXT status
+    INTEGER attempts
+    REAL next_at
+    TEXT token
+    INTEGER claimed_version
+    REAL lease_until
+    REAL last_detection_at
+  }
+  monitoring_observed {
+    TEXT event_id PK
+    TEXT trace_id FK
+    TEXT payload
+    REAL event_time
+    INTEGER conflicted
+  }
+  monitoring_results {
+    TEXT idempotency_key PK
+    TEXT trace_id FK
+    INTEGER trace_version
+    REAL detected_at
+    TEXT document
+    trace_version UNIQUE(trace_id,
+  }
+  monitoring_failures {
+    INTEGER id PK
+    TEXT trace_id FK
+    INTEGER trace_version
+    REAL occurred_at
+    TEXT error_code
+    TEXT document
+  }
+  monitoring_metrics {
+    TEXT name PK
+    REAL value
+  }
+  monitoring_worker_status {
+    INTEGER id PK
+    TEXT state
+    REAL updated_at
+    TEXT error_code
+  }
+  producer_events {
+    TEXT run
+    TEXT trace
+    INTEGER sequence
+    TEXT event_id
+    TEXT emission_timestamp
+    INTEGER late
+    TEXT payload_hash
+    TEXT stderr
+    TEXT file
+    text UNIQUE(run,trace,event_id)
+  }
+  producer_seals {
+    TEXT run
+    TEXT trace
+    TEXT body
+  }
+  incident_incidents {
+    TEXT request_digest PK
+    TEXT signature
+    TEXT incident_id
+    REAL created
+    TEXT result
+    TEXT notification
+  }
+  incident_incident_views {
+    TEXT incident_id PK
+    INTEGER replay_count
+    TEXT last_replayed_at
+    TEXT context
+  }
+  users_records {
+    uuid id PK
+    jsonb payload
+    timestamptz created_at
+  }
+  products_records {
+    uuid id PK
+    jsonb payload
+    timestamptz created_at
+  }
+  orders_records {
+    uuid id PK
+    jsonb payload
+    timestamptz created_at
+  }
+  monitoring_workflow_jobs {
+    TEXT package_id PK
+    TEXT trace_id
+    INTEGER trace_version
+    TEXT job_id
+    TEXT signature
+    TEXT state
+    INTEGER attempts
+    REAL next_at
+    TEXT claim_token
+    REAL lease_until
+    TEXT execution_token
+    TEXT execution_id
+    TEXT error_code
+    REAL created_at
+    REAL dispatched_at
+    REAL analysis_started_at
+    REAL analysis_completed_at
+    REAL persisted_at
+    REAL accepted_at
+    INTEGER superseded
+  }
+  monitoring_workflow_attempts {
+    INTEGER id PK
+    TEXT package_id FK
+    REAL occurred_at
+    TEXT phase
+    TEXT code
+    REAL latency_ms
+  }
+  monitoring_workflow_results {
+    TEXT job_id PK
+    TEXT package_id
+    TEXT detection_event_id
+    TEXT trace_id
+    INTEGER trace_version
+    TEXT incident_correlation_key
+    TEXT context_payload_sha256
+    TEXT response_sha256
+    TEXT evidence_event_ids
+    TEXT validation_status
+    TEXT document
+    REAL persisted_at
+  }
+  monitoring_workflow_status {
+    INTEGER id PK
+    TEXT state
+    REAL heartbeat
+  }
+  monitoring_context_jobs ||--o{ monitoring_context_packages : "event_id FK"
+  monitoring_context_jobs ||--o{ monitoring_context_attempts : "event_id FK"
+  incident_managed_incidents ||--o{ incident_incident_revisions : "incident_id FK"
+  incident_managed_incidents ||--o{ incident_incident_timeline : "incident_id FK"
+  incident_managed_incidents ||--o{ incident_incident_status_history : "incident_id FK"
+  monitoring_traces ||--o{ monitoring_observed : "trace_id FK"
+  monitoring_traces ||--o{ monitoring_results : "trace_id FK"
+  monitoring_traces ||--o{ monitoring_failures : "trace_id FK"
+  monitoring_workflow_jobs ||--o{ monitoring_workflow_attempts : "package_id FK"
+  monitoring_workflow_jobs ||--o{ monitoring_workflow_results : "job_id FK"

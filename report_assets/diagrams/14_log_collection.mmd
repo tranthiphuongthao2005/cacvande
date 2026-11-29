@@ -1,0 +1,12 @@
+flowchart TB
+  request["HTTP request → W3C Trace Context"]
+  event["telemetry.py: event_id + UTC + service + span/request ID"]
+  files["Ứng dụng ghi JSONL file và stderr"]
+  beat["Filebeat filestream + ndjson + allowlist"]
+  pipeline["Ingest pipeline thesis-app-v1; event_id → document ID"]
+  es["Index thesis-logs-*; retention / mapping; Kibana"]
+  request --> event
+  event --> files
+  files --> beat
+  beat --> pipeline
+  pipeline --> es

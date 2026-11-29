@@ -1,0 +1,25 @@
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.1286\linewidth}>{\RaggedRight\arraybackslash}p{0.1286\linewidth}>{\RaggedRight\arraybackslash}p{0.1286\linewidth}>{\RaggedRight\arraybackslash}p{0.1286\linewidth}>{\RaggedRight\arraybackslash}p{0.1286\linewidth}>{\RaggedRight\arraybackslash}p{0.1286\linewidth}>{\RaggedRight\arraybackslash}p{0.1286\linewidth}}
+\caption{Kết quả End-to-End live local}\label{tab:end-to-end-results}\\
+\toprule
+Scenario & HTTP & Detection match & Incident /\allowbreak{} Valid report & RCA status & Order completion → report s & Nguồn \\
+\midrule
+\endfirsthead
+\toprule
+Scenario & HTTP & Detection match & Incident /\allowbreak{} Valid report & RCA status & Order completion → report s & Nguồn \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+normal & 201 & True & 0 /\allowbreak{} False & NOT\_\allowbreak{}CALLED\_\allowbreak{}NORMAL & N/\allowbreak{}A & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}pipeline\_\allowbreak{}evaluation\_\allowbreak{}001/\allowbreak{}summary.json \\
+processing & 500 & True & 1 /\allowbreak{} True & INSUFFICIENT\_\allowbreak{}EVIDENCE & 33.215 & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}pipeline\_\allowbreak{}evaluation\_\allowbreak{}001/\allowbreak{}summary.json \\
+database & 503 & True & 1 /\allowbreak{} True & ANALYZED & 36.651 & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}pipeline\_\allowbreak{}evaluation\_\allowbreak{}001/\allowbreak{}summary.json \\
+timeout & 504 & True & 1 /\allowbreak{} True & ANALYZED & 28.875 & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}pipeline\_\allowbreak{}evaluation\_\allowbreak{}001/\allowbreak{}summary.json \\
+cascade & 502 & True & 1 /\allowbreak{} True & ANALYZED & 45.492 & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}pipeline\_\allowbreak{}evaluation\_\allowbreak{}001/\allowbreak{}summary.json \\
+\end{longtable}
+\endgroup
+% Đợt riêng LOCAL_AUTOMATIC_PIPELINE_EVALUATION: Normal0generation;4fault4reports;service-reference match2/4 chưa chấm độc lập. Replay/restart giữ4 generation. Full Stage9.7 campaign NOT_TESTED_LIVE.
+% Sources: thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json; thesis-log-anomaly/experiments/pipeline_evaluation_001/results.json

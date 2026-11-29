@@ -111,3 +111,32 @@ def test_pending_claim_and_local_notification_cooldown(tmp_path):
     ledger.finish("second", second)
     assert ledger.read(identity)["notification_status"] == "LOCAL_STORED"
     assert ledger.read(second_id)["notification_status"] == "SUPPRESSED"
+
+
+@pytest.mark.parametrize("returned_provider, expected", [("gemini", "INSUFFICIENT_EVIDENCE"),
+                                                        ("mock", "VALIDATION_FAILED")])
+def test_gemini_workflow_requires_configured_provider_and_preserves_report(tmp_path, monkeypatch,
+                                                                        returned_provider, expected):
+    monkeypatch.setenv("WORKFLOW_REQUIRED_PROVIDER", "gemini")
+    monkeypatch.setenv("WORKFLOW_LLM_MODEL", "gemini-3.1-flash-lite")
+    with TestClient(llm_app(SimpleNamespace(fetch=context), MockProvider())) as llm:
+        def route(request):
+            if request.method == "GET":
+                return httpx.Response(200, json=context(SimpleNamespace(
+                    trace_id=TRACE, mode="cross_service", service_name=None)))
+            assert request.headers["X-Required-Provider"] == "gemini"
+            report = llm.post("/analyze/trace", content=request.content,
+                              headers={"content-type": "application/json"}).json()
+            report.update(provider=returned_provider, configured_model="gemini-3.1-flash-lite",
+                          model_name="gemini-3.1-flash-lite")
+            return httpx.Response(200, json=report)
+
+        with httpx.Client(transport=httpx.MockTransport(route)) as outbound:
+            with TestClient(create_app(tmp_path / "incidents.db", TOKEN, outbound)) as api:
+                result = api.post("/trigger", json=PAYLOAD, headers=AUTH).json()
+                assert result["analysis_status"] == expected
+                if returned_provider == "gemini":
+                    assert result["provider_type"] == "gemini"
+                    assert "missing_information" in result["report"] and "hypotheses" in result["report"]
+                    replay = api.post("/trigger", json=PAYLOAD, headers=AUTH).json()
+                    assert replay == {**result, "replayed": True}

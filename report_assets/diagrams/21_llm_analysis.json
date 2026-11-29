@@ -1,0 +1,88 @@
+{
+  "title": "Quy trình phân tích bằng LLM",
+  "chapter": 6,
+  "nodes": [
+    {
+      "id": "context",
+      "text": "Context đã projected + mode + trace binding",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "prepare",
+      "text": "prepare: scope, ID, thứ tự, budget và omit events",
+      "x": 50.0,
+      "y": 279,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "prompt",
+      "text": "Prompt rca-evidence-v4 + JSON schema strict",
+      "x": 50.0,
+      "y": 433,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "provider",
+      "text": "Provider: mock / OpenAI / Gemini\nLive artifacts được đọc, không gọi lại",
+      "x": 50.0,
+      "y": 587,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "validate",
+      "text": "validate_model: facts, citations, cause/service, abstention",
+      "x": 50.0,
+      "y": 741,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "store",
+      "text": "IncidentAnalysis: usage, latency, warnings → lưu kết quả",
+      "x": 50.0,
+      "y": 895,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    }
+  ],
+  "edges": [
+    [
+      "context",
+      "prepare"
+    ],
+    [
+      "prepare",
+      "prompt"
+    ],
+    [
+      "prompt",
+      "provider"
+    ],
+    [
+      "provider",
+      "validate"
+    ],
+    [
+      "validate",
+      "store"
+    ]
+  ],
+  "note": "Live tự động dùng Gemini 2400 output token; run Single/Cross phát triển dùng 1200 token.",
+  "sources": [
+    "thesis-log-anomaly/app/llm_analysis.py",
+    "thesis-log-anomaly/app/llm_provider.py",
+    "thesis-log-anomaly/app/gemini_package_api.py"
+  ]
+}

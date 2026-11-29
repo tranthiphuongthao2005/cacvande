@@ -1,0 +1,118 @@
+{
+  "title": "Quy trình tiền xử lý log",
+  "chapter": 3,
+  "nodes": [
+    {
+      "id": "input",
+      "text": "Raw log + label sidecar",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "sessions",
+      "text": "BGL: window 20 / stride 20\nHDFS: session theo BlockId",
+      "x": 50.0,
+      "y": 279,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "split",
+      "text": "Tách train / test; kiểm tra overlap",
+      "x": 50.0,
+      "y": 433,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "drain",
+      "text": "Fit Drain trên training; transform với cây đã freeze",
+      "x": 50.0,
+      "y": 587,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "templates",
+      "text": "Template → SBERT 768D",
+      "x": 50.0,
+      "y": 741,
+      "width": 437.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "params",
+      "text": "Tham số → key / type / char / signed log1p",
+      "x": 513.0,
+      "y": 741,
+      "width": 437.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "arrays",
+      "text": "Pad / truncate; NPZ x, y, p_key, p_type, p_val, p_num",
+      "x": 50.0,
+      "y": 895,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "manifest",
+      "text": "Manifest: lineage, vocabulary, class counts, SHA-256",
+      "x": 50.0,
+      "y": 1049,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    }
+  ],
+  "edges": [
+    [
+      "input",
+      "sessions"
+    ],
+    [
+      "sessions",
+      "split"
+    ],
+    [
+      "split",
+      "drain"
+    ],
+    [
+      "drain",
+      "templates"
+    ],
+    [
+      "drain",
+      "params"
+    ],
+    [
+      "templates",
+      "arrays"
+    ],
+    [
+      "params",
+      "arrays"
+    ],
+    [
+      "arrays",
+      "manifest"
+    ]
+  ],
+  "note": "BGL window 20; HDFS window 50 trong pipeline tái lập. Nhãn không đưa vào feature encoder.",
+  "sources": [
+    "tuanmartin-MeCoLog-8c446ac/preprocess/datasets.py",
+    "tuanmartin-MeCoLog-8c446ac/preprocess/parsing.py",
+    "tuanmartin-MeCoLog-8c446ac/preprocess/npz_io.py"
+  ]
+}

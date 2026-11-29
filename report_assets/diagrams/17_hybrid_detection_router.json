@@ -1,0 +1,131 @@
+{
+  "title": "Hybrid Detection Router",
+  "chapter": 6,
+  "nodes": [
+    {
+      "id": "request",
+      "text": "POST /detect/hybrid: AUTO / RULE_BASED / MECOLOG_ONLY",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "mode",
+      "text": "RULE_BASED: chọn rules ngay\nAUTO / MECOLOG_ONLY: kiểm readiness",
+      "x": 50.0,
+      "y": 279,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "ready",
+      "text": "Model + domain + config + input có đủ điều kiện?",
+      "x": 50.0,
+      "y": 433,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "score",
+      "text": "Đủ: adapter model → kiểm evidence IDs",
+      "x": 50.0,
+      "y": 587,
+      "width": 437.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "fail",
+      "text": "Chưa đủ / model lỗi\nGhi fallback reason",
+      "x": 513.0,
+      "y": 587,
+      "width": 437.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "auto",
+      "text": "AUTO → Rule-based\nRULE_BASED → Rule-based",
+      "x": 50.0,
+      "y": 741,
+      "width": 437.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "only",
+      "text": "MECOLOG_ONLY bị chặn\n503 NOT_READY_FOR_SCORING",
+      "x": 513.0,
+      "y": 741,
+      "width": 437.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "result",
+      "text": "Kết quả: requested_mode, executed_mode, fallback_used, reason",
+      "x": 50.0,
+      "y": 895,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    }
+  ],
+  "edges": [
+    [
+      "request",
+      "mode"
+    ],
+    [
+      "mode",
+      "ready"
+    ],
+    [
+      "ready",
+      "score",
+      "Có"
+    ],
+    [
+      "ready",
+      "fail",
+      "Không"
+    ],
+    [
+      "score",
+      "fail",
+      "Model lỗi"
+    ],
+    [
+      "fail",
+      "auto",
+      "AUTO"
+    ],
+    [
+      "fail",
+      "only",
+      "ONLY"
+    ],
+    [
+      "score",
+      "result"
+    ],
+    [
+      "auto",
+      "result"
+    ],
+    [
+      "only",
+      "result"
+    ]
+  ],
+  "note": "Live local: DOMAIN_NOT_VALIDATED → RULE_BASED. AUTO còn fallback khi model timeout, unavailable hoặc execution error.",
+  "sources": [
+    "thesis-log-anomaly/app/hybrid_detection.py:128-149 (route)",
+    "thesis-log-anomaly/app/hybrid_detection.py:30-39 (blocker)",
+    "thesis-log-anomaly/app/hybrid_detection.py:151-179 (score)"
+  ]
+}

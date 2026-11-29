@@ -1,0 +1,25 @@
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.1800\linewidth}>{\RaggedRight\arraybackslash}p{0.1800\linewidth}>{\RaggedRight\arraybackslash}p{0.1800\linewidth}>{\RaggedRight\arraybackslash}p{0.1800\linewidth}>{\RaggedRight\arraybackslash}p{0.1800\linewidth}}
+\caption{Các chế độ Hybrid Detection}\label{tab:hybrid-modes}\\
+\toprule
+Mode & Điều kiện & Hành vi & Ghi chú & Nguồn \\
+\midrule
+\endfirsthead
+\toprule
+Mode & Điều kiện & Hành vi & Ghi chú & Nguồn \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+RULE\_\allowbreak{}BASED & Không kiểm model & Rule Engine & fallback\_\allowbreak{}used=false & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}hybrid\_\allowbreak{}detection.py \\
+AUTO & Domain/\allowbreak{}model/\allowbreak{}config/\allowbreak{}input đạt & Model scoring & Quyết định normal của model vẫn được giữ & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}hybrid\_\allowbreak{}detection.py \\
+AUTO & Gate thiếu /\allowbreak{} input incompatible /\allowbreak{} model lỗi & Rule Engine cùng snapshot & Live: DOMAIN\_\allowbreak{}NOT\_\allowbreak{}VALIDATED & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}hybrid\_\allowbreak{}detection.py \\
+MECOLOG\_\allowbreak{}ONLY & Gate chưa đạt & 503 trước khi fetch log & NOT\_\allowbreak{}READY\_\allowbreak{}FOR\_\allowbreak{}SCORING & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}hybrid\_\allowbreak{}detection.py \\
+MECOLOG\_\allowbreak{}ONLY & Input/\allowbreak{}model lỗi & 422 /\allowbreak{} 503 /\allowbreak{} 504 tùy loại & Không fallback & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}hybrid\_\allowbreak{}detection.py \\
+\end{longtable}
+\endgroup
+% 
+% Sources: thesis-log-anomaly/app/hybrid_detection.py

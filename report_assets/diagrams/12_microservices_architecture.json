@@ -1,0 +1,101 @@
+{
+  "title": "Kiến trúc Microservices nghiệp vụ",
+  "chapter": 5,
+  "nodes": [
+    {
+      "id": "client",
+      "text": "Client / Postman",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "order",
+      "text": "Order API :8013\nPOST /orders",
+      "x": 50.0,
+      "y": 279,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "user",
+      "text": "User API :8011\nGET /users/{key}",
+      "x": 50.0,
+      "y": 433,
+      "width": 437.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "product",
+      "text": "Product API :8012\nGET /products/{key}",
+      "x": 513.0,
+      "y": 433,
+      "width": 437.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "udb",
+      "text": "users PostgreSQL\nrecords(id, payload, created_at)",
+      "x": 50.0,
+      "y": 587,
+      "width": 437.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "pdb",
+      "text": "products PostgreSQL\nrecords(id, payload, created_at)",
+      "x": 513.0,
+      "y": 587,
+      "width": 437.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "odb",
+      "text": "orders PostgreSQL\nOrder ghi sau khi kiểm tra hai dependency",
+      "x": 50.0,
+      "y": 741,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    }
+  ],
+  "edges": [
+    [
+      "client",
+      "order"
+    ],
+    [
+      "order",
+      "user"
+    ],
+    [
+      "order",
+      "product"
+    ],
+    [
+      "user",
+      "udb"
+    ],
+    [
+      "product",
+      "pdb"
+    ],
+    [
+      "order",
+      "odb"
+    ]
+  ],
+  "note": "Kiểm tham chiếu bằng HTTP; không có distributed transaction hoặc FK xuyên service.",
+  "sources": [
+    "thesis-log-anomaly/app/api.py:86-264 (create_app)",
+    "thesis-log-anomaly/app/storage.py",
+    "thesis-log-anomaly/compose.yaml"
+  ]
+}

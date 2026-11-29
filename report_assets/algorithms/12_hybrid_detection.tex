@@ -1,0 +1,11 @@
+\begin{algorithm}[htbp]
+\caption{Hybrid Detection}\label{alg:hybrid-detection}
+\begin{algorithmic}[1]
+\State RULE\_\allowbreak{}BASED bỏ model gate; AUTO/\allowbreak{}MECOLOG\_\allowbreak{}ONLY kiểm domain, approved runtime, runtime, checkpoint/\allowbreak{}config.
+\State MECOLOG\_\allowbreak{}ONLY bị chặn trả503 NOT\_\allowbreak{}READY\_\allowbreak{}FOR\_\allowbreak{}SCORING trước fetch snapshot.
+\State Đọc một snapshot; nếu chọn model thì normalize input, kiểm compatible và evidence IDs.
+\State AUTO model thành công giữ cả normal/\allowbreak{}anomaly; input/\allowbreak{}model lỗi thì chạy rules cùng snapshot.
+\State Ghi fallback reason, executed\_\allowbreak{}mode; snapshot failure không giả thành normal.
+\end{algorithmic}
+\end{algorithm}
+% Sources: thesis-log-anomaly/app/hybrid_detection.py:128-149 (route); thesis-log-anomaly/app/hybrid_detection.py:22-39 (ModelReadiness); thesis-log-anomaly/app/hybrid_detection.py:151-179 (score)

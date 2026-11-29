@@ -1,0 +1,1727 @@
+[
+  {
+    "path": "pictures/llm-context/README.md",
+    "headings": [
+      "# Ảnh minh chứng LLM và Context Retrieval",
+      "## Chụp kết quả trực tiếp từ terminal",
+      "## Tạo lại sáu ảnh PNG"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/.pytest_cache/README.md",
+    "headings": [
+      "# pytest cache directory #"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/ANALYSIS_SERVICE_INTEGRATION_CONTRACT.md",
+    "headings": [
+      "# Snapshot-preserving Analysis HTTP contract",
+      "## Request",
+      "## Response",
+      "## Ranh giới với LLM và Stage 9.6"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/ARCHITECTURE.md",
+    "headings": [
+      "# Kiến trúc giai đoạn 1",
+      "## Hợp đồng collector → detection"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/AUTOMATIC_PIPELINE_EVALUATION.md",
+    "headings": [
+      "# Luồng tự động và đánh giá local ngày 29/11/2026",
+      "## Kiến trúc đã chạy",
+      "## Thiết kế đợt đánh giá",
+      "## Kết quả từng ca",
+      "## Đối chiếu chất lượng RCA",
+      "## Thời gian quan sát",
+      "## Tài nguyên lấy mẫu",
+      "## Cách xem và chạy lại",
+      "## Ảnh cho báo cáo",
+      "## Phạm vi kết luận"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A1_READINESS.md",
+    "headings": [
+      "# Readiness 7A.1"
+    ],
+    "status_lines": [
+      "[Run manifest](../experiments/benchmark_7a1_pilot_seed124/run_manifest.json) · [Independence report](../experiments/benchmark_7a1_pilot_seed124/independence_report.json) · [Checksum manifest](../experiments/benchmark_7a1_pilot_seed124/checksum_manifest.json)",
+      "Validator đọc lại bốn run và kiểm đủ 33 artifact checksum. Audit 7A tái lập giống artifact đã lưu. 63 fingerprint MeCoLog khớp. Detection vẫn NOT_READY_FOR_SCORING. Không chạy HDFS final, không tạo prediction và không gọi provider thật."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A2_READINESS.md",
+    "headings": [
+      "# Readiness 7A.2"
+    ],
+    "status_lines": [
+      "Không mở rộng collection. Detection vẫn NOT_READY_FOR_SCORING. Không gọi OpenAI hoặc mở HDFS final. Xác minh 33 file pilot và 63 fingerprint nghiên cứu. [Audit và tham chiếu snapshot gốc](../experiments/benchmark_7a2_verification/audit.json) · [Checksum mới](../experiments/benchmark_7a2_verification/checksum_manifest.json)",
+      "Regression đạt **60/60 pytest** trong 46,64 giây, gồm PostgreSQL lab riêng và ba bài 7A.2. Các fixture bao phủ phiếu reviewer, đồ thị span, receipt đến muộn, thiếu marker/child span, snapshot bị truncate, isolation và khả năng tái lập. Có ba cảnh báo deprecation có sẵn. Chạy lại audit tạo chín artifact khớp checksum."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A3_READINESS.md",
+    "headings": [
+      "# Readiness 7A.3"
+    ],
+    "status_lines": [
+      "Tạo `app/telemetry_receipts.py`, `compose.receipts.yaml`, hai công cụ smoke/import, test và bốn tài liệu. Cập nhật Context API/Dockerfile và README. Không thay đổi nhãn, instrumentation producer, lịch sử hay scoring. Kiểm 33 checksum pilot, 9 checksum 7A.2, 4 checksum smoke và 63 fingerprint MeCoLog. Detection vẫn NOT_READY_FOR_SCORING. Không gọi OpenAI và không mở HDFS final."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A3B_READINESS.md",
+    "headings": [
+      "# Readiness 7A.3B"
+    ],
+    "status_lines": [
+      "Đối chiếu checksum 33 file pilot, 9 file 7A.2, 4 file smoke 7A.3 và 4 file smoke 7A.3B. 63 fingerprint MeCoLog khớp. Detection vẫn NOT_READY_FOR_SCORING. Không gọi OpenAI, không chạy HDFS final."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A3B_VERIFICATION.md",
+    "headings": [
+      "# Kiểm chứng 7A.3B"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A4_BATCH02_VERIFICATION.md",
+    "headings": [
+      "# Batch 02 — Timeout có kiểm soát",
+      "## Fault activation",
+      "## Độc lập",
+      "## Preflight và rollback"
+    ],
+    "status_lines": [
+      "**74/74 pytest** trong 51,91 giây, gồm PostgreSQL lab riêng, với ba cảnh báo deprecation có sẵn. Kiểm lại **20 checksum Batch 02, 17 Batch 01 và 63 fingerprint MeCoLog**. Audit 7A tái lập đúng. Detection NOT_READY_FOR_SCORING. Không có OpenAI call, HDFS final, notification hoặc Batch 03."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A4_BATCH03_VERIFICATION.md",
+    "headings": [
+      "# Batch 03 — Database failure có kiểm soát",
+      "## Độc lập và rollback"
+    ],
+    "status_lines": [
+      "Receipt và provenance đã được đối chiếu ngoại tuyến với snapshot thật. Cặp có event ID, checksum, scope và completeness. Dossier và mẫu review ở thư mục labels, không được đưa vào snapshot.",
+      "Docker VM 5,788 GiB. **75/75 pytest** (53,32 giây), ba cảnh báo deprecation có sẵn. Khớp 21 checksum Batch 03, 20 Batch 02, 17 Batch 01 và 63 fingerprint MeCoLog. Audit 7A tái lập giống artifact lịch sử. Detection vẫn NOT_READY_FOR_SCORING. Không gọi OpenAI, gửi notification, khóa benchmark hoặc chạy Batch 04."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A4_COLLECTION_PLAN.md",
+    "headings": [
+      "# Kế hoạch campaign 7A.4"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A4_CONSOLIDATED_REPORT.md",
+    "headings": [
+      "# Tổng hợp benchmark 7A.4",
+      "## Độc lập và độ phủ",
+      "## Reviewer"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A4_INDEPENDENCE.md",
+    "headings": [
+      "# Độc lập và eligibility"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A4_QUALITY_REPORT.md",
+    "headings": [
+      "# Kiểm chứng batch Cascade 7A.4"
+    ],
+    "status_lines": [
+      "[Campaign manifest](../experiments/benchmark_7a4_batch01/campaign_manifest.json) · [Run manifest](../experiments/benchmark_7a4_batch01/run_manifest.json) · [Telemetry CSV](../experiments/benchmark_7a4_batch01/telemetry_audit.csv) · [Snapshots](../experiments/benchmark_7a4_batch01/snapshot_manifest.json) · [Dossier và phiếu](../experiments/benchmark_7a4_batch01/labels/) · [Checksum bundle](../experiments/benchmark_7a4_batch01/bundle_sha256.json)"
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A4_READINESS.md",
+    "headings": [
+      "# Readiness 7A.4"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A4R_READINESS.md",
+    "headings": [
+      "# Readiness 7A.4-R"
+    ],
+    "status_lines": [
+      "Audit xác minh 17/20/21 checksum từng batch, 33 pilot, 9 hồ sơ 7A.2, 4 smoke 7A.3, 4 smoke 7A.3B và 63 fingerprint MeCoLog. Công cụ offline kiểm hash, provenance, scope, pairing, giao cắt ID và chữ ký với lịch sử đã có, tình trạng eligibility và phiếu review. Hai CSV đã tạo và không ghi đè khi chạy lại."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5_COHORT_DESIGN.md",
+    "headings": [
+      "# Thiết kế cohort 7A.5A"
+    ],
+    "status_lines": [
+      "Mục tiêu tối đa 28 trace mới từ 7 nhóm, 2 cấu hình mỗi nhóm và 2 lần thực thi mỗi cấu hình. Sáu cấu hình có đường chạy trong lab nhưng chưa xác minh tính độc lập. Tám slot DESIGN_BLOCKED. Nếu chỉ xét sáu cấu hình có đường chạy, trần lý thuyết là 12 trace trước các gate và trước khi gộp nhóm phụ thuộc."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5_COLLECTION_PLAN.md",
+    "headings": [
+      "# Kế hoạch collection chưa phê duyệt"
+    ],
+    "status_lines": [
+      "Thứ tự dự kiến Normal, Service Unavailable, Processing Failure, Retry Exhaustion, Cascade, Timeout và Database Failure. Bỏ qua slot DESIGN_BLOCKED cho tới khi có thiết kế và approval riêng. collection_batches.json gắn bước kiểm chứng với từng nhóm cấu hình."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5_EVALUATION_PROTOCOL.md",
+    "headings": [
+      "# Protocol đánh giá 7A.5A"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5_READINESS.md",
+    "headings": [
+      "# Readiness 7A.5A"
+    ],
+    "status_lines": [
+      "Thiết kế 7 nhóm, 14 slot, trong đó 6 đường chạy đã có và 8 DESIGN_BLOCKED. Có 0 cấu hình độc lập được xác minh, 0 trace thu mới, 0 VERIFIED, 7 packet chờ review, 0 blind-eligible. Trần kế hoạch 28 trace; trần trước audit với sáu đường chạy hiện tại là 12. Protocol là draft chờ duyệt và khóa. Không có lượt OpenAI hoặc request tới stack nghiệp vụ trong giai đoạn này.",
+      "Kiểm tra offline đi qua cohort, diversity ở mức thiết kế, separation, reviewer packet, isolation, pairing, cost cap và checksum lịch sử. Hash ba batch 17/20/21; pilot 33, 7A.2 9, hai smoke 4 mỗi bộ; MeCoLog 63/63."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5_REVIEWER_GUIDE.md",
+    "headings": [
+      "# Chuẩn bị reviewer"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5B_COLLECTOR_DESIGN.md",
+    "headings": [
+      "# Collector giới hạn 7A.5B"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5B_CONFIGURATION_AUDIT.md",
+    "headings": [
+      "# Kiểm toán cấu hình 7A.5B"
+    ],
+    "status_lines": [
+      "| normal-b | normal | DESIGN_BLOCKED | Different healthy path requires genuine workload feature; order has one product_id | Healthy alternate dependency path | Inspect schema; no fixture claim |",
+      "| unavailable-a | unavailable | DESIGN_BLOCKED | Direct Product lacks Order; Order to Product 503 is same chain as cascade-a | Order SERVER, Product 503 and Order 502 reproduced as engineering evidence | Order MockTransport plus existing cascade PostgreSQL fixture |",
+      "| unavailable-b | unavailable | DESIGN_BLOCKED | Need separate taxonomy or causal topology from Cascade | Independent fault and propagation evidence | Operator review before protocol revision |",
+      "| database-b | database | DESIGN_BLOCKED | Requires isolated test role and SQLSTATE evidence; no lab hook added | Healthy reachable server and authentication failure | Future isolated DB fixture |"
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5B_READINESS.md",
+    "headings": [
+      "# Readiness 7A.5B"
+    ],
+    "status_lines": [
+      "14 slot gồm 10 FIXTURE_VERIFIED, 0 IMPLEMENTED-only, 0 LIVE_VERIFIED và 4 DESIGN_BLOCKED. Số slot có đường triển khai đã kiểm fixture là 10. Số cấu hình độc lập đã xác minh là 0. Bốn blocker là Normal B (workload hiện chỉ một product_id), Unavailable A/B (taxonomy hoặc topology cần duyệt) và Database B (authentication fixture). Retry B có fixture transport, chưa có Docker activation adapter."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5B_VERIFICATION.md",
+    "headings": [
+      "# Xác minh 7A.5B",
+      "# Với TEST_PG_ADMIN_URL trỏ PostgreSQL test cô lập"
+    ],
+    "status_lines": [
+      "Regression với API và PostgreSQL cô lập đạt 95 pytest trong 57,91 giây, có ba cảnh báo deprecation. Sau khi bổ sung assertion log attempt, recovery và matrix, 17 test mục tiêu chạy lại đều đạt. Test replay checksums đọc bundle lịch sử và 63 fingerprint; ba batch xác minh 17, 20 và 21 hash. Pilot 33, 7A.2 9 và hai smoke 4 mỗi bundle. Protocol draft 7A.5A được giữ nguyên; digest file ghi trong collector_validation.json."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5C_COLLECTOR_INTEGRATION.md",
+    "headings": [
+      "# Tích hợp live collector 7A.5C"
+    ],
+    "status_lines": [
+      "CLI tools.collect_benchmark_7a5c dùng DRY_RUN mặc định, nhận duy nhất normal-a và --max-requests 1. Live cần --live, --operator-confirmed và đường dẫn output mới ngay dưới experiments/benchmark_7a5. Preflight kiểm Docker Compose, disk, Docker VM memory, ba API, Context, Elasticsearch, DB health, producer module/version, checksum và fault/scope đang bật. Live tái sử dụng tooling producer-accounting và Compose overlay, không build image mới, không tạo pipeline log mới. Kiểm tra lại accounting scope và fault flags trước POST."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5C_READINESS.md",
+    "headings": [
+      "# Readiness 7A.5C"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5C_REVIEWER_READINESS.md",
+    "headings": [
+      "# Hàng đợi reviewer 7A.5C"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5C_TAXONOMY_REVIEW.md",
+    "headings": [
+      "# Rà soát taxonomy 7A.5C"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5C_VERIFICATION.md",
+    "headings": [
+      "# Xác minh Normal A"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5D_COHORT_PLAN.md",
+    "headings": [
+      "# Cohort v2 dự thảo"
+    ],
+    "status_lines": [
+      "Mỗi batch cần preflight, readback activation, producer scope và accounting, đối chiếu Docker/ES, seal và receipt, cặp snapshot, rollback, postflight, checksums và dossier riêng. Collector Normal A hiện có 420 giây work và 30 giây cleanup, không có live adapter được duyệt cho fault variants. Cutoff snapshot 420 giây sau request của protocol không thể mặc định vừa với work budget 420 giây tính từ đầu collector. Cần operator duyệt tách snapshot settlement khỏi cửa sổ execution hoặc một draft cutoff khác trước khi thu. Không dùng smoke snapshot như snapshot evaluation đã khóa."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5D_PROTOCOL_V2_DRAFT.md",
+    "headings": [
+      "# Protocol v2 dự thảo"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5D_READINESS.md",
+    "headings": [
+      "# Readiness 7A.5D"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5D_REVIEWER_PACKETS.md",
+    "headings": [
+      "# Reviewer packets 7A.5D"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5D_TAXONOMY_V2.md",
+    "headings": [
+      "# Taxonomy v2 dự thảo"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5E_DEADLINE_PROTOCOL.md",
+    "headings": [
+      "# Mốc thời gian collector 7A.5E"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5E_DECISION_GATE.md",
+    "headings": [
+      "# Cổng quyết định 7A.5E"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5E_PROCESSING_PILOT_PLAN.md",
+    "headings": [
+      "# Processing A development pilot"
+    ],
+    "status_lines": [
+      "Collector tái dùng Compose và producer accounting. Preflight kiểm DB/ES/Context, readiness ba service, tài nguyên, module và fault flags. Đọc Order fixture có sẵn, arm scope run/trace, bật cờ processing trên Order và đọc lại runtime cả ba service. Gửi đúng một POST. Capture Docker, accounting và ES; đối chiếu ID, nội dung, flush, handoff, seal, receipt. Rollback Compose baseline và kiểm postflight. Sau cutoff lấy Single Order và Cross cùng trace, kiểm Order projection, isolation, completeness và checksums. Dossier riêng mang candidate chưa review. Bundle là DEVELOPMENT_PILOT, blind_eligible=false. Thiếu handoff không được nâng TRACE_COMPLETE."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5E_READINESS.md",
+    "headings": [
+      "# Readiness 7A.5E"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5E_VERIFICATION.md",
+    "headings": [
+      "# Kiểm tra 7A.5E"
+    ],
+    "status_lines": [
+      "Regression PostgreSQL cô lập đạt 107 test, 3 cảnh báo deprecation, trong 52,40 giây. 26 test mục tiêu đạt. Audit khớp 15 checksum smoke Normal A, 17/20/21 checksum ba batch, 33 checksum pilot, 9 checksum review 7A.2, 4 checksum mỗi smoke cũ và 63 fingerprint MeCoLog."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5F_LIVE_NOT_AUTHORIZED.md",
+    "headings": [
+      "# 7A.5F — LIVE_NOT_AUTHORIZED"
+    ],
+    "status_lines": [
+      "| Single/Cross, completeness và snapshot checksum | Chưa tạo |",
+      "Regression trên PostgreSQL cô lập đạt 107 pytest trong 52,78 giây với 3 cảnh báo deprecation. Fixture kiểm gate, deadline với đồng hồ giả, fault path, request cap và no retry, reconciliation, rollback, pairing và ground truth isolation. Kiểm toán offline khớp 15 checksum Normal A, 17/20/21 checksum ba batch, 33 checksum pilot, 9 checksum review 7A.2, 4 checksum mỗi smoke 7A.3 và 7A.3B, và 63/63 fingerprint MeCoLog. Không có bundle Processing A mới."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5G_COHORT_READINESS.md",
+    "headings": [
+      "# Cohort readiness 7A.5G"
+    ],
+    "status_lines": [
+      "Offline checksums xác minh 15 file Normal A, 18 file Processing A theo manifest cuối, ba batch lịch sử 17/20/21, 33 pilot, 9 hồ sơ 7A.2 và hai smoke trước mỗi bộ 4. Fingerprint MeCoLog khớp 63/63."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5G_PROCESSING_VERIFICATION.md",
+    "headings": [
+      "# Kiểm toán Processing A — 7A.5G"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5G_REVIEWER_HANDOFF.md",
+    "headings": [
+      "# Processing A — hồ sơ bàn giao reviewer"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5H_BLIND_COHORT_PLAN.md",
+    "headings": [
+      "# Kế hoạch blind cohort 7A.5H"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5H_PROTOCOL_PROPOSAL.md",
+    "headings": [
+      "# Protocol đề xuất 7A.5H"
+    ],
+    "status_lines": [
+      "Ghép đúng cùng trace. Single là Order projection của Cross trước giới hạn token, lưu event IDs thực gửi, cùng model, decoding, prompt, sanitizer và budget. Ground truth, hồ sơ và reviewer quyết định ở khu vực riêng. Output chấm theo ID ẩn mode khi khả thi, hai người chấm và adjudication. Snapshot bất biến theo cutoff đã duyệt, receipt và checksums. Lịch chạy mode cần được cân bằng hoặc khóa để latency ít bị ảnh hưởng bởi thứ tự."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5H_READINESS.md",
+    "headings": [
+      "# Điều kiện bàn giao 7A.5H"
+    ],
+    "status_lines": [
+      "Trước collection, operator duyệt taxonomy, scope cấu hình, chất lượng evidence, ngưỡng feasibility và ngân sách request. Cần kiểm nghiệm adapter fault còn thiếu, approval theo batch, preflight, activation, rollback, capture/snapshot cutoff và checksum. Chốt chính sách handoff UNCONFIRMED, nguồn chỉ OBSERVED_CAPTURE_ONLY và cách xử lý PARTIAL/UNKNOWN. Phải đăng ký grouping, isolation và kế hoạch split trước khi lấy ứng viên. Reviewer độc lập cần nhận dossier và bằng chứng cho candidate."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5H_REVIEWER_SCHEMA.md",
+    "headings": [
+      "# Reviewer schema và bàn giao 7A.5H"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5H_TAXONOMY_PROPOSAL.md",
+    "headings": [
+      "# Taxonomy đề xuất 7A.5H"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5I_DECISION_REGISTER.md",
+    "headings": [
+      "# Decision register 7A.5I"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5I_NEXT_COLLECTION_PLAN.md",
+    "headings": [
+      "# Kế hoạch collection tiếp theo 7A.5I"
+    ],
+    "status_lines": [
+      "Có thể chạy ngay offline reviewer validation, audit checksums và dry-run. Có thể bàn giao dossier và yêu cầu operator xác nhận reviewer độc lập. Không chạy collection hoặc provider trong giai đoạn này."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5I_PROTOCOL_CANDIDATE.md",
+    "headings": [
+      "# Protocol và taxonomy implementation candidate"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A5I_READINESS_GATES.md",
+    "headings": [
+      "# Readiness gates và reviewer validator 7A.5I"
+    ],
+    "status_lines": [
+      "Planner chỉ đọc JSON và trả kết quả ra stdout. Nếu không có hồ sơ thật, taxonomy/protocol, independent groups, VERIFIED ground truth, blind eligibility, snapshot integrity, model/credential/cost và fault adapter đều bị chặn. Call budget có thể đạt khi hiện chưa có cặp. Tool không cấp quyền chạy dù tất cả check đạt."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A6A_ADAPTER_VERIFICATION.md",
+    "headings": [
+      "# Checklist adapter 7A.6A"
+    ],
+    "status_lines": [
+      "| Normal A, Processing A | HTTP, Order root, context pair, seal/receipt, cleanup và checksum từ pilot | Bind adapter/version, scope và output vào phê duyệt batch mới; thống nhất cutoff |",
+      "Mỗi adapter cần test activation đúng scope, preflight thiếu điều kiện thì 0 POST, cap một POST và no retry, timeout giữ partial evidence, cleanup trong ngân sách và postflight xóa scope. Kiểm khớp event ID/nội dung producer/Docker/ES, duplicate/late, flush/handoff, seal và receipt. Kiểm cùng trace, Single đúng Order projection, isolation và snapshot checksum. Nếu Filebeat handoff chưa xác minh thì giữ nguyên. Approval pilot cũ không cấp quyền cho cohort."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A6A_COLLECTION_BATCH_PLAN.md",
+    "headings": [
+      "# Đề xuất batch collection 7A.6A"
+    ],
+    "status_lines": [
+      "Checklist batch gồm approval thực bind hash proposal/candidate, config ID, output mới, request cap, rollback và ngân sách; preflight; activation readback; capture và seal; Docker/ES reconcile; rollback baseline và postflight; snapshot pair; checksum và dossier. Timeout hoặc rollback lỗi thì giữ partial evidence, dừng batch. Không xóa volumes. Dossier riêng bàn giao reviewer độc lập. Cohort mới phải loại run smoke/pilot và review overlap trước khi chốt split."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A6A_CONFIGURATION_MATRIX.md",
+    "headings": [
+      "# Ma trận cấu hình 7A.6A"
+    ],
+    "status_lines": [
+      "| normal-b | normal | local/none | alternate workflow absent | TBD | TBD | TBD | genuinely different healthy dependency path | DESIGN_BLOCKED |",
+      "| database-b | database_connection_failure | local | authentication rejected on reachable DB | Order→PostgreSQL | TBD | TBD | isolated role, SQLSTATE, server health | DESIGN_BLOCKED |"
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A6A_READINESS.md",
+    "headings": [
+      "# Trạng thái 7A.6A"
+    ],
+    "status_lines": [
+      "Gate collection hiện BLOCKED. Không có phê duyệt taxonomy/protocol thật, batch scope/budget, grouping/capture policy hoặc fault adapter approval. Gate dùng cùng hàm kiểm evidence với 7A.5I, bind candidate SHA-256 và hash proposal. Đầu vào governance do operator quản lý; tool kiểm phạm vi và toàn vẹn, không cấp quyền hoặc xác thực chữ ký operator."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A6B_GATE_INTEGRATION.md",
+    "headings": [
+      "# Gate tại POST 7A.6B"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A6B_MINIMUM_COHORT.md",
+    "headings": [
+      "# Minimum viable cohort 7A.6B"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A6B_READINESS.md",
+    "headings": [
+      "# Readiness 7A.6B"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A6B_REVIEWER_WORKFLOW.md",
+    "headings": [
+      "# Reviewer workflow 7A.6B",
+      "# Sau khi reviewer thật ký quyết định và operator cấp registry"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A6C_ADAPTER_IMPLEMENTATION.md",
+    "headings": [
+      "# Gated fault adapters 7A.6C"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A6C_LIVE_ACCEPTANCE_PLAN.md",
+    "headings": [
+      "# Kế hoạch live acceptance 7A.6C",
+      "# Mỗi lệnh chỉ chạy trong lượt được operator duyệt riêng. Đường dẫn approval là ví dụ."
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A6C_READINESS.md",
+    "headings": [
+      "# Readiness 7A.6C"
+    ],
+    "status_lines": [
+      "Năm cấu hình có đường tới shared gated collector. Timeout A, Database A và Cascade A là đường triển khai mới, đã qua kiểm offline, chờ live acceptance. Normal A và Processing A có historical live evidence từ lượt trước. Không thêm B hoặc Retry. Không có POST nghiệp vụ, fault live hoặc OpenAI calls. Collection BLOCKED. Còn 0 independent VERIFIED, 0 ground truth VERIFIED và 0 blind eligible."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A6C_VERIFICATION.md",
+    "headings": [
+      "# Kiểm chứng offline 7A.6C"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A6D1_READINESS.md",
+    "headings": [
+      "# Readiness 7A.6D.1"
+    ],
+    "status_lines": [
+      "Collection gate BLOCKED do thiếu approval thật. Không gửi POST nghiệp vụ, không bật fault, không gọi OpenAI. Không thay đổi code, config hoặc artifact lịch sử; chỉ thêm bốn báo cáo. Không restart dịch vụ."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A6D1_RUNTIME_DIAGNOSIS.md",
+    "headings": [
+      "# Chẩn đoán runtime 7A.6D.1"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A6D1_RUNTIME_RECOVERY.md",
+    "headings": [
+      "# Runtime recovery 7A.6D.1"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A6D1_STABILITY_VERIFICATION.md",
+    "headings": [
+      "# Xác minh stability 7A.6D.1"
+    ],
+    "status_lines": [
+      "Regression 131 PASS, 0 FAIL, 3 cảnh báo deprecation, 72,24 giây. Checksum khớp 18 Processing A, 15 Normal A, 17/20/21 ba batch, 33 pilot, 9 review 7A.2 và 4 mỗi smoke cũ. 63/63 MeCoLog fingerprint khớp. Năm dry-run 0 POST. Fault flags/scopes ba app và Context trống; collection_runtime_lock không tồn tại."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A6D2_ACCEPTANCE_PLAN.md",
+    "headings": [
+      "# Kế hoạch gated acceptance 7A.6D.2"
+    ],
+    "status_lines": [
+      "Collector kiểm readiness trước activation, scope ngay trước POST, ledger one-time và rollback trong finally. Evidence gồm producer/Docker/ES, receipt, mã HTTP, snapshot pair, manifest, dossier và postflight. Giữ UNKNOWN/PARTIAL, TRACE_COMPLETE=false và unconfirmed handoff khi chưa có evidence. Không đặt label trong context. Khi các lượt được duyệt kết thúc, kiểm lại readiness/flags/marker và chạy regression riêng với PostgreSQL lab cùng audit checksum."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A6D2_ACCEPTANCE_RESULTS.md",
+    "headings": [
+      "# Kết quả acceptance 7A.6D.2"
+    ],
+    "status_lines": [
+      "LIVE_VERIFIED 5/5, 5 POST trong toàn giai đoạn, 4 POST mới và 0 retry. Các bundle accept_7a6d2_* có 19/19 checksum mỗi lượt. Mọi run DEVELOPMENT_ACCEPTANCE, blind_eligible=false, dossier NEEDS_REVIEW và UNVERIFIED. Xem báo cáo tổng hợp để đối chiếu trace và runtime stabilization."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A6D2_CONSOLIDATED_REPORT.md",
+    "headings": [
+      "# Báo cáo tổng hợp 7A.6D.2",
+      "## Runtime Stabilization"
+    ],
+    "status_lines": [
+      "| Adapter | Campaign | Trace ID | Expected HTTP | Actual HTTP | Latency nghiệp vụ | POST | Producer / Docker / ES | Single / Cross | Completeness | Rollback | Postflight | Integrity | Trạng thái |"
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A6D2_EVIDENCE_VERIFICATION.md",
+    "headings": [
+      "# Evidence verification 7A.6D.2"
+    ],
+    "status_lines": [
+      "Lượt ổn định runtime dùng bốn approval gốc còn hạn. Kiểm integrity sau từng batch trước khi chuyển tiếp, và kiểm toán lại năm bundle sau khi hoàn tất. 95/95 hash, năm ledger record và năm receipt/pair khớp. 21 event cho mỗi nguồn trên năm run, 18 event từ bốn run mới. Single đúng projection Order của Cross; kết quả phân loại receipt khớp provenance lưu. Không có ground truth trong context. Filebeat handoff UNCONFIRMED và TRACE_COMPLETE=false ở cả năm lượt. Audit lịch sử và 63/63 fingerprint MeCoLog khớp."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A6D2_READINESS.md",
+    "headings": [
+      "# Readiness 7A.6D.2"
+    ],
+    "status_lines": [
+      "Điều kiện chuyển sang 7A.7 gồm hoàn tất acceptance đã được duyệt, hậu kiểm runtime và integrity, operator duyệt kế hoạch blind cohort và tách split/campaign, xác minh độc lập cấu hình và governance riêng để thu. Không đưa acceptance vào blind set. Hiện 0 independently verified, 0 ground truth VERIFIED và 0 blind-eligible. Việc nghiệm thu adapter không tự mở quyền collection blind hoặc khóa benchmark."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A7_COLLECTION_PLAN.md",
+    "headings": [
+      "# Kế hoạch thu cohort 7A.7"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A7_COLLECTION_RESULTS.md",
+    "headings": [
+      "# Kết quả collection 7A.7"
+    ],
+    "status_lines": [
+      "Integrity 190/190 checksum bundle mới, 95/95 acceptance, 63/63 fingerprint MeCoLog và checksums lịch sử khớp. Snapshot export khớp file SHA-256 trong manifest và đúng Order projection. 0 OpenAI call."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A7_CONFIGURATION_INDEPENDENCE.md",
+    "headings": [
+      "# Configuration independence 7A.7"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A7_READINESS.md",
+    "headings": [
+      "# Readiness 7A.7"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A7_REVIEWER_HANDOFF.md",
+    "headings": [
+      "# Reviewer handoff 7A.7"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A8_COHORT_AUDIT.md",
+    "headings": [
+      "# Cohort audit 7A.8"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A8_GROUND_TRUTH_REVIEW.md",
+    "headings": [
+      "# Ground truth evidence review 7A.8"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A8_GROUPING_REVIEW.md",
+    "headings": [
+      "# Bằng chứng grouping 7A.8"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A8_READINESS.md",
+    "headings": [
+      "# Benchmark lock readiness 7A.8"
+    ],
+    "status_lines": [
+      "WAITING_INDEPENDENT_REVIEW, benchmark_locked=false. Formal split vẫn BLOCKED_PROTOCOL_MISMATCH nếu áp nguyên điều kiện giữ family gần trùng một split. Scope exploratory candidate giữ nguyên. Collection integrity, pairing và inference isolation đạt. Ground truth, grouping, eligibility, xử lý overlap và phê duyệt manifest chưa đạt. Dossier đủ review 10, VERIFIED labels 0, verified independent groups 0, blind-eligible 0."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A8_REVIEWER_INSTRUCTIONS.md",
+    "headings": [
+      "# Hướng dẫn reviewer 7A.8",
+      "# Điền $completedDecision, $reviewKeyPath, $signedDecision, $dossierPath,",
+      "# $reviewerAllowlistPath và $newReceipt bằng các file review thực."
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A8_SCORING_PROTOCOL.md",
+    "headings": [
+      "# Scoring protocol trước lock"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A8_SIGNATURE_OVERLAP.md",
+    "headings": [
+      "# Signature overlap và phạm vi đánh giá"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A8R_DATASET_FREEZE.md",
+    "headings": [
+      "# Dataset freeze 7A.8R"
+    ],
+    "status_lines": [
+      "10/10 pair cùng trace và Single là Order projection của Cross. Snapshot cutoff theo contract 420 giây. Manifest inference chỉ có case ID và hai path/SHA-256. Scope, expected outcomes, activation và reference labels ngoài payload; raw context giữ observed HTTP và log. Kiểm snapshot theo artifact gốc và receipt qua audit 7A.8 trước freeze. Cohort history audit không thấy reuse, các checksums 190, 95, lịch sử và 63 fingerprint khớp."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A8R_EXPLORATORY_PROTOCOL.md",
+    "headings": [
+      "# Controlled exploratory protocol 7A.8R"
+    ],
+    "status_lines": [
+      "Dataset và scoring exploratory đã đóng băng trước output. Formal benchmark vẫn WAITING_INDEPENDENT_REVIEW, formal split BLOCKED_PROTOCOL_MISMATCH, benchmark_locked=false và ba số VERIFIED labels, VERIFIED groups, blind eligible đều 0. Không đổi formal protocol, readiness, dossiers hoặc snapshots."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A8R_LIMITATIONS.md",
+    "headings": [
+      "# Giới hạn 7A.8R"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A8R_READINESS.md",
+    "headings": [
+      "# Exploratory readiness 7A.8R"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A8R_REFERENCE_LABELS.md",
+    "headings": [
+      "# Reference labels 7A.8R"
+    ],
+    "status_lines": [
+      "10/10 nhãn có provenance hợp lệ và trạng thái DERIVED_UNVERIFIED. 0 contradiction qua kiểm tra kỹ thuật. reference_labels.json giữ case ID, candidate mechanism/service/handling, nơi quan sát lỗi, event IDs, source path/hash và giới hạn. Tệp nằm ngoài inference input."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A8R_SCORING_PROTOCOL.md",
+    "headings": [
+      "# Scoring trước output 7A.8R"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7A8R_V4_DEVELOPMENT_RESULTS.md",
+    "headings": [
+      "# Kết quả chạy phát triển Single/Cross v4 (28/11/2026 UTC)",
+      "## Trạng thái và việc tiếp theo"
+    ],
+    "status_lines": [
+      "2. Rà soát thủ công từng cặp, đối chiếu `parsed_output` và event IDs với snapshot và hồ sơ sự cố. Nhãn tham chiếu hiện là `DERIVED_UNVERIFIED` trên cả 10 ca; `formal_counts` đang có `blind_eligible: 0`, `verified_ground_truth: 0`, `verified_groups: 0`, và `formal_split_status: BLOCKED_PROTOCOL_MISMATCH`. Ghi nhận nhãn được kiểm tra độc lập, trường hợp thiếu bằng chứng, mức hỗ trợ của từng claim và bất đồng giữa người chấm. Chụp `LLM_21_Doi_Chieu_Bang_Chung_10_Cap.png` sau khi hoàn thành bảng review.",
+      "4. Nếu muốn benchmark blind/formal, cần giải quyết `BLOCKED_PROTOCOL_MISMATCH`, xác minh nhãn và phân nhóm độc lập, khóa split và protocol *trước* khi chạy tập mới. Không chuyển 20 đầu ra run phát triển này thành kết quả blind chỉ bằng cách review hậu nghiệm."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7B1_GEMINI_SETUP.md",
+    "headings": [
+      "# 7B.1 — Gemini Free Tier",
+      "## Điều kiện trước smoke",
+      "## Recreate an toàn trước phê duyệt",
+      "## Kích hoạt cho smoke đã được duyệt",
+      "### Approval 002",
+      "### Phê duyệt gemini-smoke-7b1-001"
+    ],
+    "status_lines": [
+      "2. Operator cấp phê duyệt riêng, ghi ID, model, trace smoke ngoài cohort, số lượt tối đa 2, 0 retry, 0 USD và thời điểm hết hạn UTC. Đối chiếu freeze index bằng checksum để bảo toàn nguồn nghiên cứu tách biệt. Các biến môi trường là bản ghi xác nhận của operator, không tự xác thực billing hay danh tính.",
+      "if ($LASTEXITCODE -ne 0) { throw 'LLM container recreate failed' }",
+      "  if ($LASTEXITCODE -ne 0) { throw 'LLM activation failed' }",
+      "  if ($LASTEXITCODE -ne 0) { Write-Warning 'Cleanup failed. Verify runtime gate is closed.' }",
+      "  if ($LASTEXITCODE -ne 0) { throw 'LLM activation failed' }",
+      "  if ($LASTEXITCODE -ne 0) { Write-Warning 'Cleanup failed. Verify the runtime gate is closed.' }"
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7B1_GEMINI_SMOKE_APPROVAL_DRAFT.md",
+    "headings": [
+      "# 7B.1 — Hồ sơ chờ phê duyệt smoke Gemini"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7B1_GEMINI_VERIFICATION.md",
+    "headings": [
+      "# 7B.1 — Kết quả kiểm chứng Gemini",
+      "## Kiểm tra lại với project Dự án Gemini 2",
+      "## Thực thi có điều kiện theo gemini-smoke-7b1-001",
+      "## Sau khi operator recreate",
+      "## Kết quả sau kích hoạt",
+      "## Kiểm tra ổn định sau HTTP 504",
+      "## Smoke thật theo approval 002"
+    ],
+    "status_lines": [
+      "**Trạng thái: tích hợp đạt kiểm thử offline; smoke thật BLOCKED.**",
+      "| Test Gemini và LLM | 20 passed, dùng SDK thật với HTTP mock cho Gemini |",
+      "| Regression | 131 passed, 10 skipped, 3 cảnh báo deprecation |",
+      "Cascade A acceptance `8cc314768cf9c12e300243a20669ad28` nằm ngoài 10 trace frozen. Hai snapshot khớp manifest và schema, Single là tập con Order của Cross, với 3 event UNKNOWN và 5 event PARTIAL. Payload gửi provider qua `prepare` chỉ giữ ID kỹ thuật, thời gian và trường log theo schema cùng allowlist nội dung; không có nhãn hoặc thông tin kích hoạt. Hai GET cục bộ trả HTTP 200 và payload hash khớp snapshot. Integrity đạt 8/8 frozen, 190/190 cohort, 95/95 acceptance, 88/88 historical và 63/63 MeCoLog.",
+      "Kết quả vẫn **BLOCKED**. Container đang chạy báo provider `mock`, thiếu `GEMINI_API_KEY` và SDK. Quota của Dự án Gemini 2 chưa có bằng chứng AI Studio. Ledger ghi 0 lượt gọi, 0 USD; chưa có output, token hoặc latency từ provider. Trạng thái 7B.2 chưa sẵn sàng.",
+      "Đã lưu quota theo số liệu operator chép lại từ AI Studio (RPM 0/15, TPM 0/250000, RPD 0/500) cùng thời điểm ghi nhận UTC. Phiên này chỉ nhận tệp văn bản nên thời điểm chụp và ảnh gốc chưa được đối chiếu. Integrity kiểm tra lại đạt 8/8 frozen, 190/190 cohort, 95/95 acceptance, 88/88 historical, 63/63 MeCoLog. SHA-256 hai input snapshot khớp hồ sơ.",
+      "**BLOCKED ở bước kích hoạt.** PowerShell của Codex không kế thừa key. [Khối kích hoạt](BENCHMARK_7B1_GEMINI_SETUP.md#phê-duyệt-gemini-smoke-7b1-001) ghi hai mốc UTC khi operator khởi chạy, không gửi POST. Ledger vẫn ghi 0 Gemini, 0 OpenAI, 0 evaluation calls và 0 USD. Runtime vẫn an toàn ở trạng thái external tắt. 7B.2 chưa sẵn sàng.",
+      "Đã dừng riêng LLM, xác minh container exited và cổng 8016 từ chối kết nối. Cấu hình disabled chưa được áp dụng lại cho một runtime đang chạy. Không khởi động lại container đã kích hoạt. Integrity postflight đạt 8 frozen, 190 cohort, 95 acceptance, 88 historical và 63 MeCoLog. Trạng thái `BLOCKED_CONTEXT_PREFLIGHT`, 7B.2 chưa sẵn sàng.",
+      "Integrity đạt 8/8 frozen, 190/190 cohort, 95/95 acceptance, 88/88 historical và 63/63 MeCoLog. LLM vẫn healthy với external tắt và cap 0. 0 Gemini, 0 OpenAI, 0 evaluation calls, 0 USD. [Approval 002](../experiments/gemini_smoke_7b1/gemini-smoke-7b1-002.json) chờ operator và quota mới. Không tái sử dụng 001.",
+      "Cleanup PASS theo phương án dừng riêng LLM. Docker xác nhận exited và cổng 8016 từ chối kết nối. Runtime với cấu hình disabled chưa được khôi phục. Autoscale demo không được khởi động lại. Approval 002 đã đóng, cấm tái sử dụng. Integrity postflight đạt 8/8 frozen, 190/190 cohort, 95/95 acceptance, 88/88 historical và 63/63 MeCoLog. 7B.2 chưa sẵn sàng."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7B1_OBSERVATION_MISMATCH_FIX.md",
+    "headings": [
+      "# Gemini smoke 006: observation mismatch"
+    ],
+    "status_lines": [
+      "Offline verification: 45 LLM/Gemini/diagnostic/capture tests passed, including a valid"
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7B1_SMOKE_007_RESULT.md",
+    "headings": [
+      "# Gemini smoke 007 result"
+    ],
+    "status_lines": [
+      "Forty-seven related offline tests passed. Live behavior of v3 has not been measured; smoke 008"
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7B1_SMOKE_008_RESULT.md",
+    "headings": [
+      "# Gemini smoke 008 result"
+    ],
+    "status_lines": [
+      "response passed offline.",
+      "observed affected service. Forty-eight related offline tests passed. The v4 image and smoke 009"
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7B1R_PROVIDER_DIAGNOSTICS.md",
+    "headings": [
+      "# 7B.1R — Chẩn đoán lỗi Gemini",
+      "## Audit adapter",
+      "## Diagnostics nội bộ"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7B1R_VERIFICATION.md",
+    "headings": [
+      "# 7B.1R — Kiểm chứng offline"
+    ],
+    "status_lines": [
+      "| Regression | 145 PASS, 10 skipped, 0 FAIL, 1 cảnh báo deprecation |",
+      "| Integrity | 8/8 frozen, 190/190 cohort, 95/95 acceptance, 88/88 historical, 63/63 fingerprints |"
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7B1S_READINESS.md",
+    "headings": [
+      "# 7B.1S readiness",
+      "## Hành động tiếp theo"
+    ],
+    "status_lines": [
+      "Cleanup và integrity đều đạt. External endpoint không phục vụ do LLM container đã dừng. Formal benchmark vẫn đóng. Không có evaluation metric."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7B1S_SMOKE_RECOVERY_PLAN.md",
+    "headings": [
+      "# 7B.1S — Kế hoạch recovery Gemini",
+      "## Kiểm chứng trước activation",
+      "## Trình tự sau khi được phê duyệt"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_7B1S_SMOKE_RECOVERY_RESULTS.md",
+    "headings": [
+      "# 7B.1S — Kết quả smoke Gemini"
+    ],
+    "status_lines": [
+      "Integrity PASS: 8/8 frozen, 190/190 cohort, 95/95 acceptance, 88/88 historical, 63/63 MeCoLog. Historical approvals 001/002 khớp checksum đã ghi. Formal benchmark giữ nguyên trạng thái khóa."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_COLLECTION.md",
+    "headings": [
+      "# Thu thập có kiểm soát"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_DESIGN.md",
+    "headings": [
+      "# Thiết kế benchmark LLM độc lập"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_INDEPENDENCE.md",
+    "headings": [
+      "# Độc lập và leakage"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_QUALITY_REPORT.md",
+    "headings": [
+      "# Chất lượng pilot 7A.1"
+    ],
+    "status_lines": [
+      "Cascade cần User 200, Product 503, Order 502 và event Order báo Product dependency attempt failed. Chỉ HTTP 502 không đủ xác nhận behavior. Behavior check đạt cả bốn. Bốn sidecar label vẫn UNVERIFIED vì chưa có reviewer độc lập xác nhận nguyên nhân và chuỗi nhân quả. Trường root cause để null. Ground truth nằm riêng ngoài snapshots, logs, Context và inference."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_READINESS.md",
+    "headings": [
+      "# Readiness giai đoạn 7A",
+      "## Kiểm chứng ngoại tuyến"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BENCHMARK_SAMPLE_SIZE_PLAN.md",
+    "headings": [
+      "# Kế hoạch quy mô benchmark"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/BOUNDED_COMPLETENESS.md",
+    "headings": [
+      "# Completeness có giới hạn"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/COMPLETENESS_INTEGRATION.md",
+    "headings": [
+      "# Context API completeness v2"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/CONTEXT_API.md",
+    "headings": [
+      "# Context API",
+      "## PowerShell"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/CONTEXT_ARCHITECTURE.md",
+    "headings": [
+      "# Cross-service Context Retrieval"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/CONTEXT_COMPLETENESS.md",
+    "headings": [
+      "# Quy tắc trace completeness"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/CONTEXT_VERIFICATION.md",
+    "headings": [
+      "# Kiểm chứng Context Service",
+      "## Cascade minh họa",
+      "## File và tái lập"
+    ],
+    "status_lines": [
+      "Trace `09b71700f5dca84ec31f133b92b2ba91` trả năm event ở cross-service. Timeline có User 200, Product 503, Order báo dependency attempt failed/exhausted, và Order hoàn thành với 502. Cạnh Order → Product có source là event `dependency_attempt_failed`. User 200 là quan sát server; liên kết Order → User chưa được xác minh từ index. Cross-service là PARTIAL. Trong ba truy vấn single-service, User có một event, Product một event và Order ba event; mỗi tập ID đúng bằng tập index theo service. Single-service Product trả `services=[\"product\"]`, `event_count=1`, status HTTP quan sát 503 và completeness UNKNOWN."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/DETECTION_ARCHITECTURE.md",
+    "headings": [
+      "# Kiến trúc Detection API",
+      "## Chạy bằng PowerShell"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/DETECTION_VERIFICATION.md",
+    "headings": [
+      "# Kiểm chứng giai đoạn 3",
+      "## Docker và truy vấn thật",
+      "## Test, checkpoint và blocker",
+      "## File mới và cập nhật",
+      "## Tái lập bằng PowerShell"
+    ],
+    "status_lines": [
+      "- Pytest **23/23** trong 38,20 giây với ba cảnh báo deprecation từ Starlette và Drain gốc. Chạy PostgreSQL 16 riêng tại 55439 cho regression integration. Các test mới bao phủ exact query, PIT, dedup, timestamp, API contract, padding, truncation, OOV, checkpoint checksum, inference context với stub, prototype và leakage."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/DOMAIN_SHIFT_ANALYSIS.md",
+    "headings": [
+      "# Phân tích domain shift"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/ELK_SETUP.md",
+    "headings": [
+      "# Elastic Stack local",
+      "## Khởi động",
+      "## Chạy scenario và kiểm chứng",
+      "## Kibana Discover",
+      "## Tắt riêng nhóm logging"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/ELK_VERIFICATION.md",
+    "headings": [
+      "# Kiểm chứng logging tập trung",
+      "## Môi trường và phạm vi",
+      "## Kiểm thử và tính toàn vẹn",
+      "## Kết quả Docker Compose",
+      "## Tài nguyên quan sát",
+      "## File triển khai",
+      "## Sự cố khởi động",
+      "## Giới hạn"
+    ],
+    "status_lines": [
+      "Audit checksum trước và sau triển khai khớp 63 file nghiên cứu, gồm 9 file Python gốc. Frozen protocol SHA-256 vẫn là `308e29ba2c48ff92c4ea3230206c99194daeb1e85a5832088c5b635c8285c63b`. Audit chỉ băm bytes của các artifact được bảo vệ."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/GROUND_TRUTH_PROTOCOL.md",
+    "headings": [
+      "# Ground truth độc lập"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/GROUND_TRUTH_VERIFICATION.md",
+    "headings": [
+      "# Hồ sơ xác minh ground truth"
+    ],
+    "status_lines": [
+      "Hai run Cascade khai báo cấu hình Product unavailable. Product SERVER trả 503, Order CLIENT ghi dependency attempt failed cho Product trên span cha của Product SERVER, Order root trả 502. Điều này hỗ trợ giả thuyết Product lookup unavailable là nguyên nhân gần của lỗi Order. Receipt collector ghi hành vi phù hợp với cấu hình. Không có bản ghi độc lập chứng minh fault toggle đã được kích hoạt đúng thời điểm; sự kiện HTTP 502 tự nó chỉ là triệu chứng. Không phát hiện bằng chứng mâu thuẫn trong bốn run."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/HUMAN_REVIEW_WORKFLOW.md",
+    "headings": [
+      "# Nhập quyết định reviewer"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/INCIDENT_API_CONTRACT.md",
+    "headings": [
+      "# Incident Management API",
+      "## Authentication",
+      "## Dashboard và đếm số liệu"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/INCIDENT_DASHBOARD.md",
+    "headings": [
+      "# Incident Dashboard 10.2",
+      "## Phần 1 — Khởi động",
+      "## Phần 2 — Danh sách và bộ lọc",
+      "## Phần 3 — Xem báo cáo và bằng chứng",
+      "## Phần 4 — Kiểm chứng và tạo dữ liệu demo",
+      "## Phần 5 — Ảnh và chú thích báo cáo",
+      "## Phần 6 — API và phạm vi vận hành"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/INCIDENT_GEMINI_RESULTS.md",
+    "headings": [
+      "# Incident Dashboard với Gemini thật",
+      "## Kết quả quan sát",
+      "## Đối chiếu nhận định với bằng chứng",
+      "### Cascade",
+      "### Normal",
+      "### Timeout",
+      "## Thời gian và cấu hình",
+      "## Các phần đã triển khai",
+      "## Hướng dẫn thực hiện từng phần",
+      "### Phần 1 — Mở kết quả đã chạy",
+      "### Phần 2 — Thu trace mới khi cần tái lập",
+      "### Phần 3 — Chạy Gemini có giới hạn",
+      "### Phần 4 — Kiểm thử offline",
+      "## Ảnh dùng trong báo cáo"
+    ],
+    "status_lines": [
+      "Các bản ghi thất bại giữ snapshot và trạng thái `FAILED` cho evidence validation. Nội dung model chưa qua validation không được lưu thành báo cáo đã kiểm chứng. Dữ liệu quan sát chỉ ra Order timeout và Product hoàn tất sau đó. Cần thêm số liệu thời gian xử lý hoặc quan sát nội bộ để xác minh đầy đủ cơ chế gây chậm.",
+      "| `07-timeout-validation-failed.jpg` | Đầu ra Timeout Cross-service bị từ chối với mã INVALID_MODEL_OUTPUT, snapshot context vẫn được giữ để điều tra. |"
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/LLM_API.md",
+    "headings": [
+      "# LLM Analysis API",
+      "## Chạy bằng PowerShell"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/LLM_ARCHITECTURE.md",
+    "headings": [
+      "# Kiến trúc LLM Analysis Service"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/LLM_EVALUATION_PROTOCOL.md",
+    "headings": [
+      "# Protocol LLM-Single và LLM-Cross"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/LLM_EVALUATION_READINESS.md",
+    "headings": [
+      "# Readiness cho đánh giá LLM",
+      "## Khoảng trống nghiên cứu Detection"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/LLM_EVALUATION_RUBRIC.md",
+    "headings": [
+      "# Rubric chấm báo cáo LLM",
+      "## Định nghĩa thao tác"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/LLM_EVIDENCE_VALIDATION.md",
+    "headings": [
+      "# Kiểm tra bằng chứng"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/LLM_PROMPT_DESIGN.md",
+    "headings": [
+      "# Prompt design"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/LLM_VERIFICATION.md",
+    "headings": [
+      "# Kiểm chứng giai đoạn 5",
+      "## File"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/LOG_SCHEMA.md",
+    "headings": [
+      "# Schema log ứng dụng"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/LOG_TO_SESSION_DESIGN.md",
+    "headings": [
+      "# Thiết kế truy xuất log cho DetectionSession"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/MECOLOG_HANDOFF.md",
+    "headings": [
+      "# Khảo sát MeCoLog và ranh giới tích hợp",
+      "## Dependency và artifact cho inference sau này"
+    ],
+    "status_lines": [
+      "- **Vocabulary.** Dùng bảng ánh xạ và checksum đi kèm checkpoint. Giữ nguyên ID OOV và padding. Kích thước giống nhau vẫn có thể sai ánh xạ. Tái fit vocabulary phải được đánh giá như một biến thể có checkpoint tương thích."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/MECOLOG_INTEGRATION.md",
+    "headings": [
+      "# Tích hợp MeCoLog"
+    ],
+    "status_lines": [
+      "| `preprocess/parameters.py`, `preprocess/npz_io.py` | Extraction, mã hóa tham số, checksum frozen vocabulary và schema tensor |"
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/MICROSERVICES_DATASET_PROTOCOL.md",
+    "headings": [
+      "# Protocol dataset Microservices",
+      "## Chia tập và khóa evaluation"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/MICROSERVICES_PARSER.md",
+    "headings": [
+      "# Parser Microservices"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/MICROSERVICES_PREPROCESSING.md",
+    "headings": [
+      "# Tiền xử lý log Microservices"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/MONITORING_DASHBOARD.md",
+    "headings": [
+      "# Monitoring Dashboard 10.1",
+      "## Phần 1 — Khởi động và kiểm tra dữ liệu",
+      "## Phần 2 — Tạo hoặc import dashboard",
+      "## Phần 3 — Nghiệm thu và ảnh báo cáo"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/N8N_ARCHITECTURE.md",
+    "headings": [
+      "# Kiến trúc điều phối sự cố",
+      "## Interface detection cho tương lai"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/N8N_SETUP.md",
+    "headings": [
+      "# Thiết lập n8n local"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/N8N_VERIFICATION.md",
+    "headings": [
+      "# Kiểm chứng n8n",
+      "## Production webhook",
+      "## File triển khai",
+      "## Giới hạn"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/N8N_WORKFLOW.md",
+    "headings": [
+      "# Workflow scenario incident"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/PAIRED_EVALUATION.md",
+    "headings": [
+      "# Phân tích Single–Cross theo cặp"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/PRODUCER_EVENT_ACCOUNTING.md",
+    "headings": [
+      "# Accounting phía producer"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/PROJECT_PROGRESS.md",
+    "headings": [
+      "# Tiến độ sau merge và kế hoạch tiếp theo",
+      "## Kết quả tích hợp mới nhất",
+      "## Trạng thái các hạng mục",
+      "## Thứ tự thực hiện"
+    ],
+    "status_lines": [
+      "Lịch sử nền gồm baseline `khanh` (`a327273`), kế thừa `main`/`nga` (`bf283db`) và mã Stage 9.1–9.7 từ `feature/microservices-detection` (`4dcc80f`). Các phép thử unit/offline sau gộp từng đạt 325 passed / 4 skipped trên 22 bộ test lõi và Stage 9.1–9.6. Sáu bộ audit benchmark cũ đạt 29 passed và `tools/audit_research.py` đạt 63 file. Phép thử freeze của Stage 9.7 đã ghi nhận lệch baseline cũ. Cần kiểm tra lại freeze theo baseline tích hợp khi tiếp tục chiến dịch đó.",
+      "| Thực nghiệm LLM Single/Cross-service | Run phát triển v4 hoàn tất 10 cặp/20 đầu ra hợp lệ; chưa chấm độc lập | `experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/summary.json`: 20/20 slot, 25 API attempts, 5 retries. Cross `ANALYZED` 6/10, Single 2/10; chưa được gọi là accuracy. Nhãn tham chiếu còn `DERIVED_UNVERIFIED`, formal split còn `BLOCKED_PROTOCOL_MISMATCH`. Xem `BENCHMARK_7A8R_V4_DEVELOPMENT_RESULTS.md`. |"
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/REAL_LLM_SETUP.md",
+    "headings": [
+      "# Cấu hình OpenAI provider"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/REAL_LLM_VERIFICATION.md",
+    "headings": [
+      "# Kiểm chứng provider thật",
+      "## Cấu hình và kiểm soát đã kiểm tra",
+      "## Regression và mock trên Compose"
+    ],
+    "status_lines": [
+      "**BLOCKED_MISSING_CREDENTIALS.** Process kiểm chứng thiếu cả `OPENAI_API_KEY` và `LLM_MODEL`. Lệnh preflight đã dừng với mã thoát 2 trước khi mở kết nối hoặc tạo artifact real. Do đó không xác minh được quyền truy cập API hoặc model. Không hiển thị giá trị credential."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/REAL_TELEMETRY_RECEIPTS.md",
+    "headings": [
+      "# Telemetry receipt v1"
+    ],
+    "status_lines": [
+      "Smoke thật: [receipt, telemetry và snapshot](../experiments/benchmark_7a3_smoke/) · [checksum](../experiments/benchmark_7a3_smoke/checksum_manifest.json). Mỗi file dùng timestamp UTC. Application logging, OTel, Filebeat và ingest pipeline không có instrumentation mới; thay đổi chỉ nằm ở collector và Context v2."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/SCORING_READINESS.md",
+    "headings": [
+      "# Compatibility gate và trạng thái chấm điểm",
+      "## Kết quả pilot",
+      "## Tái lập"
+    ],
+    "status_lines": [
+      "| Checkpoint integrity | Băm checkpoint trước/sau và audit 63 fingerprint nghiên cứu |"
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/STAGE_9_1_RULE_BASED_DETECTION.md",
+    "headings": [
+      "# Stage 9.1 — Rule-based anomaly detection",
+      "## Field mapping",
+      "## Luật",
+      "## API",
+      "## Chạy và kiểm thử",
+      "# Trong một PowerShell khác, thay trace ID bằng trace của stack cô lập."
+    ],
+    "status_lines": [
+      "& $python -B -m tools.check_stage_9_1_integrity"
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/STAGE_9_1_SCOPED_INTEGRITY.md",
+    "headings": [
+      "# Stage 9.1 — Scoped integrity",
+      "## Kiểm tra trước và sau triển khai",
+      "## Sai lệch LLM đã được ghi nhận"
+    ],
+    "status_lines": [
+      "# Stage 9.1 — Scoped integrity",
+      "& $python -B -m tools.check_stage_9_1_integrity",
+      "| `benchmark_7a1_pilot_seed124` | `checksum_manifest.json` | 33 |",
+      "| `benchmark_7a2_verification` | `checksum_manifest.json` | 9 |",
+      "| `benchmark_7a3_smoke` | `checksum_manifest.json` | 4 |",
+      "| `benchmark_7a3b_smoke` | `checksum_manifest.json` | 4 |",
+      "| `benchmark_7a5/normal_a_integration_smoke` | `bundle_sha256.json`, `checksum_manifest.json` | 15, 10 |",
+      "| `benchmark_7a5/processing_a_development_pilot` | `bundle_sha256.json`, `checksum_manifest.json` | 18, 12 |",
+      "Scoped check đối chiếu nội dung hai tệp LLM với Git blob baseline sau quy đổi CRLF sang LF. Bước này xác minh baseline đã được phê duyệt và giữ trạng thái `LLM_SOURCE_DIGEST_MISMATCH` đối với plan. Full validator vẫn dùng SHA-256 byte gốc và giữ `FULL_LLM_BENCHMARK_INTEGRITY_FAIL`."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/STAGE_9_2_HYBRID_DETECTION_ROUTER.md",
+    "headings": [
+      "# Stage 9.2 — Hybrid Detection Router",
+      "## Quyết định routing",
+      "## Readiness, compatibility và fallback",
+      "## API",
+      "## Chạy và kiểm thử",
+      "# Trong một PowerShell khác",
+      "## Bàn giao Monitoring Worker"
+    ],
+    "status_lines": [
+      "& $python -B -m tools.check_stage_9_1_integrity",
+      "Kiểm thử gồm 25 unit PASS, 10 API integration PASS và 62 Stage 9.1 regression PASS. 10 PostgreSQL integration SKIP vì không cấp isolated DB. Docker Compose `config --quiet` qua, còn build image và live Docker/Elasticsearch là `NOT_TESTED_LIVE`. Không có Gemini calls, OpenAI calls hoặc live fault injection. Scoped integrity PASS. Full benchmark vẫn báo sai hai digest LLM và historical 88/88 vẫn `HISTORICAL_SCOPE_UNRESOLVED`."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/STAGE_9_3_AUTOMATIC_LOG_MONITORING.md",
+    "headings": [
+      "# Stage 9.3 — Automatic log monitoring",
+      "## Mapping và polling",
+      "## Dedup và lifecycle",
+      "## Detection Event và bàn giao Stage 9.4",
+      "## Cấu hình và vận hành",
+      "# Cấp MONITORING_ES_URL, MONITORING_ES_API_KEY và MONITORING_DETECTION_URL",
+      "# từ môi trường Elasticsearch/Hybrid cô lập trước khi bật."
+    ],
+    "status_lines": [
+      "`--status` đọc SQLite chỉ đọc, báo ready sau poll thành công, degraded khi backend lỗi hoặc heartbeat quá hạn, và phân biệt disabled, stopped, failed. Detection health được cập nhật qua kết quả gọi thật, không probe khi không có trace. Status có checkpoint times, queue, in-flight, event counts, conflicts, late events, retries, outcome counts và tổng latency. SIGINT/SIGTERM dừng nhận page mới và dừng lập lịch mới; worker chờ request hiện tại theo deadline, đóng PIT và clients. Trường hợp bị giết giữa chừng được xử lý bằng durable pages và lease expiry.",
+      "& $python -B -m tools.check_stage_9_1_integrity",
+      "Kết quả thực thi gồm 48 monitoring unit PASS, 1 pipeline integration PASS và 97 regression PASS cho Rule Engine, Hybrid, Detection, Context, API contracts và logging. 10 PostgreSQL integration SKIP do không cấp `TEST_PG_ADMIN_URL`. Tổng 146 PASS, 0 FAIL, 10 SKIP, một cảnh báo deprecation từ Starlette. Scoped integrity PASS. Full LLM benchmark vẫn dừng tại hai digest đã ghi nhận và historical 88/88 giữ `HISTORICAL_SCOPE_UNRESOLVED`. Gemini, OpenAI và live fault injection đều bằng 0.",
+      "Compose overlay dùng project-scoped volume và network, không publish port. Kiểm tra cấu hình bằng `docker compose -p thesis-stage93-config --profile monitoring -f compose.yaml -f compose.logging.yaml -f compose.detection.yaml -f compose.monitoring.yaml config --quiet` với biến nội suy fixture hoặc cấu hình cô lập. Lượt kiểm tra không khởi động stack. Image build và Docker/Elasticsearch live là `NOT_TESTED_LIVE`."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/STAGE_9_4_CONTEXT_INTEGRATION.md",
+    "headings": [
+      "# Stage 9.4 — Automatic context integration",
+      "## Consumption, eligibility và readiness",
+      "## API, evidence và privacy",
+      "## Persistence, retry và bàn giao Stage 9.5",
+      "## Cấu hình, status và PowerShell",
+      "# Trong PowerShell khác có cùng cấu hình"
+    ],
+    "status_lines": [
+      "& $python -B -m tools.check_stage_9_1_integrity",
+      "Compose overlay có profile riêng, dùng cùng named volume **trong cùng Compose project cô lập** với Monitoring và không mở host port. Khởi tạo DB Monitoring trước khi bật Context Integration. Không dùng overlay trên stack shared. Kiểm tra tĩnh bằng `docker compose -p thesis-stage94-config --profile monitoring --profile context-integration -f compose.yaml -f compose.logging.yaml -f compose.detection.yaml -f compose.context.yaml -f compose.monitoring.yaml -f compose.context-integration.yaml config --quiet` với biến nội suy fixture hoặc cấu hình cô lập. Docker image build và Docker/Elasticsearch live ở trạng thái `NOT_TESTED_LIVE`."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/STAGE_9_5_N8N_INTEGRATION.md",
+    "headings": [
+      "# Stage 9.5 — Automatic n8n workflow integration",
+      "## Workspace n8n",
+      "## Job, snapshot và failure policy",
+      "## Cấu hình và chạy"
+    ],
+    "status_lines": [
+      "& $python -B -m tools.check_stage_9_1_integrity",
+      "Offline tests dùng Elasticsearch mock, FastAPI Hybrid và Context, SQLite tạm và n8n HTTP stub chuyển request tới Mock Analysis FastAPI thật. Kiểm tra tĩnh workflow export dựa trên node versions đang dùng ở repo và các nhánh success/error. Import và thực thi n8n thật, Docker image build và Elasticsearch live ở trạng thái `NOT_TESTED_LIVE`."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/STAGE_9_6_INCIDENT_MANAGEMENT.md",
+    "headings": [
+      "# Stage 9.6 — Incident Management",
+      "## Capture, migration và correlation",
+      "## Lifecycle và bằng chứng",
+      "## Cấu hình và vận hành",
+      "# Cấp INCIDENT_API_TOKEN, INCIDENT_STORAGE_PATH và INCIDENT_SOURCE_STORAGE_PATH.",
+      "## Bàn giao"
+    ],
+    "status_lines": [
+      "Source SQLite dùng outbox riêng với stream identity, FIFO, lease và bounded retry. Worker serialize từng handoff để giữ thứ tự. Destination lưu receipt theo source stream và outbox ID trong cùng transaction với incident/revision. Acknowledge ở source sau commit destination. Crash ở giữa có thể replay, và receipt chặn ghi trùng. Hai database không có transaction chung. Khi retry storage hết giới hạn, source giữ row `FAILED`; operator có thể đối chiếu receipt, sửa lỗi storage và chọn replay cùng ID trong môi trường kiểm soát. Worker không tự reset hoặc xóa dữ liệu.",
+      "& $python -B -m tools.check_stage_9_1_integrity",
+      "Compose overlay `compose.incident-management.yaml` dùng profile `incident-management`, network nội bộ, cổng loopback 18017, named volume `incident-data` chung với scenario adapter **trong cùng project cô lập** và mount source `monitoring-data`. Không dùng shared database hoặc khởi động shared stack để test. Docker image build, Elasticsearch live và n8n live là `NOT_TESTED_LIVE`. Regression offline bao phủ n8n HTTP stub và Mock Analysis FastAPI thật.",
+      "Kết quả thực thi gồm 15 unit/API PASS, 11 pipeline integration PASS và 258 regression PASS. Tổng 284 PASS, 0 FAIL, 10 PostgreSQL SKIP do không cấp DB cô lập và một cảnh báo deprecation từ Starlette. Compose `config --quiet` đạt. Scoped integrity PASS với frozen 8/8, cohort 190/190, acceptance 95/95, MeCoLog 63/63 và 11 historical manifests. Full LLM validator vẫn dừng ở hai digest đã biết; mốc historical 88/88 giữ `HISTORICAL_SCOPE_UNRESOLVED`. Gemini calls, OpenAI calls và live fault injection đều bằng 0."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/STAGE_9_7_E2E_TEST_PLAN.md",
+    "headings": [
+      "# Stage 9.7 — E2E test plan"
+    ],
+    "status_lines": [
+      "| E2E-10/11 | Isolated Context or Mock Analysis outage, preserve incident and truthful pending/failed/unknown status. |",
+      "| E2E-12 | Malformed evidence; blocked pending separate fixture and approval. |",
+      "Processing uses the post-lookup hook. The before-lookup hook adds a stage field that the existing ingest allowlist rejects. Timeout uses inherited Order and Product settings, a 2-second caller deadline, a 2.25-second Product delay and two attempts. Database failure is an Order request DSN failure, not a server crash. Cascade evidence indicates propagation, not verified causation. If R07 evidence is missing, preserve that limitation and mark the applicable expectation partial or failed."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/STAGE_9_7_READINESS.md",
+    "headings": [
+      "# Stage 9.7A — Readiness report"
+    ],
+    "status_lines": [
+      "- Scoped Microservices integrity passes. Full LLM benchmark still fails at the two known source digests. Historical 88/88 remains HISTORICAL_SCOPE_UNRESOLVED.",
+      "Windows execution policy blocked direct invocation of the optional .ps1 wrapper. The Python module was executed from PowerShell, and the wrapper was parsed through the PowerShell AST without changing execution policy.",
+      "Offline regression covered the 284 passing Stage 9.1–9.6 tests and 19 Stage 9.7 preflight tests. The 10 PostgreSQL integration tests remain skipped because the isolated database was not started. There were no failures and one existing Starlette deprecation warning."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/docs/STAGE_9_7_RUNTIME_SETUP.md",
+    "headings": [
+      "# Stage 9.7 — Isolated runtime setup",
+      "## Read-only PowerShell",
+      "## After separate 9.7B approval only",
+      "# Wait for owned ES and PostgreSQL to become healthy.",
+      "# Import and publish in the isolated n8n UI, then authorize the declared production probe.",
+      "# Separately authorized PostgreSQL integration suite."
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/SUPPORT_PROTOCOL.md",
+    "headings": [
+      "# Thiết kế protocol support Microservices"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/TELEMETRY_COMPLETENESS_PROTOCOL.md",
+    "headings": [
+      "# Protocol completeness có thể kiểm chứng"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/VERIFICATION.md",
+    "headings": [
+      "# Kiểm chứng giai đoạn 1"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "thesis-log-anomaly/docs/WATERMARK_DESIGN.md",
+    "headings": [
+      "# Thiết kế watermark"
+    ],
+    "status_lines": [
+      "4. Trước khi nối Context với proof, thêm trust boundary xác minh nguồn receipt, khóa trace và các checksum. Chỉ cấp COMPLETE cho snapshot cross-service mới có đủ bằng chứng. Giữ kết quả lịch sử."
+    ]
+  },
+  {
+    "path": "thesis-log-anomaly/README.md",
+    "headings": [
+      "# Thesis Log Anomaly Lab",
+      "## Chạy stack",
+      "## Giai đoạn 2 — Logging tập trung",
+      "## Fault injection",
+      "## Kiểm thử",
+      "## Giai đoạn 3 — Detection API",
+      "## Giai đoạn 3B — Domain compatibility",
+      "## Giai đoạn 4 — Cross-service Context Retrieval",
+      "## Giai đoạn 5 — Scenario-triggered LLM analysis",
+      "## Giai đoạn 6 — n8n orchestration",
+      "## Giai đoạn 7A — Chuẩn bị benchmark độc lập",
+      "## Giai đoạn 7A.1 — Pilot thu thập có kiểm soát",
+      "## Giai đoạn 7A.2 — Xác minh nhãn và completeness",
+      "## Giai đoạn 7A.3 — Receipt thật và nhập phiếu reviewer",
+      "## Giai đoạn 7A.3B — Producer event accounting",
+      "## Giai đoạn 7A.4 — Mở rộng có kiểm soát",
+      "## Tài liệu tham chiếu"
+    ],
+    "status_lines": [
+      "Chạy .\\.venv\\Scripts\\python.exe -B .\\tools\\audit_research.py để kiểm tra checksum nguồn nghiên cứu. MeCoLog inference, Context Retrieval, LLM và n8n thuộc các giai đoạn sau."
+    ]
+  },
+  {
+    "path": "tuanmartin-MeCoLog-8c446ac/docs/preprocessing_assumptions.md",
+    "headings": [
+      "# Quyết định của bản smoke test"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "tuanmartin-MeCoLog-8c446ac/docs/preprocessing_design.md",
+    "headings": [
+      "# Thiết kế preprocessing BGL → HDFS"
+    ],
+    "status_lines": [
+      "Manifest chỉ được ghi sau khi hoàn tất xuất bốn split. Khi một lần chạy thất bại giữa chừng, dùng thư mục mới cho lần chạy tiếp theo. File NPZ được xác thực trước khi ghi. Mapping JSONL liên kết line ID tính từ 1 tại file raw của từng domain, EventId và EventTemplate. Manifest lưu path đầu vào, seed, thống kê lớp, số session bị loại và bảng vocabulary có checksum."
+    ]
+  },
+  {
+    "path": "tuanmartin-MeCoLog-8c446ac/docs/smoke_test_plan.md",
+    "headings": [
+      "# Kế hoạch smoke test CPU trên PowerShell"
+    ],
+    "status_lines": [
+      "  if ($LASTEXITCODE -ne 0) { throw 'Smoke training failed' }",
+      "  if ($LASTEXITCODE -ne 0) { throw 'Smoke evaluation failed' }"
+    ]
+  },
+  {
+    "path": "tuanmartin-MeCoLog-8c446ac/README.md",
+    "headings": [
+      "# MecoLog",
+      "## Requirements",
+      "## Installation",
+      "## Run",
+      "## Input and Output",
+      "### Input",
+      "### Output"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/BASELINE100_PROTOCOL.md",
+    "headings": [
+      "# Protocol HDFS_v1 cho baseline BGL",
+      "## PowerShell"
+    ],
+    "status_lines": [
+      "if ($LASTEXITCODE -ne 0) { throw 'HDFS protocol failed' }",
+      "if ($LASTEXITCODE -ne 0) { throw 'Baseline training failed' }",
+      "Wrapper baseline chạy meta_train.py gốc trên BGL_training.npz duy nhất. Kiểm tra APCL và gradient trước clipping từng episode. Ngân sách train là 120 giây và 1 GiB peak working set, được kiểm tra trong vòng lặp. Audit lưu đủ CLI, loss, gradient, checksum và strict-load. Checkpoint được chọn trước theo quy tắc lấy episode 100."
+    ]
+  },
+  {
+    "path": "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_evaluation_locked_seed123/FINAL_REPORT.md",
+    "headings": [
+      "# Báo cáo sự cố final evaluation"
+    ],
+    "status_lines": [
+      "Lượt chạy tiến qua vòng 40 tổ hợp phương pháp và seed trong bộ nhớ. Kiểm tra weights và hash đầu vào cuối vòng chạy đã qua. Tại giai đoạn predictions_integrity, ghi final_support_seeds.json dừng ở trường short. Bộ đếm được tạo từ biểu thức so sánh NumPy và có kiểu int32. json.dump không tuần tự hóa được kiểu đó. Traceback nằm trong incident.json. File support JSON ghi dở được giữ để bảo toàn audit trail.",
+      "Đối chiếu checksum sau sự cố xác nhận 16 file được bảo vệ khớp, gồm chín file Python gốc, bốn NPZ cũ, checkpoint và hai NPZ final. Runner giữ nguyên thư mục kết quả đã tồn tại làm chốt một lần chạy."
+    ]
+  },
+  {
+    "path": "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_evaluation_locked_seed123/RUN.md",
+    "headings": [
+      "# Lệnh đã thực hiện"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/RECOVERY_REPORT.md",
+    "headings": [
+      "# Recovery của final evaluation đã mở",
+      "## Sự cố và kiểm toán",
+      "## Kết quả cuối"
+    ],
+    "status_lines": [
+      "Preflight qua checksum protocol, scorer, checkpoint, code gốc, NPZ và lineage. Strict load đủ 32 tensor. Recovery ghi 40 lượt và 8.000 score/predictions từ 20 seed. Kiểm tra lại CSV xác nhận các metrics và confusion matrix, mỗi phương pháp dùng cùng support ID theo seed, query giữ đúng 200 ID, không overlap, threshold luôn 0, file và weights giữ nguyên. Không có fallback. Dấu vết sự cố cũ giữ nguyên checksum."
+    ]
+  },
+  {
+    "path": "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/RUN.md",
+    "headings": [
+      "# Chạy recovery đã được phê duyệt"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit_seed123/PROTOCOL.md",
+    "headings": [
+      "# Đặc tả khóa trước final",
+      "## Toán học",
+      "## Lấy support và sử dụng độ dài",
+      "## Hợp đồng đánh giá final",
+      "## Chạy lại audit trên PowerShell"
+    ],
+    "status_lines": [
+      "Ở lượt được phê duyệt, kiểm tra lock checksum, scorer, checkpoint, feature manifest, lineage và hash hai NPZ final trước khi nạp mảng. Encode support và query một lần, dùng cùng embedding query cho hai phương pháp và mọi seed. Nhãn query chỉ dùng ở bước tính metrics. Báo đầy đủ từng seed và các chênh lệch theo cặp, cùng số fallback. Không suy ra khoảng tin cậy tổng quát hóa từ 20 lần dùng chung query. Nếu integrity check, strict-load hoặc kiểm tra lineage thất bại, dừng trước khi báo metrics."
+    ]
+  },
+  {
+    "path": "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/prototype_experiments_seed123/RUN.md",
+    "headings": [
+      "# Prototype experiments on HDFS development",
+      "## Design",
+      "## PowerShell"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/RUN.md",
+    "headings": [
+      "# MeCoLog BGL → HDFS, forward trên CPU"
+    ],
+    "status_lines": [
+      "Lần tải đầu dùng URL giao diện Zenodo cho ZIP. Hai tiến trình curl bị đình trệ và được dừng. Tải lại qua API chính thức của cùng record. HDFS tiếp tục bằng HTTP Range từ byte 79.945.728 sau khi lần tải trực tiếp chậm lại. Hai ZIP được kiểm tra byte count và MD5. SBERT giữ revision b404353e5a0ef9cdf6a4500baa81aaec875d4db0. Chỉ lấy safetensors và cấu hình/tokenizer cần thiết. provenance.json ghi nguồn, checksum, lệnh curl ở lượt hoàn tất và thời gian xác minh theo file."
+    ]
+  },
+  {
+    "path": "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/thesis_results/FIGURE_CAPTIONS.md",
+    "headings": [
+      "# Chú thích và dữ liệu cho các hình"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/thesis_results/METHODOLOGY.md",
+    "headings": [
+      "# Phương pháp nghiên cứu",
+      "## Thiết lập và encoder",
+      "## Support sampling và scoring",
+      "## Chi phí tính toán"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/thesis_results/REPRODUCIBILITY.md",
+    "headings": [
+      "# Tính tái lập và minh bạch"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/thesis_results/RESULTS_ANALYSIS.md",
+    "headings": [
+      "# Phân tích kết quả",
+      "## Quan sát",
+      "## Giả thuyết giải thích",
+      "## Giới hạn diễn giải"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/thesis_results/RESULTS_TABLES.md",
+    "headings": [
+      "# Bảng kết quả chính",
+      "## Đối chiếu artifact"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/thesis_results/THESIS_SUMMARY_VI.md",
+    "headings": [
+      "# Tóm tắt kết quả cho khóa luận",
+      "## Phần có thể đưa vào khóa luận"
+    ],
+    "status_lines": []
+  },
+  {
+    "path": "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/thesis_results/THREATS_TO_VALIDITY.md",
+    "headings": [
+      "# Các mối đe dọa đối với tính hợp lệ"
+    ],
+    "status_lines": []
+  }
+]

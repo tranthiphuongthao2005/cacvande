@@ -1,0 +1,192 @@
+[
+  {
+    "id": "A01",
+    "stem": "01_mecolog",
+    "title": "MeCoLog kế thừa",
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/model.py:207-252 (Model)",
+      "tuanmartin-MeCoLog-8c446ac/meta_train.py:28-60 (sample_episode)",
+      "tuanmartin-MeCoLog-8c446ac/meta_test.py:385-393 (compute_prototypes)"
+    ],
+    "contribution": "Kế thừa; wrapper tái lập là phần bổ sung riêng"
+  },
+  {
+    "id": "A02",
+    "stem": "02_drain",
+    "title": "Drain và DrainAdapter",
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/preprocess/parsing.py:39-99 (DrainAdapter)",
+      "tuanmartin-MeCoLog-8c446ac/Drain.py:32-350 (LogParser)"
+    ],
+    "contribution": "Drain là kế thừa; DrainAdapter là wrapper tái lập"
+  },
+  {
+    "id": "A03",
+    "stem": "03_semantic_embedding",
+    "title": "Semantic Embedding",
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/preprocess/embeddings.py:9-31 (embed_templates)",
+      "thesis-log-anomaly/app/mecolog_runtime.py:137-161 (verified_sbert)"
+    ],
+    "contribution": "Kế thừa biểu diễn; wrapper kiểm local snapshot là tái lập"
+  },
+  {
+    "id": "A04",
+    "stem": "04_parameter_embedding",
+    "title": "Parameter Embedding",
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/model.py:84-117 (ParamEncoder)",
+      "tuanmartin-MeCoLog-8c446ac/preprocess/parameters.py:108-121 (encode_parameters)",
+      "tuanmartin-MeCoLog-8c446ac/preprocess/parameters.py:60-81 (extract_parameters)"
+    ],
+    "contribution": "Kế thừa ParamEncoder; wrapper typed preprocessing thuộc tái lập"
+  },
+  {
+    "id": "A05",
+    "stem": "05_gki",
+    "title": "Gated Key Injection (GKI)",
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/model.py:120-204 (ParamAwareEncoderLayer)"
+    ],
+    "contribution": "Kế thừa MeCoLog"
+  },
+  {
+    "id": "A06",
+    "stem": "06_transformer_rope",
+    "title": "Transformer và RoPE",
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/model.py:31-81 (RotaryEmbedding)",
+      "tuanmartin-MeCoLog-8c446ac/model.py:21-28 (apply_rotary_pos_emb)",
+      "tuanmartin-MeCoLog-8c446ac/model.py:120-204 (ParamAwareEncoderLayer)",
+      "tuanmartin-MeCoLog-8c446ac/model.py:207-252 (Model)"
+    ],
+    "contribution": "Kế thừa MeCoLog"
+  },
+  {
+    "id": "A07",
+    "stem": "07_meta_learning",
+    "title": "Meta-learning theo episode trong mã nguồn",
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/meta_train.py:28-60 (sample_episode)",
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/baseline100.py:34-116 (main)"
+    ],
+    "contribution": "Kế thừa episodic learning; baseline100 wrapper tái lập"
+  },
+  {
+    "id": "A08",
+    "stem": "08_apcl",
+    "title": "Asymmetric Prototype Contrastive Loss (APCL)",
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/losses.py:83-155 (asymmetric_prototype_contrastive_loss)"
+    ],
+    "contribution": "Kế thừa MeCoLog"
+  },
+  {
+    "id": "A09",
+    "stem": "09_single_prototype",
+    "title": "Single-Prototype",
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py:41-45 (unit_mean)",
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py:48-54 (score)",
+      "tuanmartin-MeCoLog-8c446ac/meta_test.py:385-393 (compute_prototypes)"
+    ],
+    "contribution": "Kế thừa baseline; locked scorer tái lập"
+  },
+  {
+    "id": "A10",
+    "stem": "10_length_aware_multi_prototype",
+    "title": "Length-Aware Multi-Prototype (LA-MP)",
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py:35-38 (anomaly_partition)",
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py:48-54 (score)",
+      "thesis-log-anomaly/app/prototypes.py:30-62 (PrototypeScorer)"
+    ],
+    "contribution": "Cải tiến phương pháp của nhóm ở inference"
+  },
+  {
+    "id": "A11",
+    "stem": "11_rule_based_detection",
+    "title": "Rule-based Detection",
+    "sources": [
+      "thesis-log-anomaly/app/rule_detection.py:156-203 (detect)",
+      "thesis-log-anomaly/app/rule_detection.py:126-153 (cascade_evidence)"
+    ],
+    "contribution": "Xây dựng mới"
+  },
+  {
+    "id": "A12",
+    "stem": "12_hybrid_detection",
+    "title": "Hybrid Detection",
+    "sources": [
+      "thesis-log-anomaly/app/hybrid_detection.py:128-149 (route)",
+      "thesis-log-anomaly/app/hybrid_detection.py:22-39 (ModelReadiness)",
+      "thesis-log-anomaly/app/hybrid_detection.py:151-179 (score)"
+    ],
+    "contribution": "Xây dựng mới; nối phần nghiên cứu qua readiness gate"
+  },
+  {
+    "id": "A13",
+    "stem": "13_monitoring_worker",
+    "title": "Monitoring Worker",
+    "sources": [
+      "thesis-log-anomaly/app/monitoring_worker.py:23-114 (Worker)",
+      "thesis-log-anomaly/app/monitoring_store.py:67-320 (MonitoringStore)",
+      "thesis-log-anomaly/app/monitoring_models.py:53-66 (make_event)"
+    ],
+    "contribution": "Xây dựng mới"
+  },
+  {
+    "id": "A14",
+    "stem": "14_context_retrieval",
+    "title": "Context Retrieval",
+    "sources": [
+      "thesis-log-anomaly/app/incident_context.py:63-151 (build_context)",
+      "thesis-log-anomaly/app/context_store.py:28-103 (ContextStore)",
+      "thesis-log-anomaly/app/context_integration_models.py:198-241 (build_package)"
+    ],
+    "contribution": "Xây dựng mới"
+  },
+  {
+    "id": "A15",
+    "stem": "15_llm_analysis",
+    "title": "LLM Analysis",
+    "sources": [
+      "thesis-log-anomaly/app/llm_analysis.py:121-157 (prepare)",
+      "thesis-log-anomaly/app/llm_provider.py:104-218 (GeminiProvider)",
+      "thesis-log-anomaly/app/gemini_package_api.py:45-84 (create_gemini_app)"
+    ],
+    "contribution": "Xây dựng mới; sử dụng model bên ngoài qua adapter"
+  },
+  {
+    "id": "A16",
+    "stem": "16_evidence_validation",
+    "title": "Evidence Validation",
+    "sources": [
+      "thesis-log-anomaly/app/llm_analysis.py:166-216 (validate_model)",
+      "thesis-log-anomaly/app/workflow_gemini.py:31-46 (validate_gemini_result)"
+    ],
+    "contribution": "Xây dựng mới"
+  },
+  {
+    "id": "A17",
+    "stem": "17_n8n_workflow",
+    "title": "Workflow n8n và Dispatcher",
+    "sources": [
+      "thesis-log-anomaly/app/workflow_dispatcher.py:78-140 (Dispatcher)",
+      "thesis-log-anomaly/app/gemini_package_api.py:22-42 (GenerationBudget)",
+      "thesis-log-anomaly/app/workflow_models.py:97-114 (validate_result)"
+    ],
+    "contribution": "Xây dựng mới"
+  },
+  {
+    "id": "A18",
+    "stem": "18_incident_management",
+    "title": "Incident Management",
+    "sources": [
+      "thesis-log-anomaly/app/incident_store.py:67-467 (IncidentStore)",
+      "thesis-log-anomaly/app/incident_handoff.py:124-147 (Worker)",
+      "thesis-log-anomaly/app/incident_models.py:34-37 (StatusChange)"
+    ],
+    "contribution": "Xây dựng mới"
+  }
+]

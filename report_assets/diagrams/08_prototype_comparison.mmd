@@ -1,0 +1,17 @@
+flowchart TB
+  shared["Cùng checkpoint, support IDs, query IDs và ngưỡng 0"]
+  single["Single: 1 Normal + 1 Anomaly"]
+  multi["LA-MP: 1 Normal + tối đa 2 Anomaly"]
+  cs["2 cosine / query"]
+  cm["Tối đa 3 cosine / query"]
+  rs["Final: F1 0,6473; FPR 2,65%"]
+  rm["Final: F1 0,7897; FPR 34,15%"]
+  conclusion["Đánh đổi Recall tăng và báo động giả tăng; không khẳng định vượt trội toàn diện"]
+  shared --> single
+  shared --> multi
+  single --> cs
+  multi --> cm
+  cs --> rs
+  cm --> rm
+  rs --> conclusion
+  rm --> conclusion

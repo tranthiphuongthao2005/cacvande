@@ -1,0 +1,28 @@
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.2250\linewidth}>{\RaggedRight\arraybackslash}p{0.2250\linewidth}>{\RaggedRight\arraybackslash}p{0.2250\linewidth}>{\RaggedRight\arraybackslash}p{0.2250\linewidth}}
+\caption{Danh sách Detection Rule}\label{tab:detection-rules}\\
+\toprule
+Rule & Loại & Điều kiện thực tế & Nguồn \\
+\midrule
+\endfirsthead
+\toprule
+Rule & Loại & Điều kiện thực tế & Nguồn \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+R01 & HTTP\_\allowbreak{}SERVER\_\allowbreak{}ERROR & request\_\allowbreak{}completed và status≥500 & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}rule\_\allowbreak{}detection.py:107-123 (event\_\allowbreak{}rules) \\
+R02 & REQUEST\_\allowbreak{}TIMEOUT & dependency\_\allowbreak{}attempt\_\allowbreak{}failed/\allowbreak{}exhausted; error\_\allowbreak{}type=dependency\_\allowbreak{}timeout & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}rule\_\allowbreak{}detection.py:107-123 (event\_\allowbreak{}rules) \\
+R03 & DATABASE\_\allowbreak{}FAILURE & message=database\_\allowbreak{}connection\_\allowbreak{}failed & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}rule\_\allowbreak{}detection.py:107-123 (event\_\allowbreak{}rules) \\
+R04 & PROCESSING\_\allowbreak{}FAILURE & order\_\allowbreak{}processing\_\allowbreak{}failed hoặc request\_\allowbreak{}failed + internal\_\allowbreak{}error & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}rule\_\allowbreak{}detection.py:107-123 (event\_\allowbreak{}rules) \\
+R05 & DEPENDENCY\_\allowbreak{}UNAVAILABLE & dependency\_\allowbreak{}exhausted + dependency\_\allowbreak{}unavailable + dependency thuộc allowlist & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}rule\_\allowbreak{}detection.py:107-123 (event\_\allowbreak{}rules) \\
+R06 & RETRY\_\allowbreak{}EXHAUSTED & message=dependency\_\allowbreak{}exhausted & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}rule\_\allowbreak{}detection.py:107-123 (event\_\allowbreak{}rules) \\
+R07 & CASCADE\_\allowbreak{}FAILURE & Chuỗi downstream 502/\allowbreak{}503 GET endpoint → attempt failed → exhausted → Order POST /\allowbreak{}orders 502; ràng buộc thời gian/\allowbreak{}request & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}rule\_\allowbreak{}detection.py:126-153 (cascade\_\allowbreak{}evidence) \\
+R08 & ERROR\_\allowbreak{}EVENT & ERROR/\allowbreak{}CRITICAL chưa thuộc evidence của rule cụ thể & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}rule\_\allowbreak{}detection.py:156-203 (detect) \\
+\end{longtable}
+\endgroup
+% R07 không chạy khi truncated/invalid/conflicting. Rule có bằng chứng và severity; không xác nhận causal ground truth.
+% Sources: thesis-log-anomaly/app/rule_detection.py

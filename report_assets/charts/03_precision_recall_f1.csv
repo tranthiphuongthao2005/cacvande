@@ -1,0 +1,7 @@
+﻿method,metric,n_seeds,mean,std_ddof1,source
+single,binary_precision,20,0.9602718360071301,0.09711494430844606,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+single,binary_recall,20,0.49000000000000005,5.695323946259567e-17,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+single,binary_f1,20,0.6472632139295437,0.02556811170982805,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+length_two,binary_precision,20,0.7346826008323724,0.12898280448177596,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+length_two,binary_recall,20,0.8674999999999999,0.08521644269308097,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+length_two,binary_f1,20,0.7896586854793746,0.0891093723631211,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv

@@ -1,0 +1,12 @@
+\begin{algorithm}[htbp]
+\caption{Workflow n8n và Dispatcher}\label{alg:n8n-workflow}
+\begin{algorithmic}[1]
+\State Trigger SQLite enqueue\_\allowbreak{}workflow\_\allowbreak{}package tạo job theo package\_\allowbreak{}id unique.
+\State Dispatcher claim job/\allowbreak{}lease và gửi production webhook với binding/\allowbreak{}hash/\allowbreak{}context payload.
+\State n8n Webhook → HTTP Request /\allowbreak{}analyze/\allowbreak{}package → Respond; adapter kiểm token và idempotency/\allowbreak{}replay.
+\State Gemini adapter claim generation budget theo job\_\allowbreak{}id và run\_\allowbreak{}id; expiry/\allowbreak{}maxcalls tồn tại qua restart.
+\State Dispatcher parse/\allowbreak{}validate envelope và commit workflow\_\allowbreak{}results; handoff chỉ đọc committed results.
+\State Timeout có thể là outcome unknown; không tự gọi lại model khi không biết lần trước đã thực thi.
+\end{algorithmic}
+\end{algorithm}
+% Sources: thesis-log-anomaly/app/workflow_dispatcher.py:78-140 (Dispatcher); thesis-log-anomaly/app/gemini_package_api.py:22-42 (GenerationBudget); thesis-log-anomaly/app/workflow_models.py:97-114 (validate_result)

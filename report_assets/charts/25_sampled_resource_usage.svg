@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170mm" height="113.90mm" viewBox="0 0 1000 670">
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="43" font-family="Arial, sans-serif" font-size="26" fill="#172B3A" text-anchor="start" font-weight="bold">Tài nguyên pipeline lấy mẫu</text>
+<text x="50" y="79" font-family="Arial, sans-serif" font-size="18" fill="#526574" text-anchor="start">Giá trị RAM lớn nhất trong 6 snapshot docker stats</text>
+<text x="95" y="139" font-family="Arial, sans-serif" font-size="19" fill="#172B3A" text-anchor="start">MiB</text>
+<line x1="105" y1="530.0" x2="950" y2="530.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="536.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">0</text>
+<line x1="105" y1="460.0" x2="950" y2="460.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="466.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">280</text>
+<line x1="105" y1="390.0" x2="950" y2="390.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="396.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">560</text>
+<line x1="105" y1="320.0" x2="950" y2="320.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="326.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">840</text>
+<line x1="105" y1="250.0" x2="950" y2="250.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="256.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">1,120</text>
+<line x1="105" y1="180.0" x2="950" y2="180.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="186.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">1,400</text>
+<line x1="105" y1="180" x2="105" y2="530" stroke="#475569" stroke-width="1.7"/>
+<line x1="105" y1="530" x2="950" y2="530" stroke="#475569" stroke-width="1.7"/>
+<rect x="115" y="105" width="17" height="17" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1.4"/>
+<text x="141" y="120" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">RAM MiB</text>
+<rect x="157.25" y="260.6875" width="64.5" height="269.3125" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1"/>
+<text x="189.5" y="248.6875" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">1,077</text>
+<text x="189.5" y="558" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="middle">elasticsearch</text>
+<rect x="326.25" y="399.925" width="64.5" height="130.075" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1"/>
+<text x="358.5" y="387.925" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">520</text>
+<text x="358.5" y="558" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="middle">n8n</text>
+<rect x="495.25" y="513.4475" width="64.5" height="16.55250000000001" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1"/>
+<text x="527.5" y="501.4475" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">66</text>
+<text x="527.5" y="558" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="middle">gemini analysis</text>
+<rect x="664.25" y="518.1475" width="64.5" height="11.852499999999964" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1"/>
+<text x="696.5" y="506.14750000000004" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">47</text>
+<text x="696.5" y="558" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="middle">detection service</text>
+<rect x="833.25" y="522.2275" width="64.5" height="7.772500000000036" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1"/>
+<text x="865.5" y="510.22749999999996" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">31</text>
+<text x="865.5" y="558" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="middle">monitoring worker</text>
+<text x="70" y="626.0" font-family="Arial, sans-serif" font-size="16" fill="#526574" text-anchor="start">Không phải peak RAM liên tục; Kibana tạm dừng trong đợt đo.</text>
+</svg>

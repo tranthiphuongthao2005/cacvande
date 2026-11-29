@@ -1,0 +1,11 @@
+\begin{algorithm}[htbp]
+\caption{MeCoLog kế thừa}\label{alg:mecolog}
+\begin{algorithmic}[1]
+\State Tách session và label sidecar theo dataset; kiểm train/\allowbreak{}test không trùng line hoặc session.
+\State Drain sinh template; SBERT sinh semantic vector; encode typed parameters.
+\State Model.encode prepend CLS; ParamEncoder → GKI → RoPE → Transformer.
+\State Meta-training nguồn BGL cập nhật encoder bằng APCL trên episode.
+\State Meta-testing HDFS dựng Normal/\allowbreak{}Anomaly prototypes từ support và chấm query.
+\end{algorithmic}
+\end{algorithm}
+% Sources: tuanmartin-MeCoLog-8c446ac/model.py:207-252 (Model); tuanmartin-MeCoLog-8c446ac/meta_train.py:28-60 (sample_episode); tuanmartin-MeCoLog-8c446ac/meta_test.py:385-393 (compute_prototypes)

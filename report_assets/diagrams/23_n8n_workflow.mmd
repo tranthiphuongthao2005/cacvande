@@ -1,0 +1,14 @@
+flowchart TB
+  queue["SQLite workflow_jobs → Dispatcher claim"]
+  webhook["n8n Detection Webhook<br/>/webhook/detection-gemini-incident"]
+  http["HTTP node → Gemini Adapter /analyze/package"]
+  validate["Binding + generation budget → Gemini → validation"]
+  respond["n8n Respond node → result envelope"]
+  persist["Dispatcher kiểm binding/hash → workflow_results"]
+  handoff["Incident Handoff qua outbox → Incident API"]
+  queue --> webhook
+  webhook --> http
+  http --> validate
+  validate --> respond
+  respond --> persist
+  persist --> handoff

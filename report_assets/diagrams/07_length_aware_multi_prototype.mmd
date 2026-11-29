@@ -1,0 +1,21 @@
+flowchart TB
+  support["Support: embedding + label + true length"]
+  normal["Normal → centroid cN"]
+  short["Anomaly: length ≤ 4"]
+  long["Anomaly: length > 4"]
+  gate["Cả hai nhóm Anomaly có ít nhất 2 mẫu?"]
+  two["Có: centroid cA₁ và cA₂"]
+  fallback["Không: một centroid từ toàn bộ Anomaly"]
+  score["s = maxⱼ cosine(z, cAⱼ) − cosine(z, cN)"]
+  label["Ngưỡng 0; query không được route theo độ dài"]
+  support --> normal
+  support --> short
+  support --> long
+  short --> gate
+  long --> gate
+  gate -->|"Có"| two
+  gate -->|"Không"| fallback
+  two --> score
+  fallback --> score
+  normal --> score
+  score --> label

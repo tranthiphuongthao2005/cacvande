@@ -1,0 +1,10 @@
+\begin{algorithm}[htbp]
+\caption{Single-Prototype}\label{alg:single-prototype}
+\begin{algorithmic}[1]
+\State Lấy embeddings Normal và Anomaly theo support label.
+\State Mỗi lớp lấy mean rồi L2 normalize; từ chối centroid rỗng/\allowbreak{}norm quá nhỏ.
+\State Tính cosine query với hai centroids.
+\State Score=cosine\_\allowbreak{}anomaly−cosine\_\allowbreak{}normal; prediction=(score>0).
+\end{algorithmic}
+\end{algorithm}
+% Sources: tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py:41-45 (unit_mean); tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py:48-54 (score); tuanmartin-MeCoLog-8c446ac/meta_test.py:385-393 (compute_prototypes)

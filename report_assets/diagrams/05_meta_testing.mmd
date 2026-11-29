@@ -1,0 +1,17 @@
+flowchart TB
+  lock["Protocol + checkpoint + feature hash đã khóa"]
+  pool["Support pool 40; query pool 200 cố định / split"]
+  sample["Mỗi seed 1000–1019: lấy 10 Normal + 10 Anomaly"]
+  encode["Dùng cùng encoder và cùng support IDs cho hai phương pháp"]
+  single["Một centroid Normal<br/>Một centroid Anomaly"]
+  multi["Một centroid Normal<br/>Anomaly theo ≤4 / >4"]
+  score["Score = max cosine Anomaly − cosine Normal; anomaly nếu > 0"]
+  metrics["CSV predictions → P/R/F1, Macro F1, AUC, AP, FPR"]
+  lock --> pool
+  pool --> sample
+  sample --> encode
+  encode --> single
+  encode --> multi
+  single --> score
+  multi --> score
+  score --> metrics

@@ -1,0 +1,11 @@
+\begin{algorithm}[htbp]
+\caption{Rule-based Detection}\label{alg:rule-based-detection}
+\begin{algorithmic}[1]
+\State normalize strict schema; kiểm trace, event\_\allowbreak{}id; dedup và loại conflicting IDs.
+\State event\_\allowbreak{}rules áp dụng R01–R06 cho từng event.
+\State cascade\_\allowbreak{}evidence áp dụng R07 nếu dữ liệu không truncated/\allowbreak{}invalid/\allowbreak{}conflicting; yêu cầu chuỗi và endpoint cụ thể.
+\State R08 lấy ERROR/\allowbreak{}CRITICAL chưa có evidence cụ thể.
+\State Có match → ANOMALY; không match và diagnostics → INSUFFICIENT\_\allowbreak{}DATA; còn lại → NO\_\allowbreak{}ANOMALY\_\allowbreak{}DETECTED.
+\end{algorithmic}
+\end{algorithm}
+% Sources: thesis-log-anomaly/app/rule_detection.py:156-203 (detect); thesis-log-anomaly/app/rule_detection.py:126-153 (cascade_evidence)

@@ -1,0 +1,31 @@
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.2250\linewidth}>{\RaggedRight\arraybackslash}p{0.2250\linewidth}>{\RaggedRight\arraybackslash}p{0.2250\linewidth}>{\RaggedRight\arraybackslash}p{0.2250\linewidth}}
+\caption{Trạng thái và chuyển trạng thái Incident}\label{tab:incident-states}\\
+\toprule
+Trục trạng thái & Giá trị & Chuyển/\allowbreak{}ý nghĩa & Nguồn \\
+\midrule
+\endfirsthead
+\toprule
+Trục trạng thái & Giá trị & Chuyển/\allowbreak{}ý nghĩa & Nguồn \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Lifecycle & OPEN & → INVESTIGATING hoặc RESOLVED & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}models.py \\
+Lifecycle & INVESTIGATING & → RESOLVED & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}models.py \\
+Lifecycle & RESOLVED & → CLOSED hoặc OPEN & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}models.py \\
+Lifecycle & CLOSED & Terminal & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}models.py \\
+Analysis & PENDING & Trạng thái phân tích độc lập lifecycle & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}models.py \\
+Analysis & ANALYZING & Trạng thái phân tích độc lập lifecycle & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}models.py \\
+Analysis & ANALYZED & Trạng thái phân tích độc lập lifecycle & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}models.py \\
+Analysis & NEEDS\_\allowbreak{}REVIEW & Trạng thái phân tích độc lập lifecycle & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}models.py \\
+Analysis & ANALYSIS\_\allowbreak{}FAILED & Trạng thái phân tích độc lập lifecycle & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}models.py \\
+Analysis & INSUFFICIENT\_\allowbreak{}EVIDENCE & Trạng thái phân tích độc lập lifecycle & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}models.py \\
+Analysis & OUTCOME\_\allowbreak{}UNKNOWN & Trạng thái phân tích độc lập lifecycle & thesis-log-anomaly/\allowbreak{}app/\allowbreak{}incident\_\allowbreak{}models.py \\
+\end{longtable}
+\endgroup
+% PATCH cần reason và expected_version. ANALYZED không tự resolve; workflow COMPLETED không thay lifecycle.
+% Sources: thesis-log-anomaly/app/incident_models.py; thesis-log-anomaly/app/incident_api.py

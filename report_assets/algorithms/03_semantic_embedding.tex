@@ -1,0 +1,10 @@
+\begin{algorithm}[htbp]
+\caption{Semantic Embedding}\label{alg:semantic-embedding}
+\begin{algorithmic}[1]
+\State Yêu cầu local model\_\allowbreak{}dir; tạo SentenceTransformer device=cpu, local\_\allowbreak{}files\_\allowbreak{}only=True.
+\State Đặt eval và requires\_\allowbreak{}grad\_\allowbreak{}(False); kiểm backbone DistilBERT, mean pooling, dimension 768.
+\State Sắp template unique theo thứ tự xác định rồi encode theo batch.
+\State Kiểm shape và finite; cache vector trong lần gọi.
+\end{algorithmic}
+\end{algorithm}
+% Sources: tuanmartin-MeCoLog-8c446ac/preprocess/embeddings.py:9-31 (embed_templates); thesis-log-anomaly/app/mecolog_runtime.py:137-161 (verified_sbert)

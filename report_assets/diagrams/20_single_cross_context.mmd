@@ -1,0 +1,17 @@
+flowchart TB
+  same["Cùng trace và cùng snapshot cutoff"]
+  single["Single-service<br/>ES term service_name = order"]
+  cross["Cross-service<br/>User + Product + Order cùng trace"]
+  sc["Caller symptoms / dependency target<br/>Không fetch log target"]
+  cc["Thêm quan sát service đích<br/>Không tự suy quan hệ nhân quả"]
+  sp["Thường UNKNOWN trong cohort đã lưu"]
+  cp["PARTIAL trong cohort đã lưu"]
+  paired["Cùng prompt/config → cặp output → review độc lập còn thiếu"]
+  same --> single
+  same --> cross
+  single --> sc
+  cross --> cc
+  sc --> sp
+  cc --> cp
+  sp --> paired
+  cp --> paired

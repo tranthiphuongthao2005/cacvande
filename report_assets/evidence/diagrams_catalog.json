@@ -1,0 +1,529 @@
+[
+  {
+    "id": "D01",
+    "kind": "diagrams",
+    "stem": "01_mecolog_architecture",
+    "title": "Kiến trúc baseline MeCoLog kế thừa",
+    "chapter": 3,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/model.py",
+      "tuanmartin-MeCoLog-8c446ac/meta_train.py",
+      "tuanmartin-MeCoLog-8c446ac/meta_test.py",
+      "tuanmartin-MeCoLog-8c446ac/losses.py"
+    ],
+    "caption": "Kiến trúc baseline MeCoLog kế thừa. ",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:mecolog-architecture",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D02",
+    "kind": "diagrams",
+    "stem": "02_log_preprocessing",
+    "title": "Quy trình tiền xử lý log",
+    "chapter": 3,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/preprocess/datasets.py",
+      "tuanmartin-MeCoLog-8c446ac/preprocess/parsing.py",
+      "tuanmartin-MeCoLog-8c446ac/preprocess/npz_io.py"
+    ],
+    "caption": "Quy trình tiền xử lý log. BGL window 20; HDFS window 50 trong pipeline tái lập. Nhãn không đưa vào feature encoder.",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:log-preprocessing",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D03",
+    "kind": "diagrams",
+    "stem": "03_encoder",
+    "title": "Encoder nhận biết tham số",
+    "chapter": 2,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/model.py:84-117 (ParamEncoder)",
+      "tuanmartin-MeCoLog-8c446ac/model.py:120-204 (ParamAwareEncoderLayer)",
+      "tuanmartin-MeCoLog-8c446ac/model.py:229-249 (encode)"
+    ],
+    "caption": "Encoder nhận biết tham số. Model.encode hiện không truyền padding mask. Zero padding vẫn tham gia attention.",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:encoder",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D04",
+    "kind": "diagrams",
+    "stem": "04_meta_training",
+    "title": "Quy trình Meta-training",
+    "chapter": 3,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/meta_train.py",
+      "tuanmartin-MeCoLog-8c446ac/dataloader.py",
+      "tuanmartin-MeCoLog-8c446ac/losses.py",
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/baseline100.py"
+    ],
+    "caption": "Quy trình Meta-training. Checkpoint đánh giá đã lưu: 100 episode, seed 123, APCL τ=0,07; khác mặc định config.py 2.000 episode.",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:meta-training",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D05",
+    "kind": "diagrams",
+    "stem": "05_meta_testing",
+    "title": "Quy trình Meta-testing đã khóa",
+    "chapter": 3,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py",
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit_seed123/frozen_protocol.json",
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_runs.csv"
+    ],
+    "caption": "Quy trình Meta-testing đã khóa. Sơ đồ protocol locked final khác vòng lặp tổng quát trong meta_test.py. Không chạy lại final.",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:meta-testing",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D06",
+    "kind": "diagrams",
+    "stem": "06_single_prototype",
+    "title": "Single-Prototype",
+    "chapter": 2,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py:41-45 (unit_mean)",
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py:48-54 (score)",
+      "tuanmartin-MeCoLog-8c446ac/meta_test.py:395-403 (prototype_scores)"
+    ],
+    "caption": "Single-Prototype. ",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:single-prototype",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D07",
+    "kind": "diagrams",
+    "stem": "07_length_aware_multi_prototype",
+    "title": "Length-Aware Multi-Prototype",
+    "chapter": 4,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py:35-38 (anomaly_partition)",
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py:48-54 (score)",
+      "thesis-log-anomaly/app/prototypes.py"
+    ],
+    "caption": "Length-Aware Multi-Prototype. Độ dài support quyết định phân nhóm; không thay encoder, checkpoint hoặc threshold.",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:length-aware-multi-prototype",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D08",
+    "kind": "diagrams",
+    "stem": "08_prototype_comparison",
+    "title": "So sánh hai cách dựng prototype",
+    "chapter": 4,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit_seed123/frozen_protocol.json",
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_summary.json"
+    ],
+    "caption": "So sánh hai cách dựng prototype. Trung bình 20 seed support; query 200 session dùng chung. Không phải 20 bộ dữ liệu độc lập.",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:prototype-comparison",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D09",
+    "kind": "diagrams",
+    "stem": "09_lamp_flowchart",
+    "title": "Lưu đồ thuật toán LA-MP",
+    "chapter": 4,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py",
+      "thesis-log-anomaly/app/prototypes.py"
+    ],
+    "caption": "Lưu đồ thuật toán LA-MP. ",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:lamp-flowchart",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D10",
+    "kind": "diagrams",
+    "stem": "10_before_after_extension",
+    "title": "Kiến trúc trước và sau mở rộng",
+    "chapter": 5,
+    "sources": [
+      "thesis-log-anomaly/docs/MECOLOG_HANDOFF.md",
+      "thesis-log-anomaly/app/hybrid_detection.py",
+      "thesis-log-anomaly/docs/AUTOMATIC_PIPELINE_EVALUATION.md"
+    ],
+    "caption": "Kiến trúc trước và sau mở rộng. Đây là quan hệ phát triển hệ thống, không phải pipeline online chạy LA-MP.",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:extended-architecture",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D11",
+    "kind": "diagrams",
+    "stem": "11_system_architecture",
+    "title": "Kiến trúc tổng thể hệ thống",
+    "chapter": 5,
+    "sources": [
+      "thesis-log-anomaly/compose.yaml",
+      "thesis-log-anomaly/compose.pipeline-gemini.yaml",
+      "thesis-log-anomaly/app/hybrid_detection.py",
+      "thesis-log-anomaly/app/gemini_package_api.py"
+    ],
+    "caption": "Kiến trúc tổng thể hệ thống. Nhánh MeCoLog được khai báo nhưng chưa đủ readiness; live local đã dùng AUTO fallback RULE_BASED.",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:system-architecture",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D12",
+    "kind": "diagrams",
+    "stem": "12_microservices_architecture",
+    "title": "Kiến trúc Microservices nghiệp vụ",
+    "chapter": 5,
+    "sources": [
+      "thesis-log-anomaly/app/api.py:86-264 (create_app)",
+      "thesis-log-anomaly/app/storage.py",
+      "thesis-log-anomaly/compose.yaml"
+    ],
+    "caption": "Kiến trúc Microservices nghiệp vụ. Kiểm tham chiếu bằng HTTP; không có distributed transaction hoặc FK xuyên service.",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:microservices-architecture",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D13",
+    "kind": "diagrams",
+    "stem": "13_database_overview",
+    "title": "ERD tổng quan các kho dữ liệu",
+    "chapter": 5,
+    "sources": [
+      "thesis-log-anomaly/app/storage.py",
+      "thesis-log-anomaly/app/monitoring_store.py",
+      "thesis-log-anomaly/app/incident_store.py"
+    ],
+    "caption": "ERD tổng quan các kho dữ liệu. Các nhóm bảng thuộc database riêng; thuộc tính chi tiết nằm trong bảng T14 và schema SQL trích xuất.",
+    "analysis": "Nguồn xác nhận schema khai báo trong mã, không phải introspection database đang chạy. Không tồn tại foreign key xuyên PostgreSQL services.",
+    "label": "fig:database-overview",
+    "status": "VERIFIED_FROM_SAVED_ARTIFACTS"
+  },
+  {
+    "id": "D14",
+    "kind": "diagrams",
+    "stem": "14_log_collection",
+    "title": "Quy trình thu thập log",
+    "chapter": 6,
+    "sources": [
+      "thesis-log-anomaly/app/telemetry.py",
+      "thesis-log-anomaly/logging/filebeat.yml",
+      "thesis-log-anomaly/logging/bootstrap.py"
+    ],
+    "caption": "Quy trình thu thập log. Không suy ra đầy đủ trace từ số log; parent span không nằm trong index ứng dụng.",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:log-collection",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D15",
+    "kind": "diagrams",
+    "stem": "15_distributed_tracing",
+    "title": "Distributed Tracing theo W3C",
+    "chapter": 6,
+    "sources": [
+      "thesis-log-anomaly/app/api.py",
+      "thesis-log-anomaly/app/telemetry.py"
+    ],
+    "caption": "Distributed Tracing theo W3C. Không có Jaeger hoặc Tempo trong cấu hình đã kiểm kê; không vẽ backend tracing chưa tồn tại.",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:distributed-tracing",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D16",
+    "kind": "diagrams",
+    "stem": "16_rule_based_detection",
+    "title": "Rule-based Detection R01–R08",
+    "chapter": 6,
+    "sources": [
+      "thesis-log-anomaly/app/rule_detection.py:79-104 (normalize)",
+      "thesis-log-anomaly/app/rule_detection.py:107-123 (event_rules)",
+      "thesis-log-anomaly/app/rule_detection.py:126-153 (cascade_evidence)",
+      "thesis-log-anomaly/app/rule_detection.py:156-203 (detect)"
+    ],
+    "caption": "Rule-based Detection R01–R08. R07 chỉ xét khi snapshot không truncated/invalid/conflicting. ANOMALY không đồng nghĩa root cause đã xác minh.",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:rule-based-detection",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D17",
+    "kind": "diagrams",
+    "stem": "17_hybrid_detection_router",
+    "title": "Hybrid Detection Router",
+    "chapter": 6,
+    "sources": [
+      "thesis-log-anomaly/app/hybrid_detection.py:128-149 (route)",
+      "thesis-log-anomaly/app/hybrid_detection.py:30-39 (blocker)",
+      "thesis-log-anomaly/app/hybrid_detection.py:151-179 (score)"
+    ],
+    "caption": "Hybrid Detection Router. Live local: DOMAIN_NOT_VALIDATED → RULE_BASED. AUTO còn fallback khi model timeout, unavailable hoặc execution error.",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:hybrid-detection-router",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D18",
+    "kind": "diagrams",
+    "stem": "18_automatic_log_monitoring",
+    "title": "Automatic Log Monitoring",
+    "chapter": 6,
+    "sources": [
+      "thesis-log-anomaly/app/monitoring_worker.py",
+      "thesis-log-anomaly/app/monitoring_store.py",
+      "thesis-log-anomaly/app/monitoring_client.py"
+    ],
+    "caption": "Automatic Log Monitoring. Cấu hình live đã lưu: polling 2 s, quiet 8 s, concurrency 1. Restart giữ checkpoint bền.",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:automatic-log-monitoring",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D19",
+    "kind": "diagrams",
+    "stem": "19_context_retrieval",
+    "title": "Context Retrieval và Context Package",
+    "chapter": 6,
+    "sources": [
+      "thesis-log-anomaly/app/context_store.py",
+      "thesis-log-anomaly/app/incident_context.py",
+      "thesis-log-anomaly/app/context_integration_models.py"
+    ],
+    "caption": "Context Retrieval và Context Package. Giới hạn Context tối đa 512 raw documents; COMPLETE cần proof tin cậy, không suy từ quiet period.",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:context-retrieval",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D20",
+    "kind": "diagrams",
+    "stem": "20_single_cross_context",
+    "title": "Single-service và Cross-service Context",
+    "chapter": 7,
+    "sources": [
+      "thesis-log-anomaly/app/context_store.py",
+      "thesis-log-anomaly/app/incident_context.py",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_20_timeout_retry/evaluation_manifest.json"
+    ],
+    "caption": "Single-service và Cross-service Context. ",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:single-cross-context",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D21",
+    "kind": "diagrams",
+    "stem": "21_llm_analysis",
+    "title": "Quy trình phân tích bằng LLM",
+    "chapter": 6,
+    "sources": [
+      "thesis-log-anomaly/app/llm_analysis.py",
+      "thesis-log-anomaly/app/llm_provider.py",
+      "thesis-log-anomaly/app/gemini_package_api.py"
+    ],
+    "caption": "Quy trình phân tích bằng LLM. Live tự động dùng Gemini 2400 output token; run Single/Cross phát triển dùng 1200 token.",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:llm-analysis",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D22",
+    "kind": "diagrams",
+    "stem": "22_evidence_validation",
+    "title": "Evidence Validation",
+    "chapter": 6,
+    "sources": [
+      "thesis-log-anomaly/app/llm_analysis.py:121-157 (prepare)",
+      "thesis-log-anomaly/app/llm_analysis.py:166-216 (validate_model)",
+      "thesis-log-anomaly/app/workflow_gemini.py"
+    ],
+    "caption": "Evidence Validation. Citation hợp lệ không tự chứng minh supports_claim hay nguyên nhân. Giữ CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW.",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:evidence-validation",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D23",
+    "kind": "diagrams",
+    "stem": "23_n8n_workflow",
+    "title": "Workflow n8n nhánh tự động",
+    "chapter": 6,
+    "sources": [
+      "thesis-log-anomaly/workflows/detection-gemini-incident.json",
+      "thesis-log-anomaly/app/workflow_dispatcher.py",
+      "thesis-log-anomaly/app/mock_analysis_api.py",
+      "thesis-log-anomaly/app/gemini_package_api.py"
+    ],
+    "caption": "Workflow n8n nhánh tự động. Source workflow active=false; trạng thái Published live chỉ xác nhận trong runtime receipt và ảnh đã lưu.",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:n8n-workflow",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D24",
+    "kind": "diagrams",
+    "stem": "24_incident_management",
+    "title": "Incident Management",
+    "chapter": 6,
+    "sources": [
+      "thesis-log-anomaly/app/incident_handoff.py",
+      "thesis-log-anomaly/app/incident_store.py",
+      "thesis-log-anomaly/app/incident_models.py",
+      "thesis-log-anomaly/app/incident_dashboard_projection.py"
+    ],
+    "caption": "Incident Management. OPEN cũng có thể → RESOLVED; RESOLVED có thể → OPEN. CLOSED terminal; update dùng expected_version.",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:incident-management",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D25",
+    "kind": "diagrams",
+    "stem": "25_system_sequence",
+    "title": "Sequence toàn hệ thống",
+    "chapter": 6,
+    "sources": [
+      "thesis-log-anomaly/docs/AUTOMATIC_PIPELINE_EVALUATION.md",
+      "thesis-log-anomaly/app/incident_handoff.py"
+    ],
+    "caption": "Sequence toàn hệ thống. Các worker bất đồng bộ dùng SQLite; không biểu diễn bằng một giao dịch xuyên hệ thống.",
+    "analysis": "Thứ tự thể hiện các ranh giới dịch vụ và nguồn bằng chứng; đây là sơ đồ dựng từ mã và artifact, không phải ảnh chụp một phiên chạy mới.",
+    "label": "fig:system-sequence",
+    "status": "VERIFIED_FROM_SAVED_ARTIFACTS"
+  },
+  {
+    "id": "D26",
+    "kind": "diagrams",
+    "stem": "26_cascade_failure_sequence",
+    "title": "Sequence Cascade Failure",
+    "chapter": 6,
+    "sources": [
+      "thesis-log-anomaly/app/api.py",
+      "thesis-log-anomaly/app/rule_detection.py",
+      "thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json"
+    ],
+    "caption": "Sequence Cascade Failure. R07 yêu cầu chuỗi evidence đúng thời gian và endpoint; HTTP 502 đơn lẻ không đủ để kết luận cascade.",
+    "analysis": "Thứ tự thể hiện các ranh giới dịch vụ và nguồn bằng chứng; đây là sơ đồ dựng từ mã và artifact, không phải ảnh chụp một phiên chạy mới.",
+    "label": "fig:cascade-failure-sequence",
+    "status": "VERIFIED_FROM_SAVED_ARTIFACTS"
+  },
+  {
+    "id": "D27",
+    "kind": "diagrams",
+    "stem": "27_benchmark_architecture",
+    "title": "Kiến trúc ba nhóm Benchmark",
+    "chapter": 7,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit_seed123/frozen_protocol.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/summary.json",
+      "thesis-log-anomaly/experiments/pipeline_evaluation_001/plan.json"
+    ],
+    "caption": "Kiến trúc ba nhóm Benchmark. A là locked final recovery; B không phải blind benchmark; C là local evaluation mẫu nhỏ.",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:benchmark-pipeline",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D28",
+    "kind": "diagrams",
+    "stem": "28_benchmark_building",
+    "title": "Quy trình xây dựng Benchmark LLM",
+    "chapter": 7,
+    "sources": [
+      "thesis-log-anomaly/docs/BENCHMARK_7A8R_DATASET_FREEZE.md",
+      "thesis-log-anomaly/docs/BENCHMARK_7A8R_REFERENCE_LABELS.md",
+      "thesis-log-anomaly/experiments/benchmark_7a8/benchmark_lock_readiness.json"
+    ],
+    "caption": "Quy trình xây dựng Benchmark LLM. Đóng băng byte không đồng nghĩa nhãn đã được xác minh độc lập hoặc protocol formal đã đạt.",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:benchmark-building",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D29",
+    "kind": "diagrams",
+    "stem": "29_llm_paired_evaluation",
+    "title": "Đánh giá LLM Single-service / Cross-service",
+    "chapter": 7,
+    "sources": [
+      "thesis-log-anomaly/docs/BENCHMARK_7A8R_SCORING_PROTOCOL.md",
+      "thesis-log-anomaly/docs/BENCHMARK_7A8R_V4_DEVELOPMENT_RESULTS.md"
+    ],
+    "caption": "Đánh giá LLM Single-service / Cross-service. Bước review/scoring độc lập chưa hoàn tất. Không vẽ accuracy, Evidence Support Rate hay Unsupported Claim Rate giả.",
+    "analysis": "Sơ đồ mô tả các nhánh có mã triển khai. Màu xanh lam: phần kế thừa; xanh ngọc: cải tiến; vàng: thành phần mở rộng. Tên gọi MeCoLog gốc là baseline kế thừa trong workspace, chưa phải đối chiếu toàn bộ bản phát hành của tác giả.",
+    "label": "fig:llm-paired-evaluation",
+    "status": "SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE"
+  },
+  {
+    "id": "D30",
+    "kind": "diagrams",
+    "stem": "30_monitoring_context_erd",
+    "title": "ERD Monitoring và Context",
+    "chapter": 5,
+    "sources": [
+      "thesis-log-anomaly/app/monitoring_store.py",
+      "thesis-log-anomaly/app/context_integration_store.py"
+    ],
+    "caption": "ERD Monitoring và Context. Các nhóm bảng thuộc database riêng; thuộc tính chi tiết nằm trong bảng T14 và schema SQL trích xuất.",
+    "analysis": "Nguồn xác nhận schema khai báo trong mã, không phải introspection database đang chạy. Không tồn tại foreign key xuyên PostgreSQL services.",
+    "label": "fig:monitoring-context-erd",
+    "status": "VERIFIED_FROM_SAVED_ARTIFACTS"
+  },
+  {
+    "id": "D31",
+    "kind": "diagrams",
+    "stem": "31_workflow_erd",
+    "title": "ERD Workflow và ngân sách generation",
+    "chapter": 5,
+    "sources": [
+      "thesis-log-anomaly/app/workflow_store.py",
+      "thesis-log-anomaly/app/gemini_package_api.py"
+    ],
+    "caption": "ERD Workflow và ngân sách generation. Các nhóm bảng thuộc database riêng; thuộc tính chi tiết nằm trong bảng T14 và schema SQL trích xuất.",
+    "analysis": "Nguồn xác nhận schema khai báo trong mã, không phải introspection database đang chạy. Không tồn tại foreign key xuyên PostgreSQL services.",
+    "label": "fig:workflow-erd",
+    "status": "VERIFIED_FROM_SAVED_ARTIFACTS"
+  },
+  {
+    "id": "D32",
+    "kind": "diagrams",
+    "stem": "32_incident_erd",
+    "title": "ERD Incident Management",
+    "chapter": 5,
+    "sources": [
+      "thesis-log-anomaly/app/incident_store.py"
+    ],
+    "caption": "ERD Incident Management. Các nhóm bảng thuộc database riêng; thuộc tính chi tiết nằm trong bảng T14 và schema SQL trích xuất.",
+    "analysis": "Nguồn xác nhận schema khai báo trong mã, không phải introspection database đang chạy. Không tồn tại foreign key xuyên PostgreSQL services.",
+    "label": "fig:incident-erd",
+    "status": "VERIFIED_FROM_SAVED_ARTIFACTS"
+  },
+  {
+    "id": "D33",
+    "kind": "diagrams",
+    "stem": "33_auxiliary_stores_erd",
+    "title": "Kho dữ liệu phụ trợ và điều phối",
+    "chapter": 5,
+    "sources": [
+      "thesis-log-anomaly/app/producer_accounting.py",
+      "thesis-log-anomaly/app/scenario_incident_store.py",
+      "thesis-log-anomaly/app/monitoring_store.py",
+      "thesis-log-anomaly/app/context_integration_store.py",
+      "thesis-log-anomaly/app/incident_handoff.py"
+    ],
+    "caption": "Kho dữ liệu phụ trợ và điều phối. Các nhóm bảng thuộc database riêng; thuộc tính chi tiết nằm trong bảng T14 và schema SQL trích xuất.",
+    "analysis": "Nguồn xác nhận schema khai báo trong mã, không phải introspection database đang chạy. Không tồn tại foreign key xuyên PostgreSQL services.",
+    "label": "fig:auxiliary-stores-erd",
+    "status": "VERIFIED_FROM_SAVED_ARTIFACTS"
+  }
+]

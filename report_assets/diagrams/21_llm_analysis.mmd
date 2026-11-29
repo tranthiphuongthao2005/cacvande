@@ -1,0 +1,12 @@
+flowchart TB
+  context["Context đã projected + mode + trace binding"]
+  prepare["prepare: scope, ID, thứ tự, budget và omit events"]
+  prompt["Prompt rca-evidence-v4 + JSON schema strict"]
+  provider["Provider: mock / OpenAI / Gemini<br/>Live artifacts được đọc, không gọi lại"]
+  validate["validate_model: facts, citations, cause/service, abstention"]
+  store["IncidentAnalysis: usage, latency, warnings → lưu kết quả"]
+  context --> prepare
+  prepare --> prompt
+  prompt --> provider
+  provider --> validate
+  validate --> store

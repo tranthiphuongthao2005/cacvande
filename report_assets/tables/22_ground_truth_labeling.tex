@@ -1,0 +1,25 @@
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.2250\linewidth}>{\RaggedRight\arraybackslash}p{0.2250\linewidth}>{\RaggedRight\arraybackslash}p{0.2250\linewidth}>{\RaggedRight\arraybackslash}p{0.2250\linewidth}}
+\caption{Phương pháp gán nhãn Ground Truth}\label{tab:ground-truth-labeling}\\
+\toprule
+Phạm vi & Phương pháp & Trạng thái & Nguồn \\
+\midrule
+\endfirsthead
+\toprule
+Phạm vi & Phương pháp & Trạng thái & Nguồn \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+BGL & Có alert line trong window → Anomaly; dấu - là Normal & LABEL\_\allowbreak{}DERIVED\_\allowbreak{}DATASET & tuanmartin-MeCoLog-8c446ac/\allowbreak{}preprocess/\allowbreak{}datasets.py \\
+HDFS & CSV BlockId/\allowbreak{}Label từ archive; sampling và split có lineage & DATASET\_\allowbreak{}LABEL\_\allowbreak{}SAVED & tuanmartin-MeCoLog-8c446ac/\allowbreak{}preprocess/\allowbreak{}datasets.py \\
+Microservices scenario & Runner/\allowbreak{}injection config + observed HTTP + trace; join sidecar ngoài feature & LAB\_\allowbreak{}DERIVED & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}run\_\allowbreak{}scenario.py \\
+LLM exploratory reference & Dossier + activation + receipt + snapshot; candidate label từ fault/\allowbreak{}runtime & DERIVED\_\allowbreak{}UNVERIFIED & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}benchmark\_\allowbreak{}7a8r\_\allowbreak{}v4\_\allowbreak{}development\_\allowbreak{}20\_\allowbreak{}timeout\_\allowbreak{}retry/\allowbreak{}reference\_\allowbreak{}labels.json \\
+Formal ground truth & Independent review/\allowbreak{}group verification/\allowbreak{}eligibility chưa hoàn tất & BLOCKED\_\allowbreak{}PROTOCOL\_\allowbreak{}MISMATCH & thesis-log-anomaly/\allowbreak{}experiments/\allowbreak{}benchmark\_\allowbreak{}7a8/\allowbreak{}benchmark\_\allowbreak{}lock\_\allowbreak{}readiness.json \\
+\end{longtable}
+\endgroup
+% 
+% Sources: tuanmartin-MeCoLog-8c446ac/preprocess/datasets.py; thesis-log-anomaly/docs/GROUND_TRUTH_PROTOCOL.md; thesis-log-anomaly/docs/BENCHMARK_7A8R_REFERENCE_LABELS.md

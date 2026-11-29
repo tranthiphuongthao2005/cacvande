@@ -1,0 +1,8 @@
+﻿Scenario,Kỳ vọng HTTP,Cơ chế,Root service (lab),Trạng thái,Nguồn
+normal,201,,,LIVE_SAVED scenario; không tương đương RCA độc lập,thesis-log-anomaly/experiments/ground_truth.json; thesis-log-anomaly/experiments/run_scenario.py
+timeout,504,response_timeout,product,LIVE_SAVED scenario; không tương đương RCA độc lập,thesis-log-anomaly/experiments/ground_truth.json; thesis-log-anomaly/experiments/run_scenario.py
+unavailable,503,service_unavailable,product,LIVE_SAVED scenario; không tương đương RCA độc lập,thesis-log-anomaly/experiments/ground_truth.json; thesis-log-anomaly/experiments/run_scenario.py
+database,503,database_connection_failure,order,LIVE_SAVED scenario; không tương đương RCA độc lập,thesis-log-anomaly/experiments/ground_truth.json; thesis-log-anomaly/experiments/run_scenario.py
+processing,500,processing_failure,order,LIVE_SAVED scenario; không tương đương RCA độc lập,thesis-log-anomaly/experiments/ground_truth.json; thesis-log-anomaly/experiments/run_scenario.py
+retry,502,retry_exhaustion,product,LIVE_SAVED scenario; không tương đương RCA độc lập,thesis-log-anomaly/experiments/ground_truth.json; thesis-log-anomaly/experiments/run_scenario.py
+cascade,502,cascading_dependency_failure,product,LIVE_SAVED scenario; không tương đương RCA độc lập,thesis-log-anomaly/experiments/ground_truth.json; thesis-log-anomaly/experiments/run_scenario.py

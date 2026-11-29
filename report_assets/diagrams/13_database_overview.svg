@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170mm" height="133.45mm" viewBox="0 0 1000 785">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="45" font-family="Arial, sans-serif" font-size="25" fill="#172B3A" text-anchor="start" font-weight="bold">D13  |  ERD tổng quan các kho dữ liệu</text>
+<rect x="40" y="100" width="450" height="250" rx="7" fill="#EAF1F7" stroke="#24577B" stroke-width="1.7"/>
+<text x="58" y="134" font-family="Arial, sans-serif" font-size="21" fill="#172B3A" text-anchor="start" font-weight="bold">users.records</text>
+<line x1="40" y1="150" x2="490" y2="150" stroke="#24577B" stroke-width="1.7"/>
+<text x="58" y="180" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">PK id : uuid</text>
+<text x="58" y="207" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">payload : jsonb (name, email)</text>
+<text x="58" y="234" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">created_at : timestamptz</text>
+<text x="58" y="261" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">UNIQUE lower(payload.email)</text>
+<rect x="530" y="100" width="450" height="250" rx="7" fill="#E5F3EF" stroke="#16847C" stroke-width="1.7"/>
+<text x="548" y="134" font-family="Arial, sans-serif" font-size="21" fill="#172B3A" text-anchor="start" font-weight="bold">products.records</text>
+<line x1="530" y1="150" x2="980" y2="150" stroke="#16847C" stroke-width="1.7"/>
+<text x="548" y="180" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">PK id : uuid</text>
+<text x="548" y="207" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">payload : jsonb (name, price)</text>
+<text x="548" y="234" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">created_at : timestamptz</text>
+<rect x="40" y="385" width="450" height="250" rx="7" fill="#FCF2DC" stroke="#B57B28" stroke-width="1.7"/>
+<text x="58" y="419" font-family="Arial, sans-serif" font-size="21" fill="#172B3A" text-anchor="start" font-weight="bold">orders.records</text>
+<line x1="40" y1="435" x2="490" y2="435" stroke="#B57B28" stroke-width="1.7"/>
+<text x="58" y="465" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">PK id : uuid</text>
+<text x="58" y="492" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">payload : jsonb</text>
+<text x="58" y="519" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">user_id, product_id, quantity trong JSON</text>
+<text x="58" y="546" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">created_at : timestamptz</text>
+<rect x="530" y="385" width="450" height="250" rx="7" fill="#EAF1F7" stroke="#24577B" stroke-width="1.7"/>
+<text x="548" y="419" font-family="Arial, sans-serif" font-size="21" fill="#172B3A" text-anchor="start" font-weight="bold">SQLite monitoring / incident</text>
+<line x1="530" y1="435" x2="980" y2="435" stroke="#24577B" stroke-width="1.7"/>
+<text x="548" y="465" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">Monitoring: traces → observed, results</text>
+<text x="548" y="492" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">Context: context_jobs → packages</text>
+<text x="548" y="519" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">Workflow: jobs → attempts, results</text>
+<text x="548" y="546" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">Incident: managed_incidents → revisions</text>
+<text x="40" y="730.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="start">PK: khóa chính; FK: khóa ngoại SQL. Quan hệ logic liên store không phải FK. Xem schema_complete.sql.</text>
+</svg>

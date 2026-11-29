@@ -1,0 +1,102 @@
+{
+  "title": "Quy trình Meta-training",
+  "chapter": 3,
+  "nodes": [
+    {
+      "id": "data",
+      "text": "BGL training NPZ + nhãn",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "episode",
+      "text": "Episode: support Normal / Anomaly + query",
+      "x": 50.0,
+      "y": 279,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "encoder",
+      "text": "Encoder chung: support và query → embeddings",
+      "x": 50.0,
+      "y": 433,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "proto",
+      "text": "Chuẩn hóa; centroid Normal và Anomaly",
+      "x": 50.0,
+      "y": 587,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "loss",
+      "text": "APCL: margin chỉ tăng normal logit của anomaly query",
+      "x": 50.0,
+      "y": 741,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "optim",
+      "text": "Backprop → clip gradient → optimizer.step",
+      "x": 50.0,
+      "y": 895,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "save",
+      "text": "Lưu checkpoint + loss CSV + training audit",
+      "x": 50.0,
+      "y": 1049,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    }
+  ],
+  "edges": [
+    [
+      "data",
+      "episode"
+    ],
+    [
+      "episode",
+      "encoder"
+    ],
+    [
+      "encoder",
+      "proto"
+    ],
+    [
+      "proto",
+      "loss"
+    ],
+    [
+      "loss",
+      "optim"
+    ],
+    [
+      "optim",
+      "save"
+    ]
+  ],
+  "note": "Checkpoint đánh giá đã lưu: 100 episode, seed 123, APCL τ=0,07; khác mặc định config.py 2.000 episode.",
+  "sources": [
+    "tuanmartin-MeCoLog-8c446ac/meta_train.py",
+    "tuanmartin-MeCoLog-8c446ac/dataloader.py",
+    "tuanmartin-MeCoLog-8c446ac/losses.py",
+    "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/baseline100.py"
+  ]
+}

@@ -1,5 +1,9 @@
 # Incident Dashboard 10.2
 
+[Luồng tự động Rule-based/Hybrid → n8n → Gemini → Incident và đánh giá 5 ca lab](AUTOMATIC_PIPELINE_EVALUATION.md) đã được kiểm chứng live. Dashboard hiện có đọc thêm incident tự động qua read projection.
+
+[Kết quả Gemini thật, hướng dẫn tái lập và bộ ảnh báo cáo mới](INCIDENT_GEMINI_RESULTS.md) cập nhật đợt tích hợp ngày 29/11/2026. Các bước và ảnh mock bên dưới ghi lại đợt kiểm chứng dashboard ban đầu.
+
 Dashboard chạy trong incident adapter tại http://127.0.0.1:8017/dashboard. Bản local đã được triển khai ngày 29/11/2026. Giao diện đọc kết quả SQLite qua API, gồm danh sách, bộ lọc, phân trang, báo cáo phân tích, cảnh báo, replay và timeline bằng chứng.
 
 ## Phần 1 — Khởi động

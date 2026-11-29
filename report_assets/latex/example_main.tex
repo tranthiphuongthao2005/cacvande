@@ -1,0 +1,31 @@
+% Upload contents of report_assets as Overleaf project root. Compiler: XeLaTeX.
+\documentclass[12pt,a4paper]{article}
+\input{latex/preamble.tex}
+\title{Tài nguyên báo cáo MeCoLog và hệ thống mở rộng}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\tableofcontents
+\section{Ví dụ tham chiếu}
+Kiến trúc kế thừa ở Hình~\ref{fig:mecolog-architecture},
+kiến trúc mở rộng ở Hình~\ref{fig:extended-architecture},
+benchmark ở Hình~\ref{fig:benchmark-pipeline}.
+Kết quả ở Bảng~\ref{tab:experiment-results}; API ở Bảng~\ref{tab:api-endpoints}.
+Score baseline ở công thức~\eqref{eq:prototype-score}.
+Nguồn nội bộ: \cite{mecolog_local,mecolog_handoff,locked_hdfs_protocol,llm_scoring_protocol,automatic_pipeline_local}.
+\section{Công thức}
+\input{latex/equations.tex}
+\clearpage
+\section{Hình minh họa}
+\input{latex/figures.tex}
+\clearpage
+\section{Bảng biểu}
+\input{latex/tables.tex}
+\clearpage
+\section{Pseudocode}
+\input{latex/algorithms.tex}
+\clearpage
+\bibliographystyle{plain}
+\bibliography{latex/references}
+\end{document}

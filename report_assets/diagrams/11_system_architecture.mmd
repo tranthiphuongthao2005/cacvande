@@ -1,0 +1,17 @@
+flowchart TB
+  services["User / Product / Order<br/>PostgreSQL riêng từng service"]
+  log["JSONL → Filebeat → Elasticsearch → Kibana"]
+  monitor["Monitoring Worker + SQLite checkpoint / dedup"]
+  hybrid["Hybrid AUTO<br/>Rule-based sẵn sàng"]
+  blocked["MeCoLog scoring<br/>DOMAIN_NOT_VALIDATED"]
+  context["Context API → Context Integration → package + hash"]
+  workflow["Dispatcher → n8n → Gemini Package Adapter"]
+  result["Evidence Validation → Workflow Result → Incident Handoff"]
+  ui["Incident Management SQLite → dashboard read projection"]
+  services --> log
+  log --> monitor
+  monitor --> hybrid
+  hybrid --> context
+  context --> workflow
+  workflow --> result
+  result --> ui

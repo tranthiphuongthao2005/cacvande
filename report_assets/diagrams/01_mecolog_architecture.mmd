@@ -1,0 +1,18 @@
+flowchart TB
+  raw["Raw log BGL / HDFS"]
+  parse["Drain: template + tham số"]
+  sem["Semantic Embedding<br/>SBERT 768D"]
+  par["Parameter Embedding<br/>key + type + value"]
+  enc["Encoder: GKI → RoPE → Transformer → CLS"]
+  train["Meta-training<br/>APCL + cập nhật encoder"]
+  test["Meta-testing<br/>Support → prototypes → score"]
+  out["Metric và predictions CSV / checkpoint"]
+  raw --> parse
+  parse --> sem
+  parse --> par
+  sem --> enc
+  par --> enc
+  enc --> train
+  enc --> test
+  train --> out
+  test --> out

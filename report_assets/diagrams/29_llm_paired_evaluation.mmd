@@ -1,0 +1,14 @@
+flowchart TB
+  pair["Cùng case / trace → Single và Cross snapshots"]
+  prompt["Cùng prompt v4 + model + cấu hình 1200 output token"]
+  generate["20 slot đã lưu; 25 attempts, 5 retries"]
+  validate["Schema + evidence facts; VALID_OUTPUT ≠ RCA đúng"]
+  review["Review độc lập mechanism / root service / claim support"]
+  score["Primary: paired exact RCA trên eligible fault pairs<br/>Sensitivity: exact / 8 fault planned"]
+  report["Coverage + abstention + provider failures + latency / tokens"]
+  pair --> prompt
+  prompt --> generate
+  generate --> validate
+  validate --> review
+  review --> score
+  score --> report

@@ -1,0 +1,124 @@
+{
+  "title": "Kiến trúc tổng thể hệ thống",
+  "chapter": 5,
+  "nodes": [
+    {
+      "id": "services",
+      "text": "User / Product / Order\nPostgreSQL riêng từng service",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "log",
+      "text": "JSONL → Filebeat → Elasticsearch → Kibana",
+      "x": 50.0,
+      "y": 279,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "monitor",
+      "text": "Monitoring Worker + SQLite checkpoint / dedup",
+      "x": 50.0,
+      "y": 433,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "hybrid",
+      "text": "Hybrid AUTO\nRule-based sẵn sàng",
+      "x": 50.0,
+      "y": 587,
+      "width": 437.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "blocked",
+      "text": "MeCoLog scoring\nDOMAIN_NOT_VALIDATED",
+      "x": 513.0,
+      "y": 587,
+      "width": 437.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "context",
+      "text": "Context API → Context Integration → package + hash",
+      "x": 50.0,
+      "y": 741,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "workflow",
+      "text": "Dispatcher → n8n → Gemini Package Adapter",
+      "x": 50.0,
+      "y": 895,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "result",
+      "text": "Evidence Validation → Workflow Result → Incident Handoff",
+      "x": 50.0,
+      "y": 1049,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "ui",
+      "text": "Incident Management SQLite → dashboard read projection",
+      "x": 50.0,
+      "y": 1203,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    }
+  ],
+  "edges": [
+    [
+      "services",
+      "log"
+    ],
+    [
+      "log",
+      "monitor"
+    ],
+    [
+      "monitor",
+      "hybrid"
+    ],
+    [
+      "hybrid",
+      "context"
+    ],
+    [
+      "context",
+      "workflow"
+    ],
+    [
+      "workflow",
+      "result"
+    ],
+    [
+      "result",
+      "ui"
+    ]
+  ],
+  "note": "Nhánh MeCoLog được khai báo nhưng chưa đủ readiness; live local đã dùng AUTO fallback RULE_BASED.",
+  "sources": [
+    "thesis-log-anomaly/compose.yaml",
+    "thesis-log-anomaly/compose.pipeline-gemini.yaml",
+    "thesis-log-anomaly/app/hybrid_detection.py",
+    "thesis-log-anomaly/app/gemini_package_api.py"
+  ]
+}

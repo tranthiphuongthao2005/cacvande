@@ -1,0 +1,51 @@
+{
+  "groups": [
+    [
+      "producer accounting",
+      [
+        "events PK(run,trace,sequence)",
+        "UNIQUE(run,trace,event_id)",
+        "seals PK(run,trace)"
+      ]
+    ],
+    [
+      "scenario store",
+      [
+        "incidents PK request_digest",
+        "UNIQUE incident_id; signature",
+        "incident_views PK incident_id"
+      ]
+    ],
+    [
+      "monitoring control tables",
+      [
+        "checkpoint PK id=1",
+        "failures FK trace_id",
+        "metrics PK name; worker_status PK id"
+      ]
+    ],
+    [
+      "outbox / settings / counters",
+      [
+        "incident_outbox PK id",
+        "incident_outbox_source PK id=1",
+        "context_settings/status PK id=1",
+        "context_counters / incident_metrics"
+      ]
+    ]
+  ],
+  "relations": [
+    [
+      "traces",
+      "failures",
+      "trace_id FK"
+    ]
+  ],
+  "sources": [
+    "thesis-log-anomaly/app/producer_accounting.py",
+    "thesis-log-anomaly/app/scenario_incident_store.py",
+    "thesis-log-anomaly/app/monitoring_store.py",
+    "thesis-log-anomaly/app/context_integration_store.py",
+    "thesis-log-anomaly/app/incident_handoff.py"
+  ]
+}

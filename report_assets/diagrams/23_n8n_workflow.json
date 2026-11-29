@@ -1,0 +1,102 @@
+{
+  "title": "Workflow n8n nhánh tự động",
+  "chapter": 6,
+  "nodes": [
+    {
+      "id": "queue",
+      "text": "SQLite workflow_jobs → Dispatcher claim",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "webhook",
+      "text": "n8n Detection Webhook\n/webhook/detection-gemini-incident",
+      "x": 50.0,
+      "y": 279,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "http",
+      "text": "HTTP node → Gemini Adapter /analyze/package",
+      "x": 50.0,
+      "y": 433,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "validate",
+      "text": "Binding + generation budget → Gemini → validation",
+      "x": 50.0,
+      "y": 587,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "respond",
+      "text": "n8n Respond node → result envelope",
+      "x": 50.0,
+      "y": 741,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "persist",
+      "text": "Dispatcher kiểm binding/hash → workflow_results",
+      "x": 50.0,
+      "y": 895,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "handoff",
+      "text": "Incident Handoff qua outbox → Incident API",
+      "x": 50.0,
+      "y": 1049,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    }
+  ],
+  "edges": [
+    [
+      "queue",
+      "webhook"
+    ],
+    [
+      "webhook",
+      "http"
+    ],
+    [
+      "http",
+      "validate"
+    ],
+    [
+      "validate",
+      "respond"
+    ],
+    [
+      "respond",
+      "persist"
+    ],
+    [
+      "persist",
+      "handoff"
+    ]
+  ],
+  "note": "Source workflow active=false; trạng thái Published live chỉ xác nhận trong runtime receipt và ảnh đã lưu.",
+  "sources": [
+    "thesis-log-anomaly/workflows/detection-gemini-incident.json",
+    "thesis-log-anomaly/app/workflow_dispatcher.py",
+    "thesis-log-anomaly/app/mock_analysis_api.py",
+    "thesis-log-anomaly/app/gemini_package_api.py"
+  ]
+}

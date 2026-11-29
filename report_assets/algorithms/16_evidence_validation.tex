@@ -1,0 +1,11 @@
+\begin{algorithm}[htbp]
+\caption{Evidence Validation}\label{alg:evidence-validation}
+\begin{algorithmic}[1]
+\State Parse strict ModelAnalysis; từ chối nội dung cấm và unknown/\allowbreak{}out-of-scope evidence IDs.
+\State Observation event/\allowbreak{}service khớp; message bằng event.message; status là digits chính xác; dependency\_\allowbreak{}failure đúng trường.
+\State Hypotheses và suspected cause phải có grounded references; affected service cần observation của chính service.
+\State Nếu INSUFFICIENT\_\allowbreak{}EVIDENCE thì cause/\allowbreak{}service phải null; ANALYZED cần cause/\allowbreak{}service và event của service đó.
+\State Giữ CLAIM\_\allowbreak{}SUPPORT\_\allowbreak{}REQUIRES\_\allowbreak{}HUMAN\_\allowbreak{}REVIEW và completeness warning; validate workflow binding/\allowbreak{}hash trước khi persist.
+\end{algorithmic}
+\end{algorithm}
+% Sources: thesis-log-anomaly/app/llm_analysis.py:166-216 (validate_model); thesis-log-anomaly/app/workflow_gemini.py:31-46 (validate_gemini_result)

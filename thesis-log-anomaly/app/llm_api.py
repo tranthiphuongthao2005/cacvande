@@ -82,7 +82,11 @@ def configured_provider():
                 or model != GeminiProvider.free_tier_model or not valid_trace(trace_id)
                 or not gemini_smoke_authorized()):
             return None
-        return GeminiProvider(key, model, 1200, trace_id)
+        max_tokens = int(os.getenv("LLM_MAX_OUTPUT_TOKENS", "1200"))
+        timeout_ms = int(os.getenv("LLM_GEMINI_TIMEOUT_MS", "60000"))
+        if not 1200 <= max_tokens <= 4096 or not 1000 <= timeout_ms <= 60000:
+            return None
+        return GeminiProvider(key, model, max_tokens, trace_id, timeout_ms=timeout_ms)
     key, model = os.getenv("OPENAI_API_KEY", "").strip(), os.getenv("LLM_MODEL", "").strip()
     if mode != "openai" or not key or not model or os.getenv("LLM_ALLOW_EXTERNAL") != "1":
         return None
@@ -90,8 +94,9 @@ def configured_provider():
 
 
 def gemini_smoke_authorized():
-    """Require an operator attestation and short-lived smoke authorization."""
-    if (os.getenv("LLM_GEMINI_FREE_TIER_CONFIRMED") != "1"
+    """Check the short-lived authorization for smoke or bounded workflow execution."""
+    workflow = os.getenv("LLM_GEMINI_WORKFLOW_ALLOWED") == "1"
+    if ((not workflow and os.getenv("LLM_GEMINI_FREE_TIER_CONFIRMED") != "1")
             or not os.getenv("LLM_GEMINI_SMOKE_APPROVAL_ID", "").strip()):
         return False
     try:

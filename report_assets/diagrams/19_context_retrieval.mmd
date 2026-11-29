@@ -1,0 +1,12 @@
+flowchart TB
+  trace["Detection event: trace_id + version + evidence IDs"]
+  search["Context API: term trace_id; PIT + search_after"]
+  project["Allowlist → dedup → timeline → dependency evidence"]
+  reconcile["Context Integration: đối chiếu evidence Detection với Context"]
+  package["Canonical JSON + SHA-256 + binding namespace/version"]
+  gate["READY_FOR_ANALYSIS / NEEDS_MORE_EVIDENCE / NEEDS_REVIEW"]
+  trace --> search
+  search --> project
+  project --> reconcile
+  reconcile --> package
+  package --> gate

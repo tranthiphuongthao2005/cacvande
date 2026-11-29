@@ -15,6 +15,7 @@ from app.incident_models import (
     CONTEXT_STATES, TRANSITIONS, WORKFLOW_STATES, Incident, detection_from, package_from, workflow_from,
 )
 from app.scenario_incident_store import Ledger
+from app.workflow_models import build_request
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS managed_incidents (
@@ -64,8 +65,9 @@ def count(db, key):
 
 
 class IncidentStore:
-    def __init__(self, path):
+    def __init__(self, path, *, dashboard_projection=False):
         self.path = path
+        self.dashboard_projection = dashboard_projection
         self.uri = Path(path).absolute().as_uri()
 
     @contextmanager
@@ -230,6 +232,8 @@ class IncidentStore:
             if row["phase"] == "WORKFLOW":
                 workflow, output = workflow_from(row, event, package, correlation)
                 stage.update(self.workflow(db, incident, event, workflow, output))
+                if workflow.job_id == build_request(package, namespace, "gemini").analysis_job_id:
+                    stage.update(analysis_provider="gemini", is_mock=False)
         except (ValueError, TypeError, KeyError, RecursionError) as exc:
             outcome = "VALIDATION_FAILED"
             count(db, "handoff_failures")
@@ -257,6 +261,9 @@ class IncidentStore:
             count(db, "incidents_updated")
         elif current and rank > prior_rank:
             self.save(db, previous, rank)
+        if self.dashboard_projection:
+            from app.incident_dashboard_projection import publish
+            publish(db, updated)
         return incident, outcome
 
     def context(self, db, incident, package):
@@ -297,6 +304,12 @@ class IncidentStore:
                            analysis_provider=result.analysis_provider, is_mock=result.is_mock,
                            evidence_validation_status=result.evidence_validation_scope,
                            root_cause_verification_status="INSUFFICIENT_EVIDENCE" if abstained else "NOT_PROPOSED")
+            if result.analysis_provider == "gemini":
+                cause = result.analysis.suspected_root_cause
+                changes.update(proposed_root_cause=cause.text if cause else None,
+                               root_cause_verification_status="NEEDS_REVIEW" if cause else
+                               ("INSUFFICIENT_EVIDENCE" if abstained else "NOT_PROPOSED"),
+                               evidence_validation_status=result.analysis.validation_status)
         elif state in {"ANALYSIS_FAILED", "NEEDS_REVIEW", "OUTCOME_UNKNOWN"}:
             self.revision(db, incident, "ANALYSIS", key + ":" + item.state, version, {
                 "analysis_job_id": item.job_id, "workflow_execution_id": item.execution_id,

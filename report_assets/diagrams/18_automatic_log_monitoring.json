@@ -1,0 +1,88 @@
+{
+  "title": "Automatic Log Monitoring",
+  "chapter": 6,
+  "nodes": [
+    {
+      "id": "poll",
+      "text": "Poll ES: PIT + overlap window + checkpoint",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "persist",
+      "text": "SQLite accept_page: dedup event_id; version trace",
+      "x": 50.0,
+      "y": 279,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "claim",
+      "text": "Chờ quiet period; claim có token / lease / version",
+      "x": 50.0,
+      "y": 433,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "detect",
+      "text": "DetectionClient → Hybrid AUTO",
+      "x": 50.0,
+      "y": 587,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "save",
+      "text": "Finish chỉ khi claim hợp lệ; idempotency theo trace/version",
+      "x": 50.0,
+      "y": 741,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "next",
+      "text": "ANOMALY → detection_events / Context job\nPoll lỗi → DEGRADED; retry có giới hạn",
+      "x": 50.0,
+      "y": 895,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    }
+  ],
+  "edges": [
+    [
+      "poll",
+      "persist"
+    ],
+    [
+      "persist",
+      "claim"
+    ],
+    [
+      "claim",
+      "detect"
+    ],
+    [
+      "detect",
+      "save"
+    ],
+    [
+      "save",
+      "next"
+    ]
+  ],
+  "note": "Cấu hình live đã lưu: polling 2 s, quiet 8 s, concurrency 1. Restart giữ checkpoint bền.",
+  "sources": [
+    "thesis-log-anomaly/app/monitoring_worker.py",
+    "thesis-log-anomaly/app/monitoring_store.py",
+    "thesis-log-anomaly/app/monitoring_client.py"
+  ]
+}

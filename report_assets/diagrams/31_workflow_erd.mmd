@@ -1,0 +1,26 @@
+erDiagram
+  workflow_jobs {
+    text PK_package_id__UNIQUE_job_id
+    text trace_id__trace_version__state
+    text claim_token__execution_token
+    text execution_id__timestamps
+  }
+  workflow_attempts {
+    text PK_id
+    text FK_package_id___workflow_jobs
+    text phase__code__latency_ms
+  }
+  workflow_results {
+    text PK_FK_job_id___workflow_jobs_job_id
+    text UNIQUE_package_id__detection_event_id
+    text context_payload_sha256__response_sha256
+    text evidence_event_ids__document
+  }
+  gemini_generation_attempts {
+    text PK_job_id
+    text run_id
+    text started_at
+    text Kh_ng_khai_b_o_FK_trong_SQL
+  }
+  workflow_jobs ||--o{ workflow_attempts : "package_id FK"
+  workflow_jobs ||--o{ workflow_results : "job_id FK"

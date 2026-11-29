@@ -1,0 +1,117 @@
+{
+  "title": "So sánh hai cách dựng prototype",
+  "chapter": 4,
+  "nodes": [
+    {
+      "id": "shared",
+      "text": "Cùng checkpoint, support IDs, query IDs và ngưỡng 0",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "single",
+      "text": "Single: 1 Normal + 1 Anomaly",
+      "x": 50.0,
+      "y": 279,
+      "width": 437.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "multi",
+      "text": "LA-MP: 1 Normal + tối đa 2 Anomaly",
+      "x": 513.0,
+      "y": 279,
+      "width": 437.0,
+      "height": 100,
+      "color": 1
+    },
+    {
+      "id": "cs",
+      "text": "2 cosine / query",
+      "x": 50.0,
+      "y": 433,
+      "width": 437.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "cm",
+      "text": "Tối đa 3 cosine / query",
+      "x": 513.0,
+      "y": 433,
+      "width": 437.0,
+      "height": 100,
+      "color": 1
+    },
+    {
+      "id": "rs",
+      "text": "Final: F1 0,6473; FPR 2,65%",
+      "x": 50.0,
+      "y": 587,
+      "width": 437.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "rm",
+      "text": "Final: F1 0,7897; FPR 34,15%",
+      "x": 513.0,
+      "y": 587,
+      "width": 437.0,
+      "height": 100,
+      "color": 1
+    },
+    {
+      "id": "conclusion",
+      "text": "Đánh đổi Recall tăng và báo động giả tăng; không khẳng định vượt trội toàn diện",
+      "x": 50.0,
+      "y": 741,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    }
+  ],
+  "edges": [
+    [
+      "shared",
+      "single"
+    ],
+    [
+      "shared",
+      "multi"
+    ],
+    [
+      "single",
+      "cs"
+    ],
+    [
+      "multi",
+      "cm"
+    ],
+    [
+      "cs",
+      "rs"
+    ],
+    [
+      "cm",
+      "rm"
+    ],
+    [
+      "rs",
+      "conclusion"
+    ],
+    [
+      "rm",
+      "conclusion"
+    ]
+  ],
+  "note": "Trung bình 20 seed support; query 200 session dùng chung. Không phải 20 bộ dữ liệu độc lập.",
+  "sources": [
+    "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit_seed123/frozen_protocol.json",
+    "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_summary.json"
+  ]
+}

@@ -1,0 +1,17 @@
+flowchart TB
+  start["Bắt đầu: support Normal / Anomaly + lengths"]
+  normalize["L2 normalize embeddings; kiểm finite và norm"]
+  split["Tách Anomaly theo ranh giới 4 event"]
+  check["min(|Ashort|, |Along|) ≥ 2 ?"]
+  yes["Dựng 2 centroid Anomaly"]
+  no["Fallback: 1 centroid Anomaly"]
+  score["Dựng centroid Normal; max cosine Anomaly − cosine Normal"]
+  decision["s > 0: Anomaly; s ≤ 0: Normal → kết thúc"]
+  start --> normalize
+  normalize --> split
+  split --> check
+  check -->|"Có"| yes
+  check -->|"Không"| no
+  yes --> score
+  no --> score
+  score --> decision

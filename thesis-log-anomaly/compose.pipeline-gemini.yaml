@@ -1,0 +1,57 @@
+services:
+  monitoring-worker:
+    environment:
+      MONITORING_ENABLED: "true"
+      MONITORING_ES_API_KEY: "${CONTEXT_ES_API_KEY}"
+      MONITORING_START_POLICY: START_FROM_NOW
+      MONITORING_QUIET_PERIOD_SECONDS: "8"
+      MONITORING_POLL_INTERVAL_SECONDS: "2"
+      MONITORING_MAX_CONCURRENT_TRACES: "1"
+    volumes: !override [pipeline-monitoring-data:/data]
+  context-integration:
+    environment:
+      CONTEXT_INTEGRATION_ENABLED: "true"
+      CONTEXT_INTEGRATION_NAMESPACE: "${PIPELINE_NAMESPACE:-pipeline-live-001}"
+      CONTEXT_INTEGRATION_POLL_INTERVAL_SECONDS: "1"
+    volumes: !override [pipeline-monitoring-data:/data]
+  workflow-dispatcher:
+    environment:
+      WORKFLOW_DISPATCH_ENABLED: "true"
+      WORKFLOW_N8N_URL: http://n8n:5678
+      WORKFLOW_ANALYSIS_PROVIDER: gemini
+      WORKFLOW_EXTERNAL_ALLOWED: "true"
+      WORKFLOW_TIMEOUT_SECONDS: "55"
+      WORKFLOW_MAX_CONCURRENCY: "1"
+      WORKFLOW_POLL_INTERVAL_SECONDS: "1"
+    networks: !override [workflow]
+    volumes: !override [pipeline-monitoring-data:/data]
+  gemini-analysis:
+    build:
+      context: .
+      dockerfile: services/gemini-analysis/Dockerfile
+    environment:
+      WORKFLOW_STORAGE_PATH: /data/monitoring.sqlite
+      WORKFLOW_ANALYSIS_PROVIDER: gemini
+      WORKFLOW_EXTERNAL_ALLOWED: "true"
+      WORKFLOW_WEBHOOK_TOKEN: "${WORKFLOW_WEBHOOK_TOKEN}"
+      WORKFLOW_TIMEOUT_SECONDS: "55"
+      GEMINI_API_KEY: "${GEMINI_API_KEY}"
+      WORKFLOW_GEMINI_RUN_ID: "${WORKFLOW_GEMINI_RUN_ID}"
+      WORKFLOW_GEMINI_MAX_CALLS: "${WORKFLOW_GEMINI_MAX_CALLS:-6}"
+      WORKFLOW_GEMINI_EXPIRES_UTC: "${WORKFLOW_GEMINI_EXPIRES_UTC}"
+    networks: [workflow, logging]
+    volumes: [pipeline-monitoring-data:/data]
+    read_only: true
+    cap_drop: [ALL]
+    mem_limit: 256m
+    cpus: 0.5
+  incident-management:
+    environment:
+      INCIDENT_MANAGEMENT_ENABLED: "true"
+      INCIDENT_HANDOFF_ENABLED: "true"
+      INCIDENT_DASHBOARD_PROJECTION_ENABLED: "true"
+      INCIDENT_POLL_INTERVAL_SECONDS: "1"
+    networks: !override [incident-management, workflow]
+    volumes: !override [incident-data:/data, pipeline-monitoring-data:/source]
+volumes:
+  pipeline-monitoring-data:

@@ -1,0 +1,17 @@
+﻿method,length_bin,label,metric,n_unique_queries,n_seeds,mean,std_ddof1,source
+single,2-4,0,FPR,0,0,,,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+single,2-4,1,Recall,49,20,1.0,0.0,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+single,5-19,0,FPR,71,20,0.03732394366197182,0.09130948805187872,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+single,5-19,1,Recall,3,20,0.0,0.0,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+single,20-29,0,FPR,23,20,0.0,0.0,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+single,20-29,1,Recall,40,20,0.0,0.0,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+single,30-50,0,FPR,6,20,0.0,0.0,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+single,30-50,1,Recall,8,20,0.0,0.0,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+length_two,2-4,0,FPR,0,0,,,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+length_two,2-4,1,Recall,49,20,1.0,0.0,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+length_two,5-19,0,FPR,71,20,0.3295774647887324,0.3738271105319733,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+length_two,5-19,1,Recall,3,20,0.28333333333333327,0.12211584951084106,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+length_two,20-29,0,FPR,23,20,0.3456521739130435,0.3728084904214166,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+length_two,20-29,1,Recall,40,20,0.8087500000000001,0.18957622408108593,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+length_two,30-50,0,FPR,6,20,0.4666666666666667,0.49736145915484004,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv
+length_two,30-50,1,Recall,8,20,0.56875,0.4908287165064493,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv

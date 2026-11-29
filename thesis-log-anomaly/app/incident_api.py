@@ -66,7 +66,7 @@ def require(condition, status, code):
 
 def create_app(settings=None, *, clock=time):
     settings = settings or Settings.from_env()
-    store = IncidentStore(settings.storage_path)
+    store = IncidentStore(settings.storage_path, dashboard_projection=settings.dashboard_projection_enabled)
 
     @asynccontextmanager
     async def lifespan(app):

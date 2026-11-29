@@ -1,0 +1,25 @@
+{
+  "workflow_id": "qjstbaEH3LJxNU1d",
+  "capabilities": {
+    "rule_based_available": true,
+    "auto_available": true,
+    "mecolog_available": false,
+    "mecolog_block_reason": "DOMAIN_NOT_VALIDATED",
+    "model_readiness": {
+      "checkpoint_available": null,
+      "runtime_available": false,
+      "configuration_compatible": null,
+      "input_compatible": null,
+      "domain_validated": false,
+      "approved_runtime_available": false
+    },
+    "supported_modes": [
+      "AUTO",
+      "RULE_BASED",
+      "MECOLOG_ONLY"
+    ],
+    "rule_version": "1.0.0",
+    "router_version": "1.0.0"
+  },
+  "started_at": "2026-11-29T11:11:39.479087+00:00"
+}

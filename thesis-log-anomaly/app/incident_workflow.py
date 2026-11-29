@@ -55,7 +55,7 @@ def classify(response, phase):
     return "INTERNAL_ERROR"
 
 
-def execute(client, context_base, llm_base, item, result, ledger=None):
+def execute(client, context_base, llm_base, item, result, ledger=None, required_provider="mock", expected_model=None):
     query = AnalysisRequest(trace_id=item.trace_id, mode=item.analysis_mode, service_name=item.service_name)
     params = {"mode": query.mode}
     if query.service_name:
@@ -77,11 +77,16 @@ def execute(client, context_base, llm_base, item, result, ledger=None):
         phase = "llm"
         result["llm_calls"] += 1
         reply = client.post(f"{llm_base}/analyze/trace", json=query.model_dump(mode="json"),
-                            headers={"X-Required-Provider": "mock"})
+                            headers={"X-Required-Provider": required_provider},
+                            timeout=50 if required_provider == "gemini" else 25)
         if reply.status_code != 200:
+            code = reply.json().get("error", {}).get("code")
+            if isinstance(code, str) and code.isupper() and len(code) <= 80:
+                result["analysis_error_code"] = code
             return classify(reply, phase)
         analysis = IncidentAnalysis.model_validate(reply.json())
-        if (analysis.provider != "mock" or analysis.trace_id != query.trace_id or analysis.analysis_mode != query.mode
+        if (analysis.provider != required_provider or (expected_model and analysis.configured_model != expected_model)
+                or analysis.trace_id != query.trace_id or analysis.analysis_mode != query.mode
                 or analysis.selected_service != query.service_name or analysis.context_completeness != source.completeness
                 or set(analysis.input_event_ids) | set(analysis.omitted_event_ids) != set(source.events) | set(source.omitted)
                 or not set(analysis.input_event_ids) <= set(source.events)
@@ -95,13 +100,11 @@ def execute(client, context_base, llm_base, item, result, ledger=None):
         if not set(warnings) <= set(analysis.validation_warnings):
             return "VALIDATION_FAILED"
         result.update(provider_type=analysis.provider, model_name=analysis.model_name,
+                      prompt_version=analysis.prompt_version, token_usage=analysis.token_usage,
                       evidence_validation_status=analysis.validation_status,
-                      report={"analysis_id": analysis.analysis_id,
-                              "observations": [fact.model_dump() for fact in analysis.observations],
-                              "suspected_root_cause": analysis.suspected_root_cause.model_dump()
-                              if analysis.suspected_root_cause else None,
+                      report={**analysis.model_dump(include=set(ModelAnalysis.model_fields)),
+                              "analysis_id": analysis.analysis_id,
                               "evidence_event_ids": analysis.input_event_ids,
-                              "limitations": analysis.limitations, "recommended_checks": analysis.recommended_checks,
                               "validation_warnings": analysis.validation_warnings})
         return "COMPLETED" if analysis.analysis_status == "ANALYZED" else "INSUFFICIENT_EVIDENCE"
     except httpx.TimeoutException:
@@ -121,6 +124,12 @@ def create_app(path=None, token=None, client=None):
         app.state.token = token or os.environ["WORKFLOW_TRIGGER_TOKEN"]
         if len(app.state.token) < 32:
             raise ValueError("Workflow trigger token must contain at least 32 characters")
+        app.state.required_provider = os.getenv("WORKFLOW_REQUIRED_PROVIDER", "mock")
+        app.state.expected_model = os.getenv("WORKFLOW_LLM_MODEL") or None
+        if app.state.required_provider not in {"mock", "gemini"}:
+            raise ValueError("Unsupported workflow provider")
+        if app.state.required_provider == "gemini" and not app.state.expected_model:
+            raise ValueError("Gemini workflow requires an explicit model")
         with httpx.Client(timeout=25, trust_env=False) as downstream:
             app.state.client = client or downstream
             yield
@@ -157,7 +166,10 @@ def create_app(path=None, token=None, client=None):
             return error(429, "WORKFLOW_BUSY")
         try:
             key = hashlib.sha256((item.idempotency_key or item.request_id).encode()).hexdigest()
-            signature = hashlib.sha256(json.dumps((item.trace_id, item.analysis_mode, item.service_name)).encode()).hexdigest()
+            scope = (item.trace_id, item.analysis_mode, item.service_name)
+            if api.state.required_provider != "mock":
+                scope += (api.state.required_provider, api.state.expected_model)
+            signature = hashlib.sha256(json.dumps(scope).encode()).hexdigest()
             state, value = api.state.ledger.claim(key, signature)
             if state == "conflict":
                 return error(409, "IDEMPOTENCY_CONFLICT")
@@ -170,12 +182,14 @@ def create_app(path=None, token=None, client=None):
             started = perf_counter()
             result = {"incident_id": value, "trace_id": item.trace_id, "trigger_type": "scenario",
                       "analysis_mode": item.analysis_mode, "selected_service": item.service_name,
-                      "provider_type": None, "model_name": None, "context_completeness": None,
+                      "provider_type": api.state.required_provider, "model_name": api.state.expected_model,
+                      "context_completeness": None,
                       "evidence_validation_status": "NOT_RUN", "report": None, "scope_signature": signature,
                       "created_at": datetime.now(timezone.utc).isoformat(),
                       "report_reference": f"incident-store:{value}", "context_calls": 0, "llm_calls": 0}
             status = execute(api.state.client, os.getenv("WORKFLOW_CONTEXT_URL", "http://context-service:8000"),
-                             os.getenv("WORKFLOW_LLM_URL", "http://llm-service:8000"), item, result, api.state.ledger)
+                             os.getenv("WORKFLOW_LLM_URL", "http://llm-service:8000"), item, result, api.state.ledger,
+                             api.state.required_provider, api.state.expected_model)
             result.update(analysis_status=status, review_required=True,
                           processing_time_ms=round((perf_counter() - started) * 1000, 3))
             if status == "VALIDATION_FAILED":

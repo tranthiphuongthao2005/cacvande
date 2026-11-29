@@ -1,0 +1,6 @@
+﻿container,max_sampled_mib,max_sampled_cpu_percent,source
+elasticsearch,1077.25,6.8,thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json
+n8n,520.3,12.05,thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json
+gemini-analysis,66.21,0.24,thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json
+detection-service,47.41,9.95,thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json
+monitoring-worker,31.09,3.02,thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json

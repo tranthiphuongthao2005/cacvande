@@ -1,0 +1,88 @@
+{
+  "title": "Evidence Validation",
+  "chapter": 6,
+  "nodes": [
+    {
+      "id": "pre",
+      "text": "Preflight: trace, scope, ID, timestamp, completeness",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "allow",
+      "text": "Project allowlist; không chuyển message tự do / nhãn lab",
+      "x": 50.0,
+      "y": 279,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "output",
+      "text": "LLM output → ModelAnalysis schema strict",
+      "x": 50.0,
+      "y": 433,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "facts",
+      "text": "Observation phải khớp event_id, service, status/message/dependency",
+      "x": 50.0,
+      "y": 587,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "claim",
+      "text": "Claim trỏ event hợp lệ; cause service có event của chính service",
+      "x": 50.0,
+      "y": 741,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    },
+    {
+      "id": "decision",
+      "text": "Sai → từ chối lưu\nĐúng cấu trúc → FACTS_CHECKED; hypothesis chưa xác minh",
+      "x": 50.0,
+      "y": 895,
+      "width": 900.0,
+      "height": 100,
+      "color": 2
+    }
+  ],
+  "edges": [
+    [
+      "pre",
+      "allow"
+    ],
+    [
+      "allow",
+      "output"
+    ],
+    [
+      "output",
+      "facts"
+    ],
+    [
+      "facts",
+      "claim"
+    ],
+    [
+      "claim",
+      "decision"
+    ]
+  ],
+  "note": "Citation hợp lệ không tự chứng minh supports_claim hay nguyên nhân. Giữ CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW.",
+  "sources": [
+    "thesis-log-anomaly/app/llm_analysis.py:121-157 (prepare)",
+    "thesis-log-anomaly/app/llm_analysis.py:166-216 (validate_model)",
+    "thesis-log-anomaly/app/workflow_gemini.py"
+  ]
+}

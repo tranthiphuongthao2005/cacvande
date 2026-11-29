@@ -1,0 +1,435 @@
+[
+  {
+    "id": "C01",
+    "kind": "charts",
+    "stem": "01_normal_anomaly_distribution",
+    "title": "Phân bố Normal và Anomaly",
+    "chapter": 3,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/preprocessed_data/manifest.json"
+    ],
+    "caption": "Phân bố lớp trên các tập con BGL và HDFS dùng trong tái lập.",
+    "analysis": "BGL training có 104 Normal và 100 Anomaly; HDFS training cân bằng 102/102. Các con số phản ánh subset đã chọn và không đại diện prevalence tự nhiên của toàn dataset.",
+    "label": "fig:normal-anomaly-distribution",
+    "status": "VERIFIED_SAVED_DATA"
+  },
+  {
+    "id": "C02",
+    "kind": "charts",
+    "stem": "02_session_length_distribution",
+    "title": "Phân bố độ dài session",
+    "chapter": 4,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv"
+    ],
+    "caption": "Phân bố độ dài thực tế của 200 query session HDFS final.",
+    "analysis": "Phân bố theo độ dài khác nhau giữa hai lớp. Không nhân số session lên 20 lần do các seed dùng chung query pool.",
+    "label": "fig:session-length-distribution",
+    "status": "VERIFIED_SAVED_DATA"
+  },
+  {
+    "id": "C03",
+    "kind": "charts",
+    "stem": "03_precision_recall_f1",
+    "title": "Precision, Recall và F1",
+    "chapter": 8,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv",
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_runs.csv"
+    ],
+    "caption": "Precision, Recall và F1 trên HDFS final với 20 seed support; thanh sai số là độ lệch chuẩn mẫu.",
+    "analysis": "LA-MP tăng Recall từ 0,4900 lên 0,8675 và F1 từ 0,6473 lên 0,7897, nhưng Precision giảm từ 0,9603 xuống 0,7347.",
+    "label": "fig:precision-recall-f1",
+    "status": "VERIFIED_SAVED_DATA"
+  },
+  {
+    "id": "C04",
+    "kind": "charts",
+    "stem": "04_macro_f1",
+    "title": "Macro F1",
+    "chapter": 8,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv",
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_runs.csv"
+    ],
+    "caption": "Macro F1 trên HDFS final với 20 seed support; thanh sai số là độ lệch chuẩn mẫu.",
+    "analysis": "Macro F1 trung bình tăng từ 0,7152 lên 0,7566; LA-MP thấp hơn Single ở 9/20 seed. SD lớn hơn cho thấy kết quả phụ thuộc lựa chọn support.",
+    "label": "fig:macro-f1",
+    "status": "VERIFIED_SAVED_DATA"
+  },
+  {
+    "id": "C05",
+    "kind": "charts",
+    "stem": "05_roc_auc_ap",
+    "title": "ROC-AUC và Average Precision",
+    "chapter": 8,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv",
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_runs.csv"
+    ],
+    "caption": "ROC-AUC và Average Precision trên HDFS final với 20 seed support; thanh sai số là độ lệch chuẩn mẫu.",
+    "analysis": "ROC-AUC tăng 0,6104 → 0,9116 và AP tăng 0,7479 → 0,9363. Biểu đồ thể hiện các chỉ số tổng hợp; không suy đường cong ROC từ một AUC.",
+    "label": "fig:roc-auc-ap",
+    "status": "VERIFIED_SAVED_DATA"
+  },
+  {
+    "id": "C06",
+    "kind": "charts",
+    "stem": "06_false_positive_rate",
+    "title": "False Positive Rate",
+    "chapter": 8,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv",
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_runs.csv"
+    ],
+    "caption": "False Positive Rate trên HDFS final với 20 seed support; thanh sai số là độ lệch chuẩn mẫu.",
+    "analysis": "FPR tăng 0,0265 → 0,3415, tương đương 31,50 điểm phần trăm. Đây là chi phí báo động giả đáng kể tại threshold 0.",
+    "label": "fig:false-positive-rate",
+    "status": "VERIFIED_SAVED_DATA"
+  },
+  {
+    "id": "C07",
+    "kind": "charts",
+    "stem": "07_confusion_single",
+    "title": "Confusion Matrix Single-Prototype",
+    "chapter": 8,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv"
+    ],
+    "caption": "Ma trận nhầm lẫn trung bình trên 20 seed của Single-Prototype.",
+    "analysis": "Mỗi seed đánh giá cùng 200 query; các ô thập phân là trung bình trên seed. Không coi tổng 4.000 lượt dự đoán/phương pháp là 4.000 session độc lập.",
+    "label": "fig:confusion-single",
+    "status": "VERIFIED_SAVED_DATA"
+  },
+  {
+    "id": "C08",
+    "kind": "charts",
+    "stem": "08_confusion_length_two",
+    "title": "Confusion Matrix LA-MP",
+    "chapter": 8,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv"
+    ],
+    "caption": "Ma trận nhầm lẫn trung bình trên 20 seed của LA-MP.",
+    "analysis": "Mỗi seed đánh giá cùng 200 query; các ô thập phân là trung bình trên seed. Không coi tổng 4.000 lượt dự đoán/phương pháp là 4.000 session độc lập.",
+    "label": "fig:confusion-length-two",
+    "status": "VERIFIED_SAVED_DATA"
+  },
+  {
+    "id": "C09",
+    "kind": "charts",
+    "stem": "09_recall_by_length",
+    "title": "Recall theo độ dài session",
+    "chapter": 8,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv"
+    ],
+    "caption": "Recall của từng nhóm độ dài session trên HDFS final.",
+    "analysis": "Phân tích theo nhóm là hậu kiểm, không được dùng để điều chỉnh ranh giới 4 hoặc threshold trên final. Mẫu số của từng nhóm được lưu trong CSV; nhóm rỗng không được gán metric bằng 0.",
+    "label": "fig:recall-by-length",
+    "status": "VERIFIED_SAVED_DATA"
+  },
+  {
+    "id": "C10",
+    "kind": "charts",
+    "stem": "10_fpr_by_length",
+    "title": "FPR theo độ dài session",
+    "chapter": 8,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv"
+    ],
+    "caption": "FPR của từng nhóm độ dài session trên HDFS final.",
+    "analysis": "Phân tích theo nhóm là hậu kiểm, không được dùng để điều chỉnh ranh giới 4 hoặc threshold trên final. Mẫu số của từng nhóm được lưu trong CSV; nhóm rỗng không được gán metric bằng 0.",
+    "label": "fig:fpr-by-length",
+    "status": "VERIFIED_SAVED_DATA"
+  },
+  {
+    "id": "C11",
+    "kind": "charts",
+    "stem": "11_f1_by_seed",
+    "title": "F1 theo random seed",
+    "chapter": 8,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_runs.csv"
+    ],
+    "caption": "F1 theo random seed trên cùng query HDFS final.",
+    "analysis": "LA-MP cải thiện chỉ số này ở 20/20 cặp seed. Các seed khảo sát biến thiên support, không phải biến thiên do retraining encoder.",
+    "label": "fig:f1-by-seed",
+    "status": "VERIFIED_SAVED_DATA"
+  },
+  {
+    "id": "C12",
+    "kind": "charts",
+    "stem": "12_auc_by_seed",
+    "title": "ROC-AUC theo random seed",
+    "chapter": 8,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_runs.csv"
+    ],
+    "caption": "ROC-AUC theo random seed trên cùng query HDFS final.",
+    "analysis": "LA-MP cải thiện chỉ số này ở 20/20 cặp seed. Các seed khảo sát biến thiên support, không phải biến thiên do retraining encoder.",
+    "label": "fig:auc-by-seed",
+    "status": "VERIFIED_SAVED_DATA"
+  },
+  {
+    "id": "C13",
+    "kind": "charts",
+    "stem": "13_stability_boxplot",
+    "title": "Boxplot độ ổn định F1",
+    "chapter": 8,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_runs.csv"
+    ],
+    "caption": "Phân bố Binary F1 qua 20 seed support của hai phương pháp.",
+    "analysis": "LA-MP có F1 trung bình cao hơn nhưng SD cũng lớn hơn (0,0891 so với 0,0256). Cải thiện chất lượng trung bình không đồng nghĩa độ ổn định tốt hơn.",
+    "label": "fig:stability-boxplot",
+    "status": "VERIFIED_SAVED_DATA"
+  },
+  {
+    "id": "C14",
+    "kind": "charts",
+    "stem": "14_support_samples",
+    "title": "Ảnh hưởng số lượng support",
+    "chapter": 4,
+    "sources": [
+      "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/prototype_experiments_seed123/experiment_runs.csv"
+    ],
+    "caption": "Binary F1 theo số support samples mỗi lớp trên development.",
+    "analysis": "Chỉ so sánh selection=random và hai phương pháp chính. Đây là development sweep phục vụ chọn protocol trước final, không phải chạy thêm trên HDFS final.",
+    "label": "fig:support-samples",
+    "status": "VERIFIED_SAVED_DATA"
+  },
+  {
+    "id": "C15",
+    "kind": "charts",
+    "stem": "15_domain_shift_split",
+    "title": "Domain shift và thiếu lớp trong split",
+    "chapter": 8,
+    "sources": [
+      "thesis-log-anomaly/experiments/micro_compatibility_seed123.json"
+    ],
+    "caption": "Phân bố lớp của bản chia thử pilot Microservices.",
+    "analysis": "Development và evaluation thiếu Normal; support chỉ chứa anomaly database và không có Anomaly dài. Tensor đúng schema chưa chứng minh domain compatibility hoặc hiệu năng phát hiện.",
+    "label": "fig:domain-shift-split",
+    "status": "VERIFIED_SAVED_DATA"
+  },
+  {
+    "id": "C16",
+    "kind": "charts",
+    "stem": "16_oov_padding_fallback",
+    "title": "Tỷ lệ OOV, padding và fallback",
+    "chapter": 8,
+    "sources": [
+      "thesis-log-anomaly/experiments/micro_compatibility_seed123.json"
+    ],
+    "caption": "Tỷ lệ OOV key, template fallback và padding của ba biểu diễn pilot.",
+    "analysis": "Catalog positional giảm key OOV từ 58/58 xuống 0/58; 638/700 vị trí vẫn là padding. Không có mẫu số character OOV. Giảm OOV chưa đủ để mở MeCoLog scoring.",
+    "label": "fig:oov-padding-fallback",
+    "status": "VERIFIED_SAVED_DATA"
+  },
+  {
+    "id": "C17",
+    "kind": "charts",
+    "stem": "17_logs_by_microservice",
+    "title": "Phân bố log theo Microservice",
+    "chapter": 6,
+    "sources": [
+      "thesis-log-anomaly/experiments/elk_verification.json"
+    ],
+    "caption": "Số log User, Product và Order trong snapshot kiểm chứng ELK.",
+    "analysis": "Snapshot có 178 User, 49 Product và 43 Order log. Đây là phạm vi phép kiểm chứng đã lưu, không mô tả lưu lượng sản xuất hoặc toàn bộ workspace.",
+    "label": "fig:logs-by-microservice",
+    "status": "VERIFIED_SAVED_DATA"
+  },
+  {
+    "id": "C18",
+    "kind": "charts",
+    "stem": "18_context_coverage",
+    "title": "Độ bao phủ Single / Cross context",
+    "chapter": 7,
+    "sources": [
+      "thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/33a18e3bcbb3770cccb2fd265c3d558f/cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/33a18e3bcbb3770cccb2fd265c3d558f/single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/f06659d95c6507b75eb0a87ddbff392d/cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/f06659d95c6507b75eb0a87ddbff392d/single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/2c6cdbfd96c961845e8de9d9992e7b6c/cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/2c6cdbfd96c961845e8de9d9992e7b6c/single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/9253cc9ec0eac69e42208bc340942c69/cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/9253cc9ec0eac69e42208bc340942c69/single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/ddc0fc6e6329639fcf1ff872cc963fb8/cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/ddc0fc6e6329639fcf1ff872cc963fb8/single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/1371a475e726accb6eb78e66c8d60be4/cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/1371a475e726accb6eb78e66c8d60be4/single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/4edfedcd68661d340a39fa095801d80c/cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/4edfedcd68661d340a39fa095801d80c/single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/bc13a751d11b8b4b3115753be0620a62/cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/bc13a751d11b8b4b3115753be0620a62/single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/6317b3cfd046f6a225b6bb599b74a608/cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/6317b3cfd046f6a225b6bb599b74a608/single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/fcb8317f0f3ab06ce7a33b010f8b77b8/cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/fcb8317f0f3ab06ce7a33b010f8b77b8/single_service.json"
+    ],
+    "caption": "Số event trong từng cặp context Single-service và Cross-service.",
+    "analysis": "Cross bổ sung log các service cùng trace; việc có nhiều event hơn không tự chứng minh RCA đúng. Completeness trong cohort vẫn là Single UNKNOWN và Cross PARTIAL.",
+    "label": "fig:context-coverage",
+    "status": "VERIFIED_SAVED_DATA"
+  },
+  {
+    "id": "C19",
+    "kind": "charts",
+    "stem": "19_llm_analysis_status",
+    "title": "Trạng thái phân tích LLM",
+    "chapter": 8,
+    "sources": [
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/01-case-01-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/02-case-01-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/03-case-07-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/04-case-07-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/05-case-10-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/06-case-10-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/07-case-08-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/08-case-08-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/09-case-04-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/10-case-04-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/11-case-03-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/12-case-03-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/13-case-09-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/14-case-09-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/15-case-06-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/16-case-06-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/17-case-05-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/18-case-05-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/19-case-02-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/20-case-02-single_service.json"
+    ],
+    "caption": "Số đầu ra ANALYZED và INSUFFICIENT_EVIDENCE của 10 cặp development.",
+    "analysis": "Cross ANALYZED 6/10, Single 2/10; đây là tỷ lệ model đưa ra phân tích. Nhãn vẫn DERIVED_UNVERIFIED nên không được gọi là Root Cause Accuracy.",
+    "label": "fig:llm-analysis-status",
+    "status": "LIVE_OUTPUT_SAVED; DEVELOPMENT_NOT_BLIND; NOT_INDEPENDENTLY_SCORED"
+  },
+  {
+    "id": "C20",
+    "kind": "charts",
+    "stem": "20_documented_tests",
+    "title": "Thống kê kiểm thử theo campaign",
+    "chapter": 8,
+    "sources": [
+      "thesis-log-anomaly/docs/STAGE_9_6_INCIDENT_MANAGEMENT.md",
+      "thesis-log-anomaly/docs/STAGE_9_7_READINESS.md",
+      "thesis-log-anomaly/docs/AUTOMATIC_PIPELINE_EVALUATION.md"
+    ],
+    "caption": "Số test PASS và SKIP theo các báo cáo lịch sử có phạm vi chồng lấn.",
+    "analysis": "Stage 9.6 ghi 284 PASS/10 SKIP; Stage 9.7 thêm 19 preflight PASS; pipeline ghi 247 PASS. Không cộng các campaign thành số test duy nhất. Skip của pipeline không được báo cáo riêng.",
+    "label": "fig:documented-tests",
+    "status": "DOCUMENTED_HISTORICAL_RESULTS; NOT_RERUN"
+  },
+  {
+    "id": "C21",
+    "kind": "charts",
+    "stem": "21_llm_latency",
+    "title": "Latency LLM Single / Cross",
+    "chapter": 8,
+    "sources": [
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/01-case-01-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/02-case-01-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/03-case-07-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/04-case-07-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/05-case-10-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/06-case-10-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/07-case-08-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/08-case-08-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/09-case-04-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/10-case-04-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/11-case-03-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/12-case-03-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/13-case-09-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/14-case-09-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/15-case-06-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/16-case-06-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/17-case-05-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/18-case-05-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/19-case-02-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/20-case-02-single_service.json"
+    ],
+    "caption": "Trung vị latency của attempt cuối hợp lệ trong 10 cặp development.",
+    "analysis": "Single 3.212,57 ms và Cross 3.681,42 ms. Kết quả bỏ thời gian retry nên không dùng làm latency toàn slot hoặc E2E; run có 25 attempts và 5 retries.",
+    "label": "fig:llm-latency",
+    "status": "VERIFIED_SAVED_DATA"
+  },
+  {
+    "id": "C22",
+    "kind": "charts",
+    "stem": "22_llm_tokens",
+    "title": "Token LLM Single / Cross",
+    "chapter": 8,
+    "sources": [
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/01-case-01-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/02-case-01-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/03-case-07-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/04-case-07-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/05-case-10-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/06-case-10-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/07-case-08-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/08-case-08-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/09-case-04-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/10-case-04-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/11-case-03-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/12-case-03-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/13-case-09-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/14-case-09-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/15-case-06-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/16-case-06-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/17-case-05-single_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/18-case-05-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/19-case-02-cross_service.json",
+      "thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/20-case-02-single_service.json"
+    ],
+    "caption": "Tổng input/output token của 20 output hợp lệ trong run development.",
+    "analysis": "Cross dùng 10.152 input và 9.256 output token; Single dùng 7.656 và 7.270. Phạm vi này không khẳng định tổng billing của mọi attempt. estimated_cost không được lưu nên chi phí là NOT_AVAILABLE.",
+    "label": "fig:llm-tokens",
+    "status": "VERIFIED_SAVED_DATA"
+  },
+  {
+    "id": "C23",
+    "kind": "charts",
+    "stem": "23_system_e2e_outcomes",
+    "title": "Kết quả hệ thống tổng thể",
+    "chapter": 8,
+    "sources": [
+      "thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json",
+      "thesis-log-anomaly/experiments/pipeline_evaluation_001/results.json"
+    ],
+    "caption": "Kết quả Detection, Incident và báo cáo hợp lệ theo năm ca live local.",
+    "analysis": "Detection khớp kỳ vọng 5/5 trace; bốn fault có bốn incident và bốn báo cáo hợp lệ, Normal không tạo incident. Đây là kiểm chứng kỹ thuật mẫu nhỏ; chưa phải ước lượng accuracy tổng quát.",
+    "label": "fig:system-e2e-outcomes",
+    "status": "VERIFIED_SAVED_DATA"
+  },
+  {
+    "id": "C24",
+    "kind": "charts",
+    "stem": "24_pipeline_latency",
+    "title": "Latency hệ thống tổng thể",
+    "chapter": 8,
+    "sources": [
+      "thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json"
+    ],
+    "caption": "Thời gian từ Order completion đến Detection, Incident và Workflow Result trong bốn ca fault.",
+    "analysis": "Report được lưu sau khoảng 28,87–45,49 s. Thời gian bao gồm ingestion, polling, quiet period và hàng đợi; clock chưa được hiệu chuẩn riêng. Mỗi scenario chỉ có một quan sát.",
+    "label": "fig:pipeline-latency",
+    "status": "VERIFIED_SAVED_DATA"
+  },
+  {
+    "id": "C25",
+    "kind": "charts",
+    "stem": "25_sampled_resource_usage",
+    "title": "Tài nguyên hệ thống lấy mẫu",
+    "chapter": 8,
+    "sources": [
+      "thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json"
+    ],
+    "caption": "RAM lớn nhất trong các mẫu tài nguyên đã lưu của năm container được chọn.",
+    "analysis": "Elasticsearch và n8n chiếm phần lớn RAM lấy mẫu. Các snapshot rời rạc có thể bỏ lỡ peak CPU/RAM; số đo không phải giới hạn tối đa của hệ thống.",
+    "label": "fig:sampled-resource-usage",
+    "status": "VERIFIED_SAVED_DATA"
+  }
+]

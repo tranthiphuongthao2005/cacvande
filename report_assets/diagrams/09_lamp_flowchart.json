@@ -1,0 +1,119 @@
+{
+  "title": "Lưu đồ thuật toán LA-MP",
+  "chapter": 4,
+  "nodes": [
+    {
+      "id": "start",
+      "text": "Bắt đầu: support Normal / Anomaly + lengths",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 1
+    },
+    {
+      "id": "normalize",
+      "text": "L2 normalize embeddings; kiểm finite và norm",
+      "x": 50.0,
+      "y": 279,
+      "width": 900.0,
+      "height": 100,
+      "color": 1
+    },
+    {
+      "id": "split",
+      "text": "Tách Anomaly theo ranh giới 4 event",
+      "x": 50.0,
+      "y": 433,
+      "width": 900.0,
+      "height": 100,
+      "color": 1
+    },
+    {
+      "id": "check",
+      "text": "min(|Ashort|, |Along|) ≥ 2 ?",
+      "x": 50.0,
+      "y": 587,
+      "width": 900.0,
+      "height": 100,
+      "color": 1
+    },
+    {
+      "id": "yes",
+      "text": "Dựng 2 centroid Anomaly",
+      "x": 50.0,
+      "y": 741,
+      "width": 437.0,
+      "height": 100,
+      "color": 1
+    },
+    {
+      "id": "no",
+      "text": "Fallback: 1 centroid Anomaly",
+      "x": 513.0,
+      "y": 741,
+      "width": 437.0,
+      "height": 100,
+      "color": 1
+    },
+    {
+      "id": "score",
+      "text": "Dựng centroid Normal; max cosine Anomaly − cosine Normal",
+      "x": 50.0,
+      "y": 895,
+      "width": 900.0,
+      "height": 100,
+      "color": 1
+    },
+    {
+      "id": "decision",
+      "text": "s > 0: Anomaly; s ≤ 0: Normal → kết thúc",
+      "x": 50.0,
+      "y": 1049,
+      "width": 900.0,
+      "height": 100,
+      "color": 1
+    }
+  ],
+  "edges": [
+    [
+      "start",
+      "normalize"
+    ],
+    [
+      "normalize",
+      "split"
+    ],
+    [
+      "split",
+      "check"
+    ],
+    [
+      "check",
+      "yes",
+      "Có"
+    ],
+    [
+      "check",
+      "no",
+      "Không"
+    ],
+    [
+      "yes",
+      "score"
+    ],
+    [
+      "no",
+      "score"
+    ],
+    [
+      "score",
+      "decision"
+    ]
+  ],
+  "note": "",
+  "sources": [
+    "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py",
+    "thesis-log-anomaly/app/prototypes.py"
+  ]
+}

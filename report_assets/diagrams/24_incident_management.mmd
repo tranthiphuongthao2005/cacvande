@@ -1,0 +1,12 @@
+flowchart TB
+  d["Detection / Context / Workflow outbox"]
+  handoff["Claim → xác minh lineage/hash → receipt idempotent"]
+  store["Managed incident + revisions + timeline + read projection"]
+  open["OPEN → INVESTIGATING → RESOLVED → CLOSED"]
+  review["Analysis status riêng: PENDING, ANALYZED, NEEDS_REVIEW, ..."]
+  api["API list/detail/evidence/history + dashboard"]
+  d --> handoff
+  handoff --> store
+  store --> open
+  open --> review
+  review --> api

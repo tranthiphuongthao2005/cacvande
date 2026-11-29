@@ -1,0 +1,17 @@
+flowchart TB
+  incoming["Incoming traceparent / tracestate"]
+  order["Order SERVER span; trace_id chung"]
+  cu["CLIENT span cho mỗi lần GET User"]
+  cp["CLIENT span cho mỗi lần GET Product"]
+  su["User SERVER span từ header đã inject"]
+  sp["Product SERVER span từ header đã inject"]
+  out["Response x-trace-id; app log có span_id / request_id"]
+  export["ConsoleSpanExporter → stdout; app JSONL → ELK"]
+  incoming --> order
+  order --> cu
+  order --> cp
+  cu --> su
+  cp --> sp
+  su --> out
+  sp --> out
+  out --> export

@@ -12,7 +12,7 @@ from time import time
 from typing import Literal
 
 from fastapi import HTTPException, Query, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel
 
 ASSETS = Path(__file__).with_name("dashboard")
@@ -42,6 +42,10 @@ def install_dashboard(api, authorized):
     @api.get("/dashboard")
     def dashboard():
         return FileResponse(ASSETS / "index.html")
+
+    @api.get("/")
+    def home():
+        return RedirectResponse("/dashboard")
 
     @api.get("/dashboard/assets/{name}")
     def asset(name: Literal["dashboard.js", "dashboard.css"]):
@@ -76,6 +80,7 @@ def install_dashboard(api, authorized):
                 status: Literal["COMPLETED", "INSUFFICIENT_EVIDENCE", "VALIDATION_FAILED", "CONTEXT_UNAVAILABLE",
                                 "PROVIDER_UNAVAILABLE", "TIMEOUT", "INTERNAL_ERROR"] | None = None,
                 mode: Literal["single_service", "cross_service"] | None = None,
+                provider: Literal["mock", "gemini", "openai"] | None = None,
                 service: Literal["user", "product", "order"] | None = None,
                 since: datetime | None = None, until: datetime | None = None,
                 page: int = Query(1, ge=1), page_size: int = Query(20, ge=1, le=100)):
@@ -88,7 +93,8 @@ def install_dashboard(api, authorized):
             raise HTTPException(422, "Khoảng thời gian không hợp lệ")
         clauses = ["created >= ?", "result IS NOT NULL"]
         values = [time() - 7 * 24 * 3600]
-        for field, value in (("trace_id", trace_id), ("analysis_status", status), ("analysis_mode", mode)):
+        for field, value in (("trace_id", trace_id), ("analysis_status", status), ("analysis_mode", mode),
+                             ("provider_type", provider)):
             if value is not None:
                 clauses.append("json_extract(result, ?) = ?")
                 values.extend(["$." + field, value])

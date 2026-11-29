@@ -1,0 +1,92 @@
+{
+  "title": "Single-Prototype",
+  "chapter": 2,
+  "nodes": [
+    {
+      "id": "support",
+      "text": "Support embeddings đã L2 normalize",
+      "x": 50.0,
+      "y": 125,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "normal",
+      "text": "Normal support → mean → L2 normalize",
+      "x": 50.0,
+      "y": 279,
+      "width": 437.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "anomaly",
+      "text": "Anomaly support → mean → L2 normalize",
+      "x": 513.0,
+      "y": 279,
+      "width": 437.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "q",
+      "text": "Query embedding z đã chuẩn hóa",
+      "x": 50.0,
+      "y": 433,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "s",
+      "text": "s = cosine(z, cA) − cosine(z, cN)",
+      "x": 50.0,
+      "y": 587,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    },
+    {
+      "id": "decision",
+      "text": "s > 0 → Anomaly; còn lại Normal",
+      "x": 50.0,
+      "y": 741,
+      "width": 900.0,
+      "height": 100,
+      "color": 0
+    }
+  ],
+  "edges": [
+    [
+      "support",
+      "normal"
+    ],
+    [
+      "support",
+      "anomaly"
+    ],
+    [
+      "normal",
+      "q"
+    ],
+    [
+      "anomaly",
+      "q"
+    ],
+    [
+      "q",
+      "s"
+    ],
+    [
+      "s",
+      "decision"
+    ]
+  ],
+  "note": "",
+  "sources": [
+    "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py:41-45 (unit_mean)",
+    "tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py:48-54 (score)",
+    "tuanmartin-MeCoLog-8c446ac/meta_test.py:395-403 (prototype_scores)"
+  ]
+}

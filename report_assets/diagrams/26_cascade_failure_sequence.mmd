@@ -1,0 +1,15 @@
+sequenceDiagram
+  participant c as Client
+  participant o as Order
+  participant u as User
+  participant p as Product
+  participant r as Rules / RCA
+  c->>o: POST /orders
+  o->>u: GET User → 200
+  o->>p: GET Product → 503
+  o->>o: dependency_attempt_failed; retry
+  o->>p: GET Product → 503
+  o->>o: dependency_exhausted
+  o->>c: 502 + x-trace-id
+  o->>r: Trace logs: R01 / R05 / R06 / R07
+  r->>r: Context + Gemini: Product suspected

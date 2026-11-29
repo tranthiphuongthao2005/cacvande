@@ -1,0 +1,18 @@
+flowchart TB
+  x["x: B × L × 768"]
+  p["p_key, p_type, p_val, p_num"]
+  qkv["Q = Wq x; K₀ = Wk x; V = Wv x"]
+  pe["ParamEncoder<br/>Embedding + CharCNN + numeric Linear"]
+  gki["GKI: K = K₀ + sigmoid(Wg p) ⊙ LN(Wp p)"]
+  rope["RoPE áp dụng lên Q và K theo từng head"]
+  attention["Softmax(QKᵀ / √d) V → residual + LayerNorm"]
+  ffn["FFN: Linear → GELU → Linear; residual + LayerNorm"]
+  cls["Embedding CLS → L2 normalize cho prototype"]
+  x --> qkv
+  p --> pe
+  qkv --> gki
+  pe --> gki
+  gki --> rope
+  rope --> attention
+  attention --> ffn
+  ffn --> cls

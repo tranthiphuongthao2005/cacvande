@@ -1,0 +1,46 @@
+{
+  "asset_status": "PASS",
+  "source_files_checked": 1551,
+  "source_files_changed": [],
+  "diagrams": 33,
+  "charts": 25,
+  "tables": 29,
+  "technical_documents": 18,
+  "chapters": 9,
+  "saved_screenshots": 13,
+  "manual_screenshot_items": 13,
+  "images_checked": 58,
+  "pdf_pages_rasterized": 58,
+  "latex_labels": 118,
+  "duplicate_labels": {},
+  "unresolved_refs": [],
+  "latex_compilation": "NOT_RUN_NO_COMPILER",
+  "source_integrity_status": "PASS_UNCHANGED_SINCE_START",
+  "historical_integrity_status": "FAIL_RETAINED_SCOPED",
+  "historical_checks": 2459,
+  "historical_status_counts": {
+    "PASS": 2443,
+    "MISMATCH": 16
+  },
+  "historical_mismatch_unique_files": 5,
+  "saved_prediction_rows": 8000,
+  "saved_metric_mismatches": [],
+  "secret_pattern_hits": [],
+  "errors": [],
+  "warnings": [
+    "XeLaTeX compilation not performed: compiler unavailable; paths/labels/braces structurally checked.",
+    "Historical integrity retains 16 mismatching references on 5 unique files. This is not an asset checksum failure.",
+    "References.bib contains verified local project documents only; scholarly bibliography metadata remains incomplete.",
+    "Complete ERD Mermaid source is auxiliary; A4 rendered panels summarize grouped stores. Full SQL/T14 are authoritative for every constraint.",
+    "Manual visual review is recorded separately in VISUAL_QA.md; programmatic render success alone is not visual approval."
+  ],
+  "not_executed": [
+    "model loading",
+    "model forward",
+    "HDFS final evaluation",
+    "training",
+    "Docker",
+    "external APIs",
+    "system tests"
+  ]
+}

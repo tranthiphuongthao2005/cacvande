@@ -8,7 +8,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from app.context_integration_models import ContextPackage, digest, verified_package
-from app.workflow_models import AnalysisResult, build_request, validate_result
+from app.workflow_models import build_request, parse_result, validate_result
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS workflow_jobs (
@@ -97,8 +97,7 @@ class Store:
     def ready_row(db, package_id):
         return db.execute("SELECT * FROM analysis_readiness_queue WHERE package_id=?", (package_id,)).fetchone()
 
-    @staticmethod
-    def current_request(db, ready):
+    def current_request(self, db, ready):
         package = verified_package(ready["document"])
         if (package.context_package_id, package.trace_id, package.trace_version) != (
             ready["package_id"], ready["trace_id"], ready["trace_version"]
@@ -111,7 +110,7 @@ class Store:
         ):
             raise ValueError("INVALID_CONTEXT_PACKAGE_BINDING")
         namespace = db.execute("SELECT namespace FROM context_settings WHERE id=1").fetchone()[0]
-        return package, build_request(package, namespace)
+        return package, build_request(package, namespace, self.settings.analysis_provider)
 
     def claims(self, now):
         with self.connect(write=True) as db:
@@ -200,7 +199,7 @@ class Store:
             result = db.execute("SELECT document,response_sha256 FROM workflow_results WHERE job_id=?",
                                 (row["job_id"],)).fetchone()
             if result is not None:
-                value = AnalysisResult.model_validate_json(result["document"])
+                value = parse_result(result["document"])
                 validate_result(request, value)
                 if digest(value.model_dump(mode="json")) != result["response_sha256"]:
                     raise ValueError("ANALYSIS_RESULT_HASH_MISMATCH")

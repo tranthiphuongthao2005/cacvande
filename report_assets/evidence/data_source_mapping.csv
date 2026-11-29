@@ -1,0 +1,294 @@
+﻿Asset,Output,Nguồn,Phương pháp,Xác minh
+D01,diagrams/01_mecolog_architecture,tuanmartin-MeCoLog-8c446ac/model.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D01,diagrams/01_mecolog_architecture,tuanmartin-MeCoLog-8c446ac/meta_train.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D01,diagrams/01_mecolog_architecture,tuanmartin-MeCoLog-8c446ac/meta_test.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D01,diagrams/01_mecolog_architecture,tuanmartin-MeCoLog-8c446ac/losses.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D02,diagrams/02_log_preprocessing,tuanmartin-MeCoLog-8c446ac/preprocess/datasets.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D02,diagrams/02_log_preprocessing,tuanmartin-MeCoLog-8c446ac/preprocess/parsing.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D02,diagrams/02_log_preprocessing,tuanmartin-MeCoLog-8c446ac/preprocess/npz_io.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D03,diagrams/03_encoder,tuanmartin-MeCoLog-8c446ac/model.py:84-117 (ParamEncoder),Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D03,diagrams/03_encoder,tuanmartin-MeCoLog-8c446ac/model.py:120-204 (ParamAwareEncoderLayer),Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D03,diagrams/03_encoder,tuanmartin-MeCoLog-8c446ac/model.py:229-249 (encode),Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D04,diagrams/04_meta_training,tuanmartin-MeCoLog-8c446ac/meta_train.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D04,diagrams/04_meta_training,tuanmartin-MeCoLog-8c446ac/dataloader.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D04,diagrams/04_meta_training,tuanmartin-MeCoLog-8c446ac/losses.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D04,diagrams/04_meta_training,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/baseline100.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D05,diagrams/05_meta_testing,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D05,diagrams/05_meta_testing,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit_seed123/frozen_protocol.json,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D05,diagrams/05_meta_testing,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_runs.csv,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D06,diagrams/06_single_prototype,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py:41-45 (unit_mean),Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D06,diagrams/06_single_prototype,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py:48-54 (score),Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D06,diagrams/06_single_prototype,tuanmartin-MeCoLog-8c446ac/meta_test.py:395-403 (prototype_scores),Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D07,diagrams/07_length_aware_multi_prototype,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py:35-38 (anomaly_partition),Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D07,diagrams/07_length_aware_multi_prototype,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py:48-54 (score),Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D07,diagrams/07_length_aware_multi_prototype,thesis-log-anomaly/app/prototypes.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D08,diagrams/08_prototype_comparison,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit_seed123/frozen_protocol.json,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D08,diagrams/08_prototype_comparison,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_summary.json,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D09,diagrams/09_lamp_flowchart,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D09,diagrams/09_lamp_flowchart,thesis-log-anomaly/app/prototypes.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D10,diagrams/10_before_after_extension,thesis-log-anomaly/docs/MECOLOG_HANDOFF.md,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D10,diagrams/10_before_after_extension,thesis-log-anomaly/app/hybrid_detection.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D10,diagrams/10_before_after_extension,thesis-log-anomaly/docs/AUTOMATIC_PIPELINE_EVALUATION.md,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D11,diagrams/11_system_architecture,thesis-log-anomaly/compose.yaml,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D11,diagrams/11_system_architecture,thesis-log-anomaly/compose.pipeline-gemini.yaml,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D11,diagrams/11_system_architecture,thesis-log-anomaly/app/hybrid_detection.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D11,diagrams/11_system_architecture,thesis-log-anomaly/app/gemini_package_api.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D12,diagrams/12_microservices_architecture,thesis-log-anomaly/app/api.py:86-264 (create_app),Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D12,diagrams/12_microservices_architecture,thesis-log-anomaly/app/storage.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D12,diagrams/12_microservices_architecture,thesis-log-anomaly/compose.yaml,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D13,diagrams/13_database_overview,thesis-log-anomaly/app/storage.py,Python vector/raster từ sơ đồ source,VERIFIED_FROM_SAVED_ARTIFACTS
+D13,diagrams/13_database_overview,thesis-log-anomaly/app/monitoring_store.py,Python vector/raster từ sơ đồ source,VERIFIED_FROM_SAVED_ARTIFACTS
+D13,diagrams/13_database_overview,thesis-log-anomaly/app/incident_store.py,Python vector/raster từ sơ đồ source,VERIFIED_FROM_SAVED_ARTIFACTS
+D14,diagrams/14_log_collection,thesis-log-anomaly/app/telemetry.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D14,diagrams/14_log_collection,thesis-log-anomaly/logging/filebeat.yml,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D14,diagrams/14_log_collection,thesis-log-anomaly/logging/bootstrap.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D15,diagrams/15_distributed_tracing,thesis-log-anomaly/app/api.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D15,diagrams/15_distributed_tracing,thesis-log-anomaly/app/telemetry.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D16,diagrams/16_rule_based_detection,thesis-log-anomaly/app/rule_detection.py:79-104 (normalize),Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D16,diagrams/16_rule_based_detection,thesis-log-anomaly/app/rule_detection.py:107-123 (event_rules),Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D16,diagrams/16_rule_based_detection,thesis-log-anomaly/app/rule_detection.py:126-153 (cascade_evidence),Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D16,diagrams/16_rule_based_detection,thesis-log-anomaly/app/rule_detection.py:156-203 (detect),Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D17,diagrams/17_hybrid_detection_router,thesis-log-anomaly/app/hybrid_detection.py:128-149 (route),Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D17,diagrams/17_hybrid_detection_router,thesis-log-anomaly/app/hybrid_detection.py:30-39 (blocker),Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D17,diagrams/17_hybrid_detection_router,thesis-log-anomaly/app/hybrid_detection.py:151-179 (score),Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D18,diagrams/18_automatic_log_monitoring,thesis-log-anomaly/app/monitoring_worker.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D18,diagrams/18_automatic_log_monitoring,thesis-log-anomaly/app/monitoring_store.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D18,diagrams/18_automatic_log_monitoring,thesis-log-anomaly/app/monitoring_client.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D19,diagrams/19_context_retrieval,thesis-log-anomaly/app/context_store.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D19,diagrams/19_context_retrieval,thesis-log-anomaly/app/incident_context.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D19,diagrams/19_context_retrieval,thesis-log-anomaly/app/context_integration_models.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D20,diagrams/20_single_cross_context,thesis-log-anomaly/app/context_store.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D20,diagrams/20_single_cross_context,thesis-log-anomaly/app/incident_context.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D20,diagrams/20_single_cross_context,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_20_timeout_retry/evaluation_manifest.json,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D21,diagrams/21_llm_analysis,thesis-log-anomaly/app/llm_analysis.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D21,diagrams/21_llm_analysis,thesis-log-anomaly/app/llm_provider.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D21,diagrams/21_llm_analysis,thesis-log-anomaly/app/gemini_package_api.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D22,diagrams/22_evidence_validation,thesis-log-anomaly/app/llm_analysis.py:121-157 (prepare),Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D22,diagrams/22_evidence_validation,thesis-log-anomaly/app/llm_analysis.py:166-216 (validate_model),Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D22,diagrams/22_evidence_validation,thesis-log-anomaly/app/workflow_gemini.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D23,diagrams/23_n8n_workflow,thesis-log-anomaly/workflows/detection-gemini-incident.json,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D23,diagrams/23_n8n_workflow,thesis-log-anomaly/app/workflow_dispatcher.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D23,diagrams/23_n8n_workflow,thesis-log-anomaly/app/mock_analysis_api.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D23,diagrams/23_n8n_workflow,thesis-log-anomaly/app/gemini_package_api.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D24,diagrams/24_incident_management,thesis-log-anomaly/app/incident_handoff.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D24,diagrams/24_incident_management,thesis-log-anomaly/app/incident_store.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D24,diagrams/24_incident_management,thesis-log-anomaly/app/incident_models.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D24,diagrams/24_incident_management,thesis-log-anomaly/app/incident_dashboard_projection.py,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D25,diagrams/25_system_sequence,thesis-log-anomaly/docs/AUTOMATIC_PIPELINE_EVALUATION.md,Python vector/raster từ sơ đồ source,VERIFIED_FROM_SAVED_ARTIFACTS
+D25,diagrams/25_system_sequence,thesis-log-anomaly/app/incident_handoff.py,Python vector/raster từ sơ đồ source,VERIFIED_FROM_SAVED_ARTIFACTS
+D26,diagrams/26_cascade_failure_sequence,thesis-log-anomaly/app/api.py,Python vector/raster từ sơ đồ source,VERIFIED_FROM_SAVED_ARTIFACTS
+D26,diagrams/26_cascade_failure_sequence,thesis-log-anomaly/app/rule_detection.py,Python vector/raster từ sơ đồ source,VERIFIED_FROM_SAVED_ARTIFACTS
+D26,diagrams/26_cascade_failure_sequence,thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json,Python vector/raster từ sơ đồ source,VERIFIED_FROM_SAVED_ARTIFACTS
+D27,diagrams/27_benchmark_architecture,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit_seed123/frozen_protocol.json,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D27,diagrams/27_benchmark_architecture,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/summary.json,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D27,diagrams/27_benchmark_architecture,thesis-log-anomaly/experiments/pipeline_evaluation_001/plan.json,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D28,diagrams/28_benchmark_building,thesis-log-anomaly/docs/BENCHMARK_7A8R_DATASET_FREEZE.md,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D28,diagrams/28_benchmark_building,thesis-log-anomaly/docs/BENCHMARK_7A8R_REFERENCE_LABELS.md,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D28,diagrams/28_benchmark_building,thesis-log-anomaly/experiments/benchmark_7a8/benchmark_lock_readiness.json,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D29,diagrams/29_llm_paired_evaluation,thesis-log-anomaly/docs/BENCHMARK_7A8R_SCORING_PROTOCOL.md,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D29,diagrams/29_llm_paired_evaluation,thesis-log-anomaly/docs/BENCHMARK_7A8R_V4_DEVELOPMENT_RESULTS.md,Python vector/raster từ sơ đồ source,SOURCE_VERIFIED; LIVE_SCOPE_DEPENDS_ON_MODULE
+D30,diagrams/30_monitoring_context_erd,thesis-log-anomaly/app/monitoring_store.py,Python vector/raster từ sơ đồ source,VERIFIED_FROM_SAVED_ARTIFACTS
+D30,diagrams/30_monitoring_context_erd,thesis-log-anomaly/app/context_integration_store.py,Python vector/raster từ sơ đồ source,VERIFIED_FROM_SAVED_ARTIFACTS
+D31,diagrams/31_workflow_erd,thesis-log-anomaly/app/workflow_store.py,Python vector/raster từ sơ đồ source,VERIFIED_FROM_SAVED_ARTIFACTS
+D31,diagrams/31_workflow_erd,thesis-log-anomaly/app/gemini_package_api.py,Python vector/raster từ sơ đồ source,VERIFIED_FROM_SAVED_ARTIFACTS
+D32,diagrams/32_incident_erd,thesis-log-anomaly/app/incident_store.py,Python vector/raster từ sơ đồ source,VERIFIED_FROM_SAVED_ARTIFACTS
+D33,diagrams/33_auxiliary_stores_erd,thesis-log-anomaly/app/producer_accounting.py,Python vector/raster từ sơ đồ source,VERIFIED_FROM_SAVED_ARTIFACTS
+D33,diagrams/33_auxiliary_stores_erd,thesis-log-anomaly/app/scenario_incident_store.py,Python vector/raster từ sơ đồ source,VERIFIED_FROM_SAVED_ARTIFACTS
+D33,diagrams/33_auxiliary_stores_erd,thesis-log-anomaly/app/monitoring_store.py,Python vector/raster từ sơ đồ source,VERIFIED_FROM_SAVED_ARTIFACTS
+D33,diagrams/33_auxiliary_stores_erd,thesis-log-anomaly/app/context_integration_store.py,Python vector/raster từ sơ đồ source,VERIFIED_FROM_SAVED_ARTIFACTS
+D33,diagrams/33_auxiliary_stores_erd,thesis-log-anomaly/app/incident_handoff.py,Python vector/raster từ sơ đồ source,VERIFIED_FROM_SAVED_ARTIFACTS
+C01,charts/01_normal_anomaly_distribution,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/preprocessed_data/manifest.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C02,charts/02_session_length_distribution,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C03,charts/03_precision_recall_f1,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C03,charts/03_precision_recall_f1,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_runs.csv,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C04,charts/04_macro_f1,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C04,charts/04_macro_f1,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_runs.csv,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C05,charts/05_roc_auc_ap,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C05,charts/05_roc_auc_ap,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_runs.csv,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C06,charts/06_false_positive_rate,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C06,charts/06_false_positive_rate,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_runs.csv,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C07,charts/07_confusion_single,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C08,charts/08_confusion_length_two,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C09,charts/09_recall_by_length,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C10,charts/10_fpr_by_length,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C11,charts/11_f1_by_seed,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_runs.csv,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C12,charts/12_auc_by_seed,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_runs.csv,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C13,charts/13_stability_boxplot,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_runs.csv,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C14,charts/14_support_samples,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/prototype_experiments_seed123/experiment_runs.csv,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C15,charts/15_domain_shift_split,thesis-log-anomaly/experiments/micro_compatibility_seed123.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C16,charts/16_oov_padding_fallback,thesis-log-anomaly/experiments/micro_compatibility_seed123.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C17,charts/17_logs_by_microservice,thesis-log-anomaly/experiments/elk_verification.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C18,charts/18_context_coverage,thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/33a18e3bcbb3770cccb2fd265c3d558f/cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C18,charts/18_context_coverage,thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/33a18e3bcbb3770cccb2fd265c3d558f/single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C18,charts/18_context_coverage,thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/f06659d95c6507b75eb0a87ddbff392d/cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C18,charts/18_context_coverage,thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/f06659d95c6507b75eb0a87ddbff392d/single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C18,charts/18_context_coverage,thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/2c6cdbfd96c961845e8de9d9992e7b6c/cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C18,charts/18_context_coverage,thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/2c6cdbfd96c961845e8de9d9992e7b6c/single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C18,charts/18_context_coverage,thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/9253cc9ec0eac69e42208bc340942c69/cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C18,charts/18_context_coverage,thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/9253cc9ec0eac69e42208bc340942c69/single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C18,charts/18_context_coverage,thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/ddc0fc6e6329639fcf1ff872cc963fb8/cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C18,charts/18_context_coverage,thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/ddc0fc6e6329639fcf1ff872cc963fb8/single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C18,charts/18_context_coverage,thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/1371a475e726accb6eb78e66c8d60be4/cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C18,charts/18_context_coverage,thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/1371a475e726accb6eb78e66c8d60be4/single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C18,charts/18_context_coverage,thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/4edfedcd68661d340a39fa095801d80c/cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C18,charts/18_context_coverage,thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/4edfedcd68661d340a39fa095801d80c/single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C18,charts/18_context_coverage,thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/bc13a751d11b8b4b3115753be0620a62/cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C18,charts/18_context_coverage,thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/bc13a751d11b8b4b3115753be0620a62/single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C18,charts/18_context_coverage,thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/6317b3cfd046f6a225b6bb599b74a608/cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C18,charts/18_context_coverage,thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/6317b3cfd046f6a225b6bb599b74a608/single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C18,charts/18_context_coverage,thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/fcb8317f0f3ab06ce7a33b010f8b77b8/cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C18,charts/18_context_coverage,thesis-log-anomaly/experiments/benchmark_7a7/inference_snapshots/fcb8317f0f3ab06ce7a33b010f8b77b8/single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C19,charts/19_llm_analysis_status,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/01-case-01-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,LIVE_OUTPUT_SAVED; DEVELOPMENT_NOT_BLIND; NOT_INDEPENDENTLY_SCORED
+C19,charts/19_llm_analysis_status,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/02-case-01-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,LIVE_OUTPUT_SAVED; DEVELOPMENT_NOT_BLIND; NOT_INDEPENDENTLY_SCORED
+C19,charts/19_llm_analysis_status,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/03-case-07-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,LIVE_OUTPUT_SAVED; DEVELOPMENT_NOT_BLIND; NOT_INDEPENDENTLY_SCORED
+C19,charts/19_llm_analysis_status,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/04-case-07-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,LIVE_OUTPUT_SAVED; DEVELOPMENT_NOT_BLIND; NOT_INDEPENDENTLY_SCORED
+C19,charts/19_llm_analysis_status,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/05-case-10-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,LIVE_OUTPUT_SAVED; DEVELOPMENT_NOT_BLIND; NOT_INDEPENDENTLY_SCORED
+C19,charts/19_llm_analysis_status,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/06-case-10-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,LIVE_OUTPUT_SAVED; DEVELOPMENT_NOT_BLIND; NOT_INDEPENDENTLY_SCORED
+C19,charts/19_llm_analysis_status,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/07-case-08-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,LIVE_OUTPUT_SAVED; DEVELOPMENT_NOT_BLIND; NOT_INDEPENDENTLY_SCORED
+C19,charts/19_llm_analysis_status,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/08-case-08-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,LIVE_OUTPUT_SAVED; DEVELOPMENT_NOT_BLIND; NOT_INDEPENDENTLY_SCORED
+C19,charts/19_llm_analysis_status,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/09-case-04-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,LIVE_OUTPUT_SAVED; DEVELOPMENT_NOT_BLIND; NOT_INDEPENDENTLY_SCORED
+C19,charts/19_llm_analysis_status,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/10-case-04-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,LIVE_OUTPUT_SAVED; DEVELOPMENT_NOT_BLIND; NOT_INDEPENDENTLY_SCORED
+C19,charts/19_llm_analysis_status,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/11-case-03-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,LIVE_OUTPUT_SAVED; DEVELOPMENT_NOT_BLIND; NOT_INDEPENDENTLY_SCORED
+C19,charts/19_llm_analysis_status,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/12-case-03-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,LIVE_OUTPUT_SAVED; DEVELOPMENT_NOT_BLIND; NOT_INDEPENDENTLY_SCORED
+C19,charts/19_llm_analysis_status,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/13-case-09-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,LIVE_OUTPUT_SAVED; DEVELOPMENT_NOT_BLIND; NOT_INDEPENDENTLY_SCORED
+C19,charts/19_llm_analysis_status,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/14-case-09-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,LIVE_OUTPUT_SAVED; DEVELOPMENT_NOT_BLIND; NOT_INDEPENDENTLY_SCORED
+C19,charts/19_llm_analysis_status,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/15-case-06-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,LIVE_OUTPUT_SAVED; DEVELOPMENT_NOT_BLIND; NOT_INDEPENDENTLY_SCORED
+C19,charts/19_llm_analysis_status,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/16-case-06-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,LIVE_OUTPUT_SAVED; DEVELOPMENT_NOT_BLIND; NOT_INDEPENDENTLY_SCORED
+C19,charts/19_llm_analysis_status,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/17-case-05-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,LIVE_OUTPUT_SAVED; DEVELOPMENT_NOT_BLIND; NOT_INDEPENDENTLY_SCORED
+C19,charts/19_llm_analysis_status,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/18-case-05-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,LIVE_OUTPUT_SAVED; DEVELOPMENT_NOT_BLIND; NOT_INDEPENDENTLY_SCORED
+C19,charts/19_llm_analysis_status,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/19-case-02-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,LIVE_OUTPUT_SAVED; DEVELOPMENT_NOT_BLIND; NOT_INDEPENDENTLY_SCORED
+C19,charts/19_llm_analysis_status,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/20-case-02-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,LIVE_OUTPUT_SAVED; DEVELOPMENT_NOT_BLIND; NOT_INDEPENDENTLY_SCORED
+C20,charts/20_documented_tests,thesis-log-anomaly/docs/STAGE_9_6_INCIDENT_MANAGEMENT.md,CSV/JSON đã lưu → thống kê theo script; không inference,DOCUMENTED_HISTORICAL_RESULTS; NOT_RERUN
+C20,charts/20_documented_tests,thesis-log-anomaly/docs/STAGE_9_7_READINESS.md,CSV/JSON đã lưu → thống kê theo script; không inference,DOCUMENTED_HISTORICAL_RESULTS; NOT_RERUN
+C20,charts/20_documented_tests,thesis-log-anomaly/docs/AUTOMATIC_PIPELINE_EVALUATION.md,CSV/JSON đã lưu → thống kê theo script; không inference,DOCUMENTED_HISTORICAL_RESULTS; NOT_RERUN
+C21,charts/21_llm_latency,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/01-case-01-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C21,charts/21_llm_latency,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/02-case-01-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C21,charts/21_llm_latency,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/03-case-07-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C21,charts/21_llm_latency,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/04-case-07-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C21,charts/21_llm_latency,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/05-case-10-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C21,charts/21_llm_latency,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/06-case-10-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C21,charts/21_llm_latency,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/07-case-08-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C21,charts/21_llm_latency,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/08-case-08-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C21,charts/21_llm_latency,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/09-case-04-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C21,charts/21_llm_latency,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/10-case-04-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C21,charts/21_llm_latency,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/11-case-03-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C21,charts/21_llm_latency,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/12-case-03-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C21,charts/21_llm_latency,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/13-case-09-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C21,charts/21_llm_latency,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/14-case-09-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C21,charts/21_llm_latency,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/15-case-06-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C21,charts/21_llm_latency,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/16-case-06-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C21,charts/21_llm_latency,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/17-case-05-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C21,charts/21_llm_latency,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/18-case-05-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C21,charts/21_llm_latency,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/19-case-02-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C21,charts/21_llm_latency,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/20-case-02-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C22,charts/22_llm_tokens,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/01-case-01-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C22,charts/22_llm_tokens,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/02-case-01-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C22,charts/22_llm_tokens,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/03-case-07-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C22,charts/22_llm_tokens,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/04-case-07-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C22,charts/22_llm_tokens,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/05-case-10-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C22,charts/22_llm_tokens,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/06-case-10-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C22,charts/22_llm_tokens,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/07-case-08-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C22,charts/22_llm_tokens,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/08-case-08-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C22,charts/22_llm_tokens,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/09-case-04-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C22,charts/22_llm_tokens,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/10-case-04-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C22,charts/22_llm_tokens,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/11-case-03-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C22,charts/22_llm_tokens,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/12-case-03-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C22,charts/22_llm_tokens,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/13-case-09-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C22,charts/22_llm_tokens,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/14-case-09-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C22,charts/22_llm_tokens,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/15-case-06-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C22,charts/22_llm_tokens,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/16-case-06-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C22,charts/22_llm_tokens,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/17-case-05-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C22,charts/22_llm_tokens,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/18-case-05-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C22,charts/22_llm_tokens,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/19-case-02-cross_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C22,charts/22_llm_tokens,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/20-case-02-single_service.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C23,charts/23_system_e2e_outcomes,thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C23,charts/23_system_e2e_outcomes,thesis-log-anomaly/experiments/pipeline_evaluation_001/results.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C24,charts/24_pipeline_latency,thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+C25,charts/25_sampled_resource_usage,thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json,CSV/JSON đã lưu → thống kê theo script; không inference,VERIFIED_SAVED_DATA
+T01,tables/01_technologies_versions,tuanmartin-MeCoLog-8c446ac/requirements.txt,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T01,tables/01_technologies_versions,thesis-log-anomaly/requirements.txt,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T01,tables/01_technologies_versions,thesis-log-anomaly/docs/STAGE_9_7_READINESS.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T02,tables/02_experiment_environment,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/baseline100_seed123/training_audit.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T02,tables/02_experiment_environment,thesis-log-anomaly/docs/STAGE_9_7_READINESS.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T03,tables/03_mecolog_files,tuanmartin-MeCoLog-8c446ac/README.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T03,tables/03_mecolog_files,thesis-log-anomaly/docs/MECOLOG_HANDOFF.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T04,tables/04_dataset_statistics,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/preprocessed_data/manifest.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T04,tables/04_dataset_statistics,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/hdfs_protocol_seed123.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T04,tables/04_dataset_statistics,thesis-log-anomaly/experiments/micro_compatibility_seed123.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T05,tables/05_preprocessing_config,tuanmartin-MeCoLog-8c446ac/preprocess/__main__.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T05,tables/05_preprocessing_config,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/preprocessed_data/manifest.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T06,tables/06_training_hyperparameters,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/baseline100_seed123/training_audit.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T06,tables/06_training_hyperparameters,tuanmartin-MeCoLog-8c446ac/meta_train.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T07,tables/07_single_vs_lamp,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T07,tables/07_single_vs_lamp,thesis-log-anomaly/app/prototypes.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T08,tables/08_experiment_results,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T08,tables/08_experiment_results,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_summary.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T09,tables/09_confusion_matrices,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T10,tables/10_length_results,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_predictions.csv,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T11,tables/11_seed_results,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_runs.csv,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T12,tables/12_microservices,thesis-log-anomaly/compose.yaml,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T12,tables/12_microservices,thesis-log-anomaly/compose.pipeline-gemini.yaml,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T13,tables/13_api_endpoints,thesis-log-anomaly/app/api.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T13,tables/13_api_endpoints,thesis-log-anomaly/app/detection_api.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T13,tables/13_api_endpoints,thesis-log-anomaly/app/incident_api.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T13,tables/13_api_endpoints,thesis-log-anomaly/workflows/detection-gemini-incident.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T14,tables/14_database_schema,thesis-log-anomaly/app/storage.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T14,tables/14_database_schema,thesis-log-anomaly/app/monitoring_store.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T14,tables/14_database_schema,thesis-log-anomaly/app/context_integration_store.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T14,tables/14_database_schema,thesis-log-anomaly/app/workflow_store.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T14,tables/14_database_schema,thesis-log-anomaly/app/incident_store.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T15,tables/15_detection_rules,thesis-log-anomaly/app/rule_detection.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T16,tables/16_hybrid_modes,thesis-log-anomaly/app/hybrid_detection.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T17,tables/17_incident_states,thesis-log-anomaly/app/incident_models.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T17,tables/17_incident_states,thesis-log-anomaly/app/incident_api.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T18,tables/18_llm_configuration,thesis-log-anomaly/app/llm_provider.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T18,tables/18_llm_configuration,thesis-log-anomaly/app/gemini_package_api.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T18,tables/18_llm_configuration,thesis-log-anomaly/docs/BENCHMARK_7A8R_V4_DEVELOPMENT_RESULTS.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T19,tables/19_prompt_output_schema,thesis-log-anomaly/app/llm_analysis.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T20,tables/20_benchmark_scenarios,thesis-log-anomaly/experiments/ground_truth.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T20,tables/20_benchmark_scenarios,thesis-log-anomaly/experiments/run_scenario.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T21,tables/21_benchmark_dataset_structure,tuanmartin-MeCoLog-8c446ac/preprocess/npz_io.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T21,tables/21_benchmark_dataset_structure,thesis-log-anomaly/app/incident_context.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T21,tables/21_benchmark_dataset_structure,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/*.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T21,tables/21_benchmark_dataset_structure,thesis-log-anomaly/experiments/pipeline_evaluation_001/results.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T22,tables/22_ground_truth_labeling,tuanmartin-MeCoLog-8c446ac/preprocess/datasets.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T22,tables/22_ground_truth_labeling,thesis-log-anomaly/docs/GROUND_TRUTH_PROTOCOL.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T22,tables/22_ground_truth_labeling,thesis-log-anomaly/docs/BENCHMARK_7A8R_REFERENCE_LABELS.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T23,tables/23_benchmark_metrics,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/support_stability.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T23,tables/23_benchmark_metrics,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_20_timeout_retry/scoring_protocol.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T23,tables/23_benchmark_metrics,thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T24,tables/24_llm_evaluation_results,thesis-log-anomaly/experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/results/*.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T24,tables/24_llm_evaluation_results,thesis-log-anomaly/docs/BENCHMARK_7A8R_V4_DEVELOPMENT_RESULTS.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T25,tables/25_module_test_results,thesis-log-anomaly/docs/VERIFICATION.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T25,tables/25_module_test_results,thesis-log-anomaly/docs/LLM_VERIFICATION.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T25,tables/25_module_test_results,thesis-log-anomaly/docs/SCORING_READINESS.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T25,tables/25_module_test_results,thesis-log-anomaly/docs/STAGE_9_2_HYBRID_DETECTION_ROUTER.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T25,tables/25_module_test_results,thesis-log-anomaly/docs/STAGE_9_6_INCIDENT_MANAGEMENT.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T25,tables/25_module_test_results,thesis-log-anomaly/docs/STAGE_9_7_READINESS.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T25,tables/25_module_test_results,thesis-log-anomaly/docs/AUTOMATIC_PIPELINE_EVALUATION.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T25,tables/25_module_test_results,thesis-log-anomaly/experiments/benchmark_7a8/benchmark_lock_readiness.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T26,tables/26_end_to_end_results,thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T26,tables/26_end_to_end_results,thesis-log-anomaly/experiments/pipeline_evaluation_001/results.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T27,tables/27_implementation_status,thesis-log-anomaly/docs/PROJECT_PROGRESS.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T27,tables/27_implementation_status,thesis-log-anomaly/app/hybrid_detection.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T27,tables/27_implementation_status,thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T28,tables/28_contributions,thesis-log-anomaly/docs/MECOLOG_HANDOFF.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T28,tables/28_contributions,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/thesis_results/METHODOLOGY.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T29,tables/29_system_limitations,thesis-log-anomaly/app/hybrid_detection.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T29,tables/29_system_limitations,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/final_summary.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T29,tables/29_system_limitations,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/pre_final_audit_seed123/frozen_protocol.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T29,tables/29_system_limitations,tuanmartin-MeCoLog-8c446ac/model.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T29,tables/29_system_limitations,thesis-log-anomaly/experiments/micro_compatibility_seed123.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T29,tables/29_system_limitations,thesis-log-anomaly/experiments/benchmark_7a8/benchmark_lock_readiness.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T29,tables/29_system_limitations,thesis-log-anomaly/app/incident_context.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T29,tables/29_system_limitations,thesis-log-anomaly/app/llm_analysis.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T29,tables/29_system_limitations,thesis-log-anomaly/docs/BENCHMARK_7A8R_V4_DEVELOPMENT_RESULTS.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T29,tables/29_system_limitations,thesis-log-anomaly/experiments/pipeline_evaluation_001/summary.json,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T29,tables/29_system_limitations,thesis-log-anomaly/docs/AUTOMATIC_PIPELINE_EVALUATION.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T29,tables/29_system_limitations,thesis-log-anomaly/app/api.py,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T29,tables/29_system_limitations,thesis-log-anomaly/docs/INCIDENT_API_CONTRACT.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T29,tables/29_system_limitations,report_assets/evidence/historical_integrity_checks.csv,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T29,tables/29_system_limitations,thesis-log-anomaly/docs/STAGE_9_7_READINESS.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T29,tables/29_system_limitations,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/final_recovery_seed123/RECOVERY_REPORT.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T29,tables/29_system_limitations,thesis-log-anomaly/docs/LLM_VERIFICATION.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái
+T29,tables/29_system_limitations,tuanmartin-MeCoLog-8c446ac/README.md,Trích AST/SQL/config hoặc dữ liệu đã lưu; xem từng hàng source,SOURCE_VERIFIED; execution theo cột trạng thái

@@ -1,0 +1,303 @@
+{
+  "scope": "LOCAL_AUTOMATIC_PIPELINE_EVALUATION",
+  "plan_hash_matches": true,
+  "cases": [
+    {
+      "scenario": "normal",
+      "trace_id": "cdaf0e575cce104dd9b01309267510bb",
+      "http_status": 201,
+      "http_matches": true,
+      "detection_matches": true,
+      "rule_hybrid_same_evidence": true,
+      "matched_rules": [],
+      "executed_mode": "RULE_BASED",
+      "fallback_reason": "DOMAIN_NOT_VALIDATED",
+      "incident_count": 0,
+      "analysis_valid": false
+    },
+    {
+      "scenario": "processing",
+      "trace_id": "bada24b62c6e43c4e5daa113dd75523f",
+      "http_status": 500,
+      "http_matches": true,
+      "detection_matches": true,
+      "rule_hybrid_same_evidence": true,
+      "matched_rules": [
+        "R01",
+        "R04"
+      ],
+      "executed_mode": "RULE_BASED",
+      "fallback_reason": "DOMAIN_NOT_VALIDATED",
+      "incident_count": 1,
+      "analysis_valid": true,
+      "incident_id": "5469b2284e194449a7d2021106024376",
+      "workflow_execution_id": "25",
+      "workflow_state": "COMPLETED",
+      "analysis_status": "INSUFFICIENT_EVIDENCE",
+      "suspected_service": null,
+      "reference_service": "order",
+      "service_matches_reference": false,
+      "model_processing_ms": 2926.92,
+      "context_reconciliation": "MATCHED",
+      "dashboard_matches": true,
+      "incident_created_before_analysis": true,
+      "proposed_root_cause": null,
+      "validation_warnings": [
+        "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+        "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+      ],
+      "completion_to_detection_ms": 29242.612,
+      "completion_to_incident_ms": 29330.707,
+      "completion_to_report_ms": 33214.691,
+      "workflow_dispatch_to_result_ms": 3010.447
+    },
+    {
+      "scenario": "database",
+      "trace_id": "b09eb492a8b1d9214c03127a9520f470",
+      "http_status": 503,
+      "http_matches": true,
+      "detection_matches": true,
+      "rule_hybrid_same_evidence": true,
+      "matched_rules": [
+        "R01",
+        "R03"
+      ],
+      "executed_mode": "RULE_BASED",
+      "fallback_reason": "DOMAIN_NOT_VALIDATED",
+      "incident_count": 1,
+      "analysis_valid": true,
+      "incident_id": "c4e407188a4a4ef9b8436f924e27e9d4",
+      "workflow_execution_id": "26",
+      "workflow_state": "COMPLETED",
+      "analysis_status": "ANALYZED",
+      "suspected_service": "order",
+      "reference_service": "order",
+      "service_matches_reference": true,
+      "model_processing_ms": 4069.808,
+      "context_reconciliation": "MATCHED",
+      "dashboard_matches": true,
+      "incident_created_before_analysis": true,
+      "proposed_root_cause": {
+        "text": "The order service experienced a database connection failure leading to a 503 service unavailable response.",
+        "event_ids": [
+          "fafb3ebb91be47f2a7f4d51030b526d0",
+          "c61c3c992d564871a8cc2e8dbf43774f"
+        ]
+      },
+      "validation_warnings": [
+        "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+        "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+      ],
+      "completion_to_detection_ms": 31424.569,
+      "completion_to_incident_ms": 32311.047,
+      "completion_to_report_ms": 36650.555,
+      "workflow_dispatch_to_result_ms": 4194.773
+    },
+    {
+      "scenario": "timeout",
+      "trace_id": "2b61f889004b6c676d31fee094b21d56",
+      "http_status": 504,
+      "http_matches": true,
+      "detection_matches": true,
+      "rule_hybrid_same_evidence": true,
+      "matched_rules": [
+        "R01",
+        "R02",
+        "R06"
+      ],
+      "executed_mode": "RULE_BASED",
+      "fallback_reason": "DOMAIN_NOT_VALIDATED",
+      "incident_count": 1,
+      "analysis_valid": true,
+      "incident_id": "8c4b2be0f20a45789390919c76685804",
+      "workflow_execution_id": "27",
+      "workflow_state": "COMPLETED",
+      "analysis_status": "ANALYZED",
+      "suspected_service": "order",
+      "reference_service": "product",
+      "service_matches_reference": false,
+      "model_processing_ms": 4058.465,
+      "context_reconciliation": "MATCHED",
+      "dashboard_matches": true,
+      "incident_created_before_analysis": true,
+      "proposed_root_cause": {
+        "text": "The order service experienced a timeout when communicating with the product service.",
+        "event_ids": [
+          "1654fb132cf443adb896f44793c0492a",
+          "5d3047dccf1f4c208e09014a54515c58"
+        ]
+      },
+      "validation_warnings": [
+        "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+        "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+      ],
+      "completion_to_detection_ms": 23514.391,
+      "completion_to_incident_ms": 23789.01,
+      "completion_to_report_ms": 28874.887,
+      "workflow_dispatch_to_result_ms": 4238.289
+    },
+    {
+      "scenario": "cascade",
+      "trace_id": "d73b09860c8e8cbbc8ba259123492d84",
+      "http_status": 502,
+      "http_matches": true,
+      "detection_matches": true,
+      "rule_hybrid_same_evidence": true,
+      "matched_rules": [
+        "R01",
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "executed_mode": "RULE_BASED",
+      "fallback_reason": "DOMAIN_NOT_VALIDATED",
+      "incident_count": 1,
+      "analysis_valid": true,
+      "incident_id": "f5dbff5064e6452ba1de221465437c37",
+      "workflow_execution_id": "28",
+      "workflow_state": "COMPLETED",
+      "analysis_status": "ANALYZED",
+      "suspected_service": "product",
+      "reference_service": "product",
+      "service_matches_reference": true,
+      "model_processing_ms": 26366.615,
+      "context_reconciliation": "MATCHED",
+      "dashboard_matches": true,
+      "incident_created_before_analysis": true,
+      "proposed_root_cause": {
+        "text": "The product service returned a 503 error, causing a dependency failure for the order service.",
+        "event_ids": [
+          "61e06688018441ec880f6c324922bd96",
+          "a0a64546c90846a994aa80e144188c6e"
+        ]
+      },
+      "validation_warnings": [
+        "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+        "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+      ],
+      "completion_to_detection_ms": 18076.505,
+      "completion_to_incident_ms": 18806.635,
+      "completion_to_report_ms": 45492.492,
+      "workflow_dispatch_to_result_ms": 26454.049
+    }
+  ],
+  "resource_samples": {
+    "thesis-log-anomaly-incident-management-1": {
+      "max_sampled_mib": 39.97,
+      "max_sampled_cpu_percent": 0.54
+    },
+    "thesis-log-anomaly-gemini-analysis-1": {
+      "max_sampled_mib": 66.21,
+      "max_sampled_cpu_percent": 0.24
+    },
+    "thesis-log-anomaly-workflow-dispatcher-1": {
+      "max_sampled_mib": 30.52,
+      "max_sampled_cpu_percent": 0.99
+    },
+    "thesis-log-anomaly-context-integration-1": {
+      "max_sampled_mib": 30.3,
+      "max_sampled_cpu_percent": 1.87
+    },
+    "thesis-log-anomaly-monitoring-worker-1": {
+      "max_sampled_mib": 31.09,
+      "max_sampled_cpu_percent": 3.02
+    },
+    "thesis-log-anomaly-detection-service-1": {
+      "max_sampled_mib": 47.41,
+      "max_sampled_cpu_percent": 9.95
+    },
+    "thesis-log-anomaly-incident-adapter-1": {
+      "max_sampled_mib": 36.01,
+      "max_sampled_cpu_percent": 0.3
+    },
+    "thesis-log-anomaly-llm-service-1": {
+      "max_sampled_mib": 44.65,
+      "max_sampled_cpu_percent": 9.08
+    },
+    "thesis-log-anomaly-order-service-1": {
+      "max_sampled_mib": 46.95,
+      "max_sampled_cpu_percent": 0.25
+    },
+    "thesis-log-anomaly-product-service-1": {
+      "max_sampled_mib": 46.34,
+      "max_sampled_cpu_percent": 0.3
+    },
+    "thesis-log-anomaly-filebeat-1": {
+      "max_sampled_mib": 106.3,
+      "max_sampled_cpu_percent": 0.41
+    },
+    "thesis-log-anomaly-n8n-1": {
+      "max_sampled_mib": 520.3,
+      "max_sampled_cpu_percent": 12.05
+    },
+    "thesis-log-anomaly-context-service-1": {
+      "max_sampled_mib": 40.75,
+      "max_sampled_cpu_percent": 5.53
+    },
+    "thesis-log-anomaly-user-service-1": {
+      "max_sampled_mib": 46.69,
+      "max_sampled_cpu_percent": 0.34
+    },
+    "thesis-log-anomaly-elasticsearch-1": {
+      "max_sampled_mib": 1077.25,
+      "max_sampled_cpu_percent": 6.8
+    },
+    "thesis-log-anomaly-product-db-1": {
+      "max_sampled_mib": 42.93,
+      "max_sampled_cpu_percent": 5.1
+    },
+    "thesis-log-anomaly-user-db-1": {
+      "max_sampled_mib": 21.12,
+      "max_sampled_cpu_percent": 3.42
+    },
+    "thesis-log-anomaly-order-db-1": {
+      "max_sampled_mib": 20.24,
+      "max_sampled_cpu_percent": 3.37
+    }
+  },
+  "source_hashes_match": true,
+  "business_cases": 5,
+  "business_detection_matches": 5,
+  "fault_cases": 4,
+  "incidents": 4,
+  "valid_gemini_reports": 4,
+  "rca_analyzed": 3,
+  "rca_abstained": 1,
+  "suspected_service_matches_reference": 2,
+  "generation_attempts": 4,
+  "mechanisms": {
+    "unauthorized_webhook_status": 401,
+    "webhook_replay": {
+      "status": 200,
+      "same_result": true,
+      "generation_count_before": 4,
+      "generation_count_after": 4
+    },
+    "restart": {
+      "generation_count_before": 4,
+      "generation_count_after": 4,
+      "jobs": [
+        {
+          "trace_id": "bada24b62c6e43c4e5daa113dd75523f",
+          "trace_version": 4,
+          "state": "COMPLETED"
+        },
+        {
+          "trace_id": "b09eb492a8b1d9214c03127a9520f470",
+          "trace_version": 4,
+          "state": "COMPLETED"
+        },
+        {
+          "trace_id": "2b61f889004b6c676d31fee094b21d56",
+          "trace_version": 5,
+          "state": "COMPLETED"
+        },
+        {
+          "trace_id": "d73b09860c8e8cbbc8ba259123492d84",
+          "trace_version": 5,
+          "state": "COMPLETED"
+        }
+      ]
+    }
+  }
+}

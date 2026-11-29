@@ -1,0 +1,5 @@
+﻿dataset,split,Normal,Anomaly,source
+BGL,training,104,100,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/preprocessed_data/manifest.json
+BGL,testing,38,14,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/preprocessed_data/manifest.json
+HDFS,training,102,102,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/preprocessed_data/manifest.json
+HDFS,testing,26,26,tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/preprocessed_data/manifest.json

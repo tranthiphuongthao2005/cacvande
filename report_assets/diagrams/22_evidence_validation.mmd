@@ -1,0 +1,12 @@
+flowchart TB
+  pre["Preflight: trace, scope, ID, timestamp, completeness"]
+  allow["Project allowlist; không chuyển message tự do / nhãn lab"]
+  output["LLM output → ModelAnalysis schema strict"]
+  facts["Observation phải khớp event_id, service, status/message/dependency"]
+  claim["Claim trỏ event hợp lệ; cause service có event của chính service"]
+  decision["Sai → từ chối lưu<br/>Đúng cấu trúc → FACTS_CHECKED; hypothesis chưa xác minh"]
+  pre --> allow
+  allow --> output
+  output --> facts
+  facts --> claim
+  claim --> decision

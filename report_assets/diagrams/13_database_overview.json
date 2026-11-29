@@ -1,0 +1,45 @@
+{
+  "groups": [
+    [
+      "users.records",
+      [
+        "PK id : uuid",
+        "payload : jsonb (name, email)",
+        "created_at : timestamptz",
+        "UNIQUE lower(payload.email)"
+      ]
+    ],
+    [
+      "products.records",
+      [
+        "PK id : uuid",
+        "payload : jsonb (name, price)",
+        "created_at : timestamptz"
+      ]
+    ],
+    [
+      "orders.records",
+      [
+        "PK id : uuid",
+        "payload : jsonb",
+        "user_id, product_id, quantity trong JSON",
+        "created_at : timestamptz"
+      ]
+    ],
+    [
+      "SQLite monitoring / incident",
+      [
+        "Monitoring: traces → observed, results",
+        "Context: context_jobs → packages",
+        "Workflow: jobs → attempts, results",
+        "Incident: managed_incidents → revisions"
+      ]
+    ]
+  ],
+  "relations": [],
+  "sources": [
+    "thesis-log-anomaly/app/storage.py",
+    "thesis-log-anomaly/app/monitoring_store.py",
+    "thesis-log-anomaly/app/incident_store.py"
+  ]
+}

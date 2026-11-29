@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170mm" height="113.90mm" viewBox="0 0 1000 670">
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="43" font-family="Arial, sans-serif" font-size="26" fill="#172B3A" text-anchor="start" font-weight="bold">Recall theo độ dài session</text>
+<text x="50" y="79" font-family="Arial, sans-serif" font-size="18" fill="#526574" text-anchor="start">HDFS final; nhóm có mẫu số dương; trung bình 20 seed</text>
+<text x="95" y="139" font-family="Arial, sans-serif" font-size="19" fill="#172B3A" text-anchor="start">Recall</text>
+<line x1="105" y1="530.0" x2="950" y2="530.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="536.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">0.00</text>
+<line x1="105" y1="460.0" x2="950" y2="460.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="466.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">0.21</text>
+<line x1="105" y1="390.0" x2="950" y2="390.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="396.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">0.42</text>
+<line x1="105" y1="320.0" x2="950" y2="320.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="326.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">0.63</text>
+<line x1="105" y1="250.0" x2="950" y2="250.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="256.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">0.84</text>
+<line x1="105" y1="180.0" x2="950" y2="180.0" stroke="#DDE4EA" stroke-width="1"/>
+<text x="90" y="186.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="end">1.05</text>
+<line x1="105" y1="180" x2="105" y2="530" stroke="#475569" stroke-width="1.7"/>
+<line x1="105" y1="530" x2="950" y2="530" stroke="#475569" stroke-width="1.7"/>
+<rect x="115" y="105" width="17" height="17" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1.4"/>
+<text x="141" y="120" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">Single-Prototype</text>
+<rect x="310" y="105" width="17" height="17" rx="0" fill="#16847C" stroke="#16847C" stroke-width="1.4"/>
+<text x="336" y="120" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="start">LA-MP</text>
+<rect x="141.863125" y="196.66666666666669" width="63.58625" height="333.3333333333333" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1"/>
+<text x="173.65625" y="184.66666666666669" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">1.000</text>
+<rect x="215.800625" y="196.66666666666669" width="63.58625" height="333.3333333333333" rx="0" fill="#16847C" stroke="#16847C" stroke-width="1"/>
+<text x="247.59375" y="184.66666666666669" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">1.000</text>
+<text x="210.625" y="558" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="middle">2-4</text>
+<rect x="353.113125" y="530.0" width="63.58625" height="0.0" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1"/>
+<text x="384.90625" y="518.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">0.000</text>
+<rect x="427.050625" y="435.5555555555556" width="63.58625" height="94.4444444444444" rx="0" fill="#16847C" stroke="#16847C" stroke-width="1"/>
+<text x="458.84375" y="423.5555555555556" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">0.283</text>
+<text x="421.875" y="558" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="middle">5-19</text>
+<rect x="564.363125" y="530.0" width="63.58625" height="0.0" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1"/>
+<text x="596.15625" y="518.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">0.000</text>
+<rect x="638.300625" y="260.4166666666667" width="63.58625" height="269.5833333333333" rx="0" fill="#16847C" stroke="#16847C" stroke-width="1"/>
+<text x="670.09375" y="248.41666666666669" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">0.809</text>
+<text x="633.125" y="558" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="middle">20-29</text>
+<rect x="775.613125" y="530.0" width="63.58625" height="0.0" rx="0" fill="#24577B" stroke="#24577B" stroke-width="1"/>
+<text x="807.40625" y="518.0" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">0.000</text>
+<rect x="849.550625" y="340.4166666666667" width="63.58625" height="189.58333333333331" rx="0" fill="#16847C" stroke="#16847C" stroke-width="1"/>
+<text x="881.34375" y="328.4166666666667" font-family="Arial, sans-serif" font-size="17" fill="#172B3A" text-anchor="middle">0.569</text>
+<text x="844.375" y="558" font-family="Arial, sans-serif" font-size="18" fill="#172B3A" text-anchor="middle">30-50</text>
+<text x="70" y="626.0" font-family="Arial, sans-serif" font-size="16" fill="#526574" text-anchor="start">Nhóm không có query của lớp liên quan được bỏ, không gán giá trị 0.</text>
+</svg>

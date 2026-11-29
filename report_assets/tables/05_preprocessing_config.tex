@@ -1,0 +1,28 @@
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.3000\linewidth}>{\RaggedRight\arraybackslash}p{0.3000\linewidth}>{\RaggedRight\arraybackslash}p{0.3000\linewidth}}
+\caption{Cấu hình tiền xử lý}\label{tab:preprocessing-config}\\
+\toprule
+Thành phần & Cấu hình & Nguồn \\
+\midrule
+\endfirsthead
+\toprule
+Thành phần & Cấu hình & Nguồn \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Drain & depth=4; st=0,5; fit train; freeze test & tuanmartin-MeCoLog-8c446ac/\allowbreak{}preprocess/\allowbreak{}parsing.py:39-99 (DrainAdapter) \\
+SBERT & distilbert-base-nli-mean-tokens; mean pooling; 768D; local CPU & tuanmartin-MeCoLog-8c446ac/\allowbreak{}preprocess/\allowbreak{}embeddings.py \\
+BGL & window=stride=20; start line 15361; 80/\allowbreak{}20 subset split & tuanmartin-MeCoLog-8c446ac/\allowbreak{}preprocess/\allowbreak{}datasets.py; tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}preprocessed\_\allowbreak{}data/\allowbreak{}manifest.json \\
+HDFS & BlockId session; window=50; shared raw lines excluded & tuanmartin-MeCoLog-8c446ac/\allowbreak{}preprocess/\allowbreak{}datasets.py \\
+Parameters & NUM/\allowbreak{}IP/\allowbreak{}HEX/\allowbreak{}PATH/\allowbreak{}STR; P=8; C=16; PAD=0; UNK=1 & tuanmartin-MeCoLog-8c446ac/\allowbreak{}preprocess/\allowbreak{}parameters.py \\
+Vocab & Fit BGL training only; checkpoint key\_\allowbreak{}vocab\_\allowbreak{}size=12; char\_\allowbreak{}vocab\_\allowbreak{}size=42 & tuanmartin-MeCoLog-8c446ac/\allowbreak{}real\_\allowbreak{}smoke\_\allowbreak{}cpu/\allowbreak{}pre\_\allowbreak{}final\_\allowbreak{}audit\_\allowbreak{}seed123/\allowbreak{}frozen\_\allowbreak{}protocol.json \\
+Số thực & sign(v) × log(1+|v|); finite required & tuanmartin-MeCoLog-8c446ac/\allowbreak{}preprocess/\allowbreak{}parameters.py:47-51 (normalize\_\allowbreak{}number) \\
+Padding/\allowbreak{}truncation & Zero padding/\allowbreak{}truncate window; giữ true length/\allowbreak{}lineage trong manifest & tuanmartin-MeCoLog-8c446ac/\allowbreak{}preprocess/\allowbreak{}npz\_\allowbreak{}io.py \\
+\end{longtable}
+\endgroup
+% 
+% Sources: tuanmartin-MeCoLog-8c446ac/preprocess/__main__.py; tuanmartin-MeCoLog-8c446ac/real_smoke_cpu/preprocessed_data/manifest.json

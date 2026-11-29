@@ -10,7 +10,7 @@ from pydantic import AwareDatetime, Field, FiniteFloat
 from app.context_integration_models import VERSION as CONTEXT_VERSION, digest, validate_detection, verified_package
 from app.contracts import StrictRecord, TraceId
 from app.monitoring_models import DetectionEvent
-from app.workflow_models import AnalysisResult, HexDigest, build_request, validate_result
+from app.workflow_models import HexDigest, build_request, parse_result, validate_result
 
 Lifecycle = Literal["OPEN", "INVESTIGATING", "RESOLVED", "CLOSED"]
 AnalysisState = Literal["PENDING", "ANALYZING", "ANALYZED", "NEEDS_REVIEW", "ANALYSIS_FAILED",
@@ -54,7 +54,7 @@ class Incident(StrictRecord):
     context_completeness: Literal["COMPLETE", "PARTIAL", "UNKNOWN"]
     proposed_root_cause: str | None = None
     root_cause_verification_status: Literal["NOT_ANALYZED", "NOT_PROPOSED", "INSUFFICIENT_EVIDENCE", "NEEDS_REVIEW"]
-    analysis_provider: Literal["mock"] | None
+    analysis_provider: Literal["mock", "gemini"] | None
     is_mock: bool | None
     evidence_validation_status: str
     latest_detection_event_id: HexDigest
@@ -143,6 +143,8 @@ def workflow_from(row, event, package, correlation):
         raise ValueError("WORKFLOW_BINDING_MISMATCH")
     envelope = build_request(package, row["namespace"])
     if item.job_id is not None and item.job_id != envelope.analysis_job_id:
+        envelope = build_request(package, row["namespace"], "gemini")
+    if item.job_id is not None and item.job_id != envelope.analysis_job_id:
         raise ValueError("ANALYSIS_JOB_MISMATCH")
     if item.state != "COMPLETED":
         if item.response is not None:
@@ -153,7 +155,7 @@ def workflow_from(row, event, package, correlation):
             or item.validation_status != "CONTEXT_ID_AND_OBSERVABLE_FIELDS"
             or item.result_detection_event_id != event.detection_event_id):
         raise ValueError("INVALID_COMMITTED_HANDOFF")
-    output = AnalysisResult.model_validate_json(item.response)
+    output = parse_result(item.response)
     if (digest(output.model_dump(mode="json")) != item.response_sha256
             or digest(json.loads(item.response)) != item.response_sha256):
         raise ValueError("ANALYSIS_RESPONSE_HASH_MISMATCH")
