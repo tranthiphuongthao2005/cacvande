@@ -130,7 +130,7 @@ def main():
                             "trace_id": trace_id}}, stream, indent=2)
             if status != target["status"] or error != target.get("error"):
                 raise SystemExit("Observed outcome differs from ground truth")
-            print(f"Ground truth and observed trace saved to {run_dir / (run_id + '.json')}")
+            print(f"Ground truth and observed trace saved to experiments/runs/{run_id}.json")
         finally:
             compose(env, "up", "-d", "--no-deps", "--force-recreate", "product-service", "order-service")
             wait_ready(client)
