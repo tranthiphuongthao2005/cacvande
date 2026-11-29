@@ -1,0 +1,11 @@
+dataloader.py text eol=lf
+losses.py text eol=lf
+meta_test.py text eol=lf
+meta_train.py text eol=lf
+model.py text eol=lf
+parse_log.py text eol=lf
+real_smoke_cpu/pre_final_audit.py text eol=lf
+real_smoke_cpu/prototype_experiments_seed123/RUN.md text eol=lf
+real_smoke_cpu/pre_final_audit_seed123/PROTOCOL.md text eol=lf
+real_smoke_cpu/final_evaluation_locked_seed123/FINAL_REPORT.md text eol=lf
+real_smoke_cpu/final_recovery_seed123/RECOVERY_REPORT.md text eol=lf

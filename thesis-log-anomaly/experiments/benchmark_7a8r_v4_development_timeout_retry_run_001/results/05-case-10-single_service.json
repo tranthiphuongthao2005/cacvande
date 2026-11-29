@@ -1,0 +1,97 @@
+{
+  "sequence": 5,
+  "case_id": "case-10",
+  "mode": "single_service",
+  "attempt": 1,
+  "source_snapshot": {
+    "path": "experiments/benchmark_7a7/inference_snapshots/fcb8317f0f3ab06ce7a33b010f8b77b8/single_service.json",
+    "sha256": "849cc0b975bf677a188e4c4497772823599d8d08af70ac8822df8e3a08efcf6d"
+  },
+  "input_event_ids": [
+    "ae6dc3883fb14b138cec8b2f3cf9b693",
+    "4cd7f8adecec47c5bf8cb52124dbb447",
+    "51c31b558af84a118989e1c0fc1dd945"
+  ],
+  "input_sha256": "a1a0d70014530180b7797d865e1ab525837c38d53b8fd803756e83ceded11548",
+  "started_at_utc": "2026-11-28T16:56:56.410777+00:00",
+  "outcome": "VALID_OUTPUT",
+  "parsed_output": {
+    "analysis_status": "INSUFFICIENT_EVIDENCE",
+    "suspected_root_cause": null,
+    "suspected_root_cause_service": null,
+    "affected_services": [
+      "order"
+    ],
+    "observations": [
+      {
+        "event_id": "ae6dc3883fb14b138cec8b2f3cf9b693",
+        "service_name": "order",
+        "kind": "dependency_failure",
+        "value": "product"
+      },
+      {
+        "event_id": "4cd7f8adecec47c5bf8cb52124dbb447",
+        "service_name": "order",
+        "kind": "dependency_failure",
+        "value": "product"
+      },
+      {
+        "event_id": "51c31b558af84a118989e1c0fc1dd945",
+        "service_name": "order",
+        "kind": "message",
+        "value": "request_completed"
+      }
+    ],
+    "hypotheses": [
+      {
+        "text": "The order service is failing due to dependency exhaustion while attempting to communicate with the product service, although the product service itself has not reported errors.",
+        "event_ids": [
+          "ae6dc3883fb14b138cec8b2f3cf9b693",
+          "4cd7f8adecec47c5bf8cb52124dbb447"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "event_id": "ae6dc3883fb14b138cec8b2f3cf9b693",
+        "service_name": "order",
+        "observation": {
+          "event_id": "ae6dc3883fb14b138cec8b2f3cf9b693",
+          "service_name": "order",
+          "kind": "dependency_failure",
+          "value": "product"
+        },
+        "supports_claim": "The order service reported a dependency failure when communicating with the product service."
+      }
+    ],
+    "missing_information": [
+      "Logs from the product service for the timeframe of 2026-11-24T14:36:56.163032+00:00 to verify its status.",
+      "Network connectivity metrics between order and product services."
+    ],
+    "recommended_checks": [
+      "Review product service logs for 502 errors or connection saturation.",
+      "Inspect network infrastructure for transient failures between order and product services."
+    ],
+    "suggested_remediations": [
+      "Verify product service availability and health.",
+      "Increase timeout thresholds or implement circuit breaker patterns if the dependency is unstable."
+    ],
+    "limitations": [
+      "The analysis is based solely on logs from the order service; the state of the product service is unknown due to missing logs."
+    ]
+  },
+  "model_snapshot": "gemini-3.1-flash-lite",
+  "validation_warnings": [
+    "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+    "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+  ],
+  "token_usage": {
+    "input_tokens": 864,
+    "output_tokens": 747,
+    "total_tokens": 1611
+  },
+  "latency_ms": 3279.697,
+  "completed_at_utc": "2026-11-28T16:56:59.692879+00:00",
+  "attempt_count": 1,
+  "attempts_used": 7
+}

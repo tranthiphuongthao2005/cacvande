@@ -1,0 +1,125 @@
+{
+  "sequence": 6,
+  "case_id": "case-10",
+  "mode": "cross_service",
+  "attempt": 1,
+  "source_snapshot": {
+    "path": "experiments/benchmark_7a7/inference_snapshots/fcb8317f0f3ab06ce7a33b010f8b77b8/cross_service.json",
+    "sha256": "80ea321bdb57bfbb1962953501b6d39de16bbf4c591f7883be4a534d97398cb1"
+  },
+  "input_event_ids": [
+    "e952f4a9de114b4083d4bb26f0c8b7ef",
+    "3d26f68d90ee4217a732eee9d073234e",
+    "ae6dc3883fb14b138cec8b2f3cf9b693",
+    "4cd7f8adecec47c5bf8cb52124dbb447",
+    "51c31b558af84a118989e1c0fc1dd945"
+  ],
+  "input_sha256": "db9770ef3825f846dd9aa77da88f4a7e83bd3a5485178e7c7e927705628f4ea6",
+  "started_at_utc": "2026-11-28T16:57:11.411251+00:00",
+  "outcome": "VALID_OUTPUT",
+  "parsed_output": {
+    "analysis_status": "ANALYZED",
+    "suspected_root_cause": {
+      "text": "The product service experienced a 503 error, which resulted in the order service reporting dependency failures and exhaustion.",
+      "event_ids": [
+        "3d26f68d90ee4217a732eee9d073234e",
+        "ae6dc3883fb14b138cec8b2f3cf9b693",
+        "4cd7f8adecec47c5bf8cb52124dbb447"
+      ]
+    },
+    "suspected_root_cause_service": "product",
+    "affected_services": [
+      "product",
+      "order"
+    ],
+    "observations": [
+      {
+        "event_id": "3d26f68d90ee4217a732eee9d073234e",
+        "service_name": "product",
+        "kind": "status",
+        "value": "503"
+      },
+      {
+        "event_id": "ae6dc3883fb14b138cec8b2f3cf9b693",
+        "service_name": "order",
+        "kind": "dependency_failure",
+        "value": "product"
+      },
+      {
+        "event_id": "4cd7f8adecec47c5bf8cb52124dbb447",
+        "service_name": "order",
+        "kind": "dependency_failure",
+        "value": "product"
+      },
+      {
+        "event_id": "51c31b558af84a118989e1c0fc1dd945",
+        "service_name": "order",
+        "kind": "status",
+        "value": "502"
+      }
+    ],
+    "hypotheses": [
+      {
+        "text": "The product service was unavailable, leading to service degradation in the order service.",
+        "event_ids": [
+          "3d26f68d90ee4217a732eee9d073234e",
+          "ae6dc3883fb14b138cec8b2f3cf9b693"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "event_id": "3d26f68d90ee4217a732eee9d073234e",
+        "service_name": "product",
+        "observation": {
+          "event_id": "3d26f68d90ee4217a732eee9d073234e",
+          "service_name": "product",
+          "kind": "status",
+          "value": "503"
+        },
+        "supports_claim": "The product service returned a 503 error."
+      },
+      {
+        "event_id": "4cd7f8adecec47c5bf8cb52124dbb447",
+        "service_name": "order",
+        "observation": {
+          "event_id": "4cd7f8adecec47c5bf8cb52124dbb447",
+          "service_name": "order",
+          "kind": "dependency_failure",
+          "value": "product"
+        },
+        "supports_claim": "The order service experienced dependency exhaustion when calling product."
+      }
+    ],
+    "missing_information": [
+      "Logs for product service explaining the 503 status code.",
+      "Resource utilization metrics for the product service."
+    ],
+    "recommended_checks": [
+      "Check product service health logs during 2026-11-24T14:36:56.148492+00:00.",
+      "Analyze load balancer logs for product service connectivity."
+    ],
+    "suggested_remediations": [
+      "Verify product service stability.",
+      "Implement retry policies with exponential backoff if not already present in order service."
+    ],
+    "limitations": [
+      "Incomplete trace information.",
+      "Cannot confirm root cause of 503 error based solely on the provided events."
+    ]
+  },
+  "model_snapshot": "gemini-3.1-flash-lite",
+  "validation_warnings": [
+    "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+    "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+  ],
+  "token_usage": {
+    "input_tokens": 1112,
+    "output_tokens": 1073,
+    "total_tokens": 2185
+  },
+  "latency_ms": 5099.902,
+  "completed_at_utc": "2026-11-28T16:57:16.512016+00:00",
+  "attempt_count": 1,
+  "attempts_used": 8
+}

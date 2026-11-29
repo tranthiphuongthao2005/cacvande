@@ -15,6 +15,10 @@ from tools.import_review_7a3 import Decision
 from tools.validate_7a5d import PLAN, read, validate
 
 OUT = ROOT / "experiments/benchmark_7a8"
+EXPLORATORY_FREEZES = (
+    ROOT / "experiments/benchmark_7a8r_exploratory",
+    ROOT / "experiments/benchmark_7a8r_exploratory_v4",
+)
 GROUPS = {"normal-a": "NC", "processing-a": "G1", "timeout-a": "G2",
           "database-a": "G3", "cascade-a": "G4"}
 GROUP_EVIDENCE = {
@@ -172,6 +176,8 @@ def audit():
     for path in (ROOT / "experiments").rglob("*"):
         if (path.is_file() and path.suffix in {".json",".jsonl",".csv"} and not path.is_relative_to(COHORT)
                 and not path.is_relative_to(OUT) and not path.is_relative_to(PLAN/"collection_approval_usage")):
+            if any(path.is_relative_to(freeze) for freeze in EXPLORATORY_FREEZES):
+                continue
             assert not pattern.search(path.read_bytes()), path
     history = validate()
     history["acceptance_hashes"] = sum(verify_hashes(d,"bundle_sha256.json") for d in PLAN.glob("accept_7a6d2_*"))

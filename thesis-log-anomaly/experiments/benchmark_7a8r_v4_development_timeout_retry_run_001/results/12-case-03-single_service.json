@@ -1,0 +1,103 @@
+{
+  "sequence": 12,
+  "case_id": "case-03",
+  "mode": "single_service",
+  "attempt": 1,
+  "source_snapshot": {
+    "path": "experiments/benchmark_7a7/inference_snapshots/2c6cdbfd96c961845e8de9d9992e7b6c/single_service.json",
+    "sha256": "1829988d5ab6eb0b4f109c1e9750088c50e9913570904f1be6e0af72097deb61"
+  },
+  "input_event_ids": [
+    "998cdadb36c14cc48745ce56eab7cb7d",
+    "a3b5764b6f924715a28b12142b84af8a"
+  ],
+  "input_sha256": "d12e44f22eb26d5c5efaae1d2c1e5fe5944b4fd3dc96690752393e90dbc498f8",
+  "started_at_utc": "2026-11-28T16:58:41.414366+00:00",
+  "outcome": "VALID_OUTPUT",
+  "parsed_output": {
+    "analysis_status": "INSUFFICIENT_EVIDENCE",
+    "suspected_root_cause": null,
+    "suspected_root_cause_service": null,
+    "affected_services": [
+      "order"
+    ],
+    "observations": [
+      {
+        "event_id": "998cdadb36c14cc48745ce56eab7cb7d",
+        "service_name": "order",
+        "kind": "message",
+        "value": "order_processing_failed"
+      },
+      {
+        "event_id": "a3b5764b6f924715a28b12142b84af8a",
+        "service_name": "order",
+        "kind": "status",
+        "value": "500"
+      }
+    ],
+    "hypotheses": [
+      {
+        "text": "The order service failed due to an internal processing error, resulting in a 500 status code.",
+        "event_ids": [
+          "998cdadb36c14cc48745ce56eab7cb7d",
+          "a3b5764b6f924715a28b12142b84af8a"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "event_id": "998cdadb36c14cc48745ce56eab7cb7d",
+        "service_name": "order",
+        "observation": {
+          "event_id": "998cdadb36c14cc48745ce56eab7cb7d",
+          "service_name": "order",
+          "kind": "message",
+          "value": "order_processing_failed"
+        },
+        "supports_claim": "The order processing task failed."
+      },
+      {
+        "event_id": "a3b5764b6f924715a28b12142b84af8a",
+        "service_name": "order",
+        "observation": {
+          "event_id": "a3b5764b6f924715a28b12142b84af8a",
+          "service_name": "order",
+          "kind": "status",
+          "value": "500"
+        },
+        "supports_claim": "The service returned an internal server error."
+      }
+    ],
+    "missing_information": [
+      "Logs from dependency services (user, product) to determine if order processing failed due to external calls.",
+      "Stack traces for the order_processing_error.",
+      "Database or infrastructure metrics related to the order service."
+    ],
+    "recommended_checks": [
+      "Check logs for the order service to identify the specific code block that triggered order_processing_failed.",
+      "Verify health status of order service dependencies.",
+      "Review recent code deployments affecting the order service."
+    ],
+    "suggested_remediations": [
+      "Restart order service instances if the failure persists.",
+      "Review application error handling logic to avoid exposing internal errors as 500 status codes."
+    ],
+    "limitations": [
+      "Evidence provided only contains error messages from the order service without context on causality or specific dependency interactions."
+    ]
+  },
+  "model_snapshot": "gemini-3.1-flash-lite",
+  "validation_warnings": [
+    "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+    "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+  ],
+  "token_usage": {
+    "input_tokens": 743,
+    "output_tokens": 824,
+    "total_tokens": 1567
+  },
+  "latency_ms": 2895.982,
+  "completed_at_utc": "2026-11-28T16:58:44.313180+00:00",
+  "attempt_count": 1,
+  "attempts_used": 14
+}

@@ -1,0 +1,46 @@
+{
+  "dataset_status": "EXPLORATORY_DATASET_FROZEN",
+  "formal_benchmark_status": "WAITING_INDEPENDENT_REVIEW",
+  "formal_split_status": "BLOCKED_PROTOCOL_MISMATCH",
+  "formal_benchmark_locked": false,
+  "formal_counts": {
+    "blind_eligible": 0,
+    "verified_ground_truth": 0,
+    "verified_groups": 0
+  },
+  "gates": {
+    "frozen_manifest": true,
+    "snapshot_integrity": true,
+    "reference_label_provenance": true,
+    "inference_isolation": true,
+    "scoring_protocol_and_call_order": true,
+    "scope_declaration": true,
+    "operator_authorization": false,
+    "model_configuration": false,
+    "credential_available_in_shell": false,
+    "cost_approval": false
+  },
+  "all_checks_met": false,
+  "execution_authorized_by_tool": false,
+  "api_calls": 0,
+  "freeze_index_sha256": "0f34983fb34e00bc3311e1f35d27854b13601fb236b33599c6cbba39cee136f9",
+  "integrity": {
+    "sufficient_for_review": 5,
+    "missing_evidence": 2,
+    "batch_hashes": [
+      17,
+      20,
+      21
+    ],
+    "historical": {
+      "benchmark_7a1_pilot_seed124": 33,
+      "benchmark_7a2_verification": 9,
+      "benchmark_7a3_smoke": 4,
+      "benchmark_7a3b_smoke": 4
+    },
+    "smoke_hashes": 15,
+    "research_hashes": 63,
+    "acceptance_hashes": 95,
+    "cohort_hashes": 190
+  }
+}

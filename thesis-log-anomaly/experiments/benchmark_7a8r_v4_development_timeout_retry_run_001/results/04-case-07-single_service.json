@@ -1,0 +1,96 @@
+{
+  "sequence": 4,
+  "case_id": "case-07",
+  "mode": "single_service",
+  "attempt": 1,
+  "source_snapshot": {
+    "path": "experiments/benchmark_7a7/inference_snapshots/4edfedcd68661d340a39fa095801d80c/single_service.json",
+    "sha256": "080a0a848435261bb12b326377b8c2b921f5684b4c0ba05d0d29eb1323d2bdae"
+  },
+  "input_event_ids": [
+    "1c6a3991b73b4089b257a02cfc8d20ea",
+    "223b296521534391bb1159f004a931ff"
+  ],
+  "input_sha256": "0bfbfcf8e86f6499c745904c655e4441d0f3ea2d49a51411f7beb4912ce9975c",
+  "started_at_utc": "2026-11-28T16:56:41.410449+00:00",
+  "outcome": "VALID_OUTPUT",
+  "parsed_output": {
+    "analysis_status": "ANALYZED",
+    "suspected_root_cause": {
+      "text": "The order service failed to connect to its database.",
+      "event_ids": [
+        "1c6a3991b73b4089b257a02cfc8d20ea"
+      ]
+    },
+    "suspected_root_cause_service": "order",
+    "affected_services": [
+      "order"
+    ],
+    "observations": [
+      {
+        "event_id": "1c6a3991b73b4089b257a02cfc8d20ea",
+        "service_name": "order",
+        "kind": "message",
+        "value": "database_connection_failed"
+      },
+      {
+        "event_id": "223b296521534391bb1159f004a931ff",
+        "service_name": "order",
+        "kind": "status",
+        "value": "503"
+      }
+    ],
+    "hypotheses": [
+      {
+        "text": "The order service database is unreachable or down, causing 503 errors.",
+        "event_ids": [
+          "1c6a3991b73b4089b257a02cfc8d20ea",
+          "223b296521534391bb1159f004a931ff"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "event_id": "1c6a3991b73b4089b257a02cfc8d20ea",
+        "service_name": "order",
+        "observation": {
+          "event_id": "1c6a3991b73b4089b257a02cfc8d20ea",
+          "service_name": "order",
+          "kind": "message",
+          "value": "database_connection_failed"
+        },
+        "supports_claim": "The order service experienced a database connection failure."
+      }
+    ],
+    "missing_information": [
+      "Database health logs for order service.",
+      "Network connectivity logs between order service and its database."
+    ],
+    "recommended_checks": [
+      "Check database server status.",
+      "Verify network connectivity between order service and database."
+    ],
+    "suggested_remediations": [
+      "Restart database server.",
+      "Restore network connectivity."
+    ],
+    "limitations": [
+      "Evidence is limited to two logs from the order service.",
+      "Cannot confirm the state of the database server directly."
+    ]
+  },
+  "model_snapshot": "gemini-3.1-flash-lite",
+  "validation_warnings": [
+    "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+    "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+  ],
+  "token_usage": {
+    "input_tokens": 741,
+    "output_tokens": 633,
+    "total_tokens": 1374
+  },
+  "latency_ms": 3500.73,
+  "completed_at_utc": "2026-11-28T16:56:44.911934+00:00",
+  "attempt_count": 1,
+  "attempts_used": 6
+}

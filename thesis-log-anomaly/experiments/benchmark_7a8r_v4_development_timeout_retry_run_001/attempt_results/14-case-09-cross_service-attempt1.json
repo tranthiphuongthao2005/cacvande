@@ -1,0 +1,25 @@
+{
+  "sequence": 14,
+  "case_id": "case-09",
+  "mode": "cross_service",
+  "attempt": 1,
+  "source_snapshot": {
+    "path": "experiments/benchmark_7a7/inference_snapshots/6317b3cfd046f6a225b6bb599b74a608/cross_service.json",
+    "sha256": "96df24fee2d6518ef982fbf1c7fadac93cddf307de75bf234040735a37cecf50"
+  },
+  "input_event_ids": [
+    "494d6cb9529647198955ecccd6de68be",
+    "b7431c5d39d442f2ba4c1190566f8461",
+    "26a98c783c514dc8801cb9cd991a8b7a",
+    "f28acae66ab24f2ab888fec5f36f1d2a",
+    "6feb513f8d144587ac2b0a8aa95d59de"
+  ],
+  "input_sha256": "1ea2ad057ee482181ac40e66be5046f323b24ab9f9892f0b8baf708e2a2cdf2e",
+  "started_at_utc": "2026-11-28T16:59:11.415171+00:00",
+  "outcome": "PROVIDER_FAILURE",
+  "provider_error_code": "PROVIDER_ERROR",
+  "provider_http_status": 502,
+  "upstream_http_status": 503,
+  "latency_ms": 17492.746,
+  "completed_at_utc": "2026-11-28T16:59:28.908745+00:00"
+}

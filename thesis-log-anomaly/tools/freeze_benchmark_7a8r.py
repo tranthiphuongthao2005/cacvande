@@ -7,6 +7,7 @@ from random import Random
 
 from app.benchmark import isolate
 from app.llm_analysis import ModelAnalysis, PROMPT, PROMPT_VERSION
+from app.llm_provider import GeminiProvider
 from app.micro_dataset import checksum
 from tools.audit_benchmark_7a8 import OUT as FORMAL, audit
 from tools.collect_benchmark_7a1 import digest, write
@@ -15,7 +16,7 @@ from tools.consolidate_7a4 import pairing, verify_hashes
 from tools.fault_adapters_7a6c import ADAPTERS, verify_observed, verify_timeouts
 from tools.validate_7a5d import PLAN, validate
 
-OUT = ROOT / "experiments/benchmark_7a8r_exploratory"
+OUT = ROOT / "experiments/benchmark_7a8r_exploratory_v4"
 TYPE = "CONTROLLED_EXPLORATORY_EVALUATION"
 SCOPE = "HELD_OUT_EXECUTIONS_ON_SEEN_CONFIGURATIONS"
 SOURCE = "FAULT_INJECTION_DERIVED"
@@ -41,8 +42,14 @@ def file_ref(path):
 
 def checked(ref, scope):
     path = (ROOT / ref["path"]).resolve(strict=True)
-    if not path.is_relative_to(scope.resolve()) or digest(path) != ref["sha256"]:
-        raise ValueError("Evidence scope or digest mismatch")
+    if not path.is_relative_to(scope.resolve()):
+        raise ValueError(f"Evidence outside allowed scope: {ref['path']}")
+    actual = digest(path)
+    if actual != ref["sha256"]:
+        raise ValueError(
+            f"Frozen evidence digest mismatch: {ref['path']} "
+            f"(expected {ref['sha256']}, actual {actual})"
+        )
     return path
 
 
@@ -192,23 +199,23 @@ def freeze():
     write(OUT/"exploratory_readiness.json",gate())
 
 
-def gate(authorization=None):
-    entries = [line.split("  ",1) for line in (OUT/"freeze_manifest.sha256").read_text(encoding="ascii").splitlines()]
+def gate(authorization=None, freeze_dir=OUT):
+    entries = [line.split("  ",1) for line in (freeze_dir/"freeze_manifest.sha256").read_text(encoding="ascii").splitlines()]
     if len(entries) != len(FROZEN) or {name for _,name in entries} != FROZEN:
         raise ValueError("Freeze coverage mismatch")
     for sha,name in entries:
-        if digest(OUT/name) != sha:
+        if digest(freeze_dir/name) != sha:
             raise ValueError("Frozen file digest mismatch")
     plan, sha = locked_plan()
-    rules=read(OUT/"exploratory_protocol.json")
-    ev=read(OUT/"evaluation_manifest.json")
-    inf=read(OUT/"inference_manifest.json")
+    rules=read(freeze_dir/"exploratory_protocol.json")
+    ev=read(freeze_dir/"evaluation_manifest.json")
+    inf=read(freeze_dir/"inference_manifest.json")
     if set(inf) != {"records"}:
         raise ValueError("Unexpected inference fields")
     isolate(inf)
-    labels=read(OUT/"reference_labels.json")
-    calls=read(OUT/"evaluation_plan.json")
-    scoring=read(OUT/"scoring_protocol.json")
+    labels=read(freeze_dir/"reference_labels.json")
+    calls=read(freeze_dir/"evaluation_plan.json")
+    scoring=read(freeze_dir/"scoring_protocol.json")
     history=validate()
     history["acceptance_hashes"]=sum(verify_hashes(d,"bundle_sha256.json") for d in PLAN.glob("accept_7a6d2_*"))
     history["cohort_hashes"]=0
@@ -238,7 +245,8 @@ def gate(authorization=None):
             raise ValueError("Reference event provenance mismatch")
     structure=({k:rules[k] for k in scope_record()}==scope_record()
                and ev["collection_plan_sha256"]==sha and len(observed_pairs)==20
-               and len(calls["calls"])==20 and calls["retries"]==0
+               and len(calls["calls"])==20 and calls["retries"] in (0,2)
+               and (calls["retries"]==0 or calls.get("max_api_attempts")==60)
                and {(c["case_id"],c["mode"]) for c in calls["calls"]}==observed_pairs
                and [c["sequence"] for c in calls["calls"]]==list(range(1,21))
                and scoring["all_planned_fault_denominator"]==8)
@@ -250,22 +258,27 @@ def gate(authorization=None):
         raise ValueError("Frozen protocol or integrity gate failed")
     auth=read(authorization) if authorization else {}
     approved=(auth.get("decision_source")=="USER_OPERATOR_DECLARATION" and auth.get("status")=="APPROVED"
-              and auth.get("operator_id")=="local-project-operator" and auth.get("max_calls")==20
-              and auth.get("retries")==0 and auth.get("evaluation_type")==TYPE
-              and auth.get("freeze_index_sha256")==digest(OUT/"freeze_manifest.sha256"))
+              and auth.get("operator_id")=="local-project-operator"
+              and auth.get("max_calls")==calls.get("max_api_attempts",20)
+              and auth.get("retries")==calls["retries"] and auth.get("evaluation_type")==TYPE
+              and auth.get("provider")==GeminiProvider.name
+              and auth.get("prompt_version")==PROMPT_VERSION
+              and auth.get("freeze_index_sha256")==digest(freeze_dir/"freeze_manifest.sha256"))
     model=auth.get("model_snapshot")
     cost=auth.get("cost_ceiling_usd")
+    free_tier=(auth.get("billing_tier")=="FREE_TIER" and type(cost) in (int,float) and cost==0
+               and auth.get("price_source")=="Google AI Studio Free Tier")
     gates={"frozen_manifest":True,"snapshot_integrity":True,"reference_label_provenance":True,
            "inference_isolation":True,"scoring_protocol_and_call_order":True,"scope_declaration":True,
-           "operator_authorization":approved,"model_configuration":approved and isinstance(model,str) and bool(model.strip()),
-           "credential_available_in_shell":bool(os.getenv("OPENAI_API_KEY","").strip()),
-           "cost_approval":approved and type(cost) in (int,float) and 0<cost<float("inf")
-                           and bool(auth.get("price_source"))}
+           "operator_authorization":approved,
+           "model_configuration":approved and model==GeminiProvider.free_tier_model,
+           "credential_available_in_shell":bool(os.getenv("GEMINI_API_KEY","").strip()),
+           "cost_approval":approved and free_tier}
     formal = read(FORMAL/"benchmark_lock_readiness.json")
     return {"dataset_status":"EXPLORATORY_DATASET_FROZEN","formal_benchmark_status":formal["status"],
             "formal_split_status":formal["formal_split_status"],"formal_benchmark_locked":formal["benchmark_locked"],
             "formal_counts":formal["counts"],"gates":gates,"all_checks_met":all(gates.values()),
-            "execution_authorized_by_tool":False,"api_calls":0,"freeze_index_sha256":digest(OUT/"freeze_manifest.sha256"),
+            "execution_authorized_by_tool":False,"api_calls":0,"freeze_index_sha256":digest(freeze_dir/"freeze_manifest.sha256"),
             "integrity":history}
 
 

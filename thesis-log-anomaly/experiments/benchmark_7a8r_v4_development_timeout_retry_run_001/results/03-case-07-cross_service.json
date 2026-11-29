@@ -1,0 +1,109 @@
+{
+  "sequence": 3,
+  "case_id": "case-07",
+  "mode": "cross_service",
+  "attempt": 1,
+  "source_snapshot": {
+    "path": "experiments/benchmark_7a7/inference_snapshots/4edfedcd68661d340a39fa095801d80c/cross_service.json",
+    "sha256": "60c774785d8caf02561925f2708650aa64066a10243b7cfe213eb58acb9e83c4"
+  },
+  "input_event_ids": [
+    "6928fc51f3f94856b6b88ef14b93da2f",
+    "777b80d76c8140cc850d359be9ec2ac8",
+    "1c6a3991b73b4089b257a02cfc8d20ea",
+    "223b296521534391bb1159f004a931ff"
+  ],
+  "input_sha256": "b6e4b6e8d7a72c3ddb3472e11dd59216906eec6eb1d67a714da623eda6aa2936",
+  "started_at_utc": "2026-11-28T16:56:26.409907+00:00",
+  "outcome": "VALID_OUTPUT",
+  "parsed_output": {
+    "analysis_status": "ANALYZED",
+    "suspected_root_cause": {
+      "text": "The order service failed to connect to its database, resulting in a 503 error.",
+      "event_ids": [
+        "1c6a3991b73b4089b257a02cfc8d20ea",
+        "223b296521534391bb1159f004a931ff"
+      ]
+    },
+    "suspected_root_cause_service": "order",
+    "affected_services": [
+      "order"
+    ],
+    "observations": [
+      {
+        "event_id": "1c6a3991b73b4089b257a02cfc8d20ea",
+        "service_name": "order",
+        "kind": "message",
+        "value": "database_connection_failed"
+      },
+      {
+        "event_id": "223b296521534391bb1159f004a931ff",
+        "service_name": "order",
+        "kind": "status",
+        "value": "503"
+      }
+    ],
+    "hypotheses": [
+      {
+        "text": "The order service is experiencing a database outage or connection pool exhaustion.",
+        "event_ids": [
+          "1c6a3991b73b4089b257a02cfc8d20ea"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "event_id": "1c6a3991b73b4089b257a02cfc8d20ea",
+        "service_name": "order",
+        "observation": {
+          "event_id": "1c6a3991b73b4089b257a02cfc8d20ea",
+          "service_name": "order",
+          "kind": "message",
+          "value": "database_connection_failed"
+        },
+        "supports_claim": "The order service reported a database connection failure."
+      },
+      {
+        "event_id": "223b296521534391bb1159f004a931ff",
+        "service_name": "order",
+        "observation": {
+          "event_id": "223b296521534391bb1159f004a931ff",
+          "service_name": "order",
+          "kind": "status",
+          "value": "503"
+        },
+        "supports_claim": "The order service returned a 503 status code."
+      }
+    ],
+    "missing_information": [
+      "Database server logs for the order service.",
+      "Connection pool metrics for the order service."
+    ],
+    "recommended_checks": [
+      "Verify the status of the database instance.",
+      "Check network connectivity between the order service and the database."
+    ],
+    "suggested_remediations": [
+      "Restart the database service if unresponsive.",
+      "Scale database resources or adjust connection pool settings."
+    ],
+    "limitations": [
+      "Incomplete trace information for the database dependency.",
+      "No logs provided for the actual database server."
+    ]
+  },
+  "model_snapshot": "gemini-3.1-flash-lite",
+  "validation_warnings": [
+    "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+    "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+  ],
+  "token_usage": {
+    "input_tokens": 991,
+    "output_tokens": 852,
+    "total_tokens": 1843
+  },
+  "latency_ms": 7000.426,
+  "completed_at_utc": "2026-11-28T16:56:33.412527+00:00",
+  "attempt_count": 1,
+  "attempts_used": 5
+}

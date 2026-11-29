@@ -1,0 +1,17 @@
+{
+  "sequence": 9,
+  "case_id": "case-04",
+  "mode": "single_service",
+  "attempt": 1,
+  "source_snapshot": {
+    "path": "experiments/benchmark_7a7/inference_snapshots/9253cc9ec0eac69e42208bc340942c69/single_service.json",
+    "sha256": "b9713cd181c10f8836c89d73889069d73ee065594d7ac86fb3f2f243736fb63c"
+  },
+  "input_event_ids": [
+    "c5f772bb226d427893063a5d41cf78ae",
+    "ccce8089e3ed48778a5526b30d915d73"
+  ],
+  "input_sha256": "ee38b339fcb60badde16e2f934ef9a69541874c1096006a1f9afe89ae80ffc1c",
+  "started_at_utc": "2026-11-28T16:57:56.413091+00:00",
+  "outcome": "STARTED"
+}

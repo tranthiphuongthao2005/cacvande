@@ -1,0 +1,117 @@
+{
+  "sequence": 18,
+  "case_id": "case-05",
+  "mode": "cross_service",
+  "attempt": 1,
+  "source_snapshot": {
+    "path": "experiments/benchmark_7a7/inference_snapshots/ddc0fc6e6329639fcf1ff872cc963fb8/cross_service.json",
+    "sha256": "be2b91d8cc58a9c6b869086567c95215079f7f11765fb9e3467adb9bf3d83ec8"
+  },
+  "input_event_ids": [
+    "b454d2f1eb8e451cb76277d76fa6cb27",
+    "0fc7a005d7db4329a28c3c18673ca806",
+    "f1e904352df74311b83bb5a1e24c4bb0",
+    "beb0cb1378284c4abfab40c9205d7b27",
+    "48b88747925649338a070a136fb0919c"
+  ],
+  "input_sha256": "9ffc3e7fdcb3a9d5747cd9c06efbe6d94455188ce89312af6098ad78f1f220c4",
+  "started_at_utc": "2026-11-28T17:02:36.259857+00:00",
+  "outcome": "VALID_OUTPUT",
+  "parsed_output": {
+    "analysis_status": "ANALYZED",
+    "suspected_root_cause": {
+      "text": "The order service experienced dependency timeouts while attempting to communicate with the product service.",
+      "event_ids": [
+        "0fc7a005d7db4329a28c3c18673ca806",
+        "f1e904352df74311b83bb5a1e24c4bb0"
+      ]
+    },
+    "suspected_root_cause_service": "order",
+    "affected_services": [
+      "order",
+      "product"
+    ],
+    "observations": [
+      {
+        "event_id": "b454d2f1eb8e451cb76277d76fa6cb27",
+        "service_name": "user",
+        "kind": "message",
+        "value": "request_completed"
+      },
+      {
+        "event_id": "0fc7a005d7db4329a28c3c18673ca806",
+        "service_name": "order",
+        "kind": "dependency_failure",
+        "value": "product"
+      },
+      {
+        "event_id": "f1e904352df74311b83bb5a1e24c4bb0",
+        "service_name": "order",
+        "kind": "dependency_failure",
+        "value": "product"
+      },
+      {
+        "event_id": "beb0cb1378284c4abfab40c9205d7b27",
+        "service_name": "order",
+        "kind": "status",
+        "value": "504"
+      },
+      {
+        "event_id": "48b88747925649338a070a136fb0919c",
+        "service_name": "product",
+        "kind": "message",
+        "value": "request_completed"
+      }
+    ],
+    "hypotheses": [
+      {
+        "text": "The product service experienced latent performance that caused timeouts for the order service, despite the product service reporting a 200 status on its request completion.",
+        "event_ids": [
+          "0fc7a005d7db4329a28c3c18673ca806",
+          "f1e904352df74311b83bb5a1e24c4bb0",
+          "48b88747925649338a070a136fb0919c"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "event_id": "0fc7a005d7db4329a28c3c18673ca806",
+        "service_name": "order",
+        "observation": {
+          "event_id": "0fc7a005d7db4329a28c3c18673ca806",
+          "service_name": "order",
+          "kind": "dependency_failure",
+          "value": "product"
+        },
+        "supports_claim": "The order service failed to communicate with product service."
+      }
+    ],
+    "missing_information": [
+      "Network latency logs between order and product services",
+      "Internal product service logs indicating processing time"
+    ],
+    "recommended_checks": [
+      "Review product service latency metrics during the 14:00:33 window",
+      "Inspect network connectivity between order and product services"
+    ],
+    "suggested_remediations": [
+      "Increase timeout threshold if product service is historically slow",
+      "Investigate product service for intermittent performance degradation"
+    ],
+    "limitations": [
+      "Partial trace data limits visibility into exact cause of product service latency"
+    ]
+  },
+  "model_snapshot": "gemini-3.1-flash-lite",
+  "validation_warnings": [
+    "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+    "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+  ],
+  "token_usage": {
+    "input_tokens": 1115,
+    "output_tokens": 995,
+    "total_tokens": 2110
+  },
+  "latency_ms": 3220.764,
+  "completed_at_utc": "2026-11-28T17:02:39.482142+00:00"
+}

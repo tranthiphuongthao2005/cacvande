@@ -1,0 +1,15 @@
+{
+  "authorization_id": "benchmark-7a8r-v4-development-timeout-retry-002",
+  "freeze_index_sha256": "6ff811e268c76b590b65a391fb8992a00cfb875b24de02ca991f19e0981d22d9",
+  "status": "STARTED",
+  "planned_slots": 20,
+  "max_api_attempts": 60,
+  "retries": 2,
+  "retry_delays_seconds": [
+    30,
+    60
+  ],
+  "prompt_version": "rca-evidence-v4",
+  "model": "gemini-3.1-flash-lite",
+  "created_at_utc": "2026-11-28T16:52:26.777252+00:00"
+}

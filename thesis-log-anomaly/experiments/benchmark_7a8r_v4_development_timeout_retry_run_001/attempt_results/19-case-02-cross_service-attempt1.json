@@ -1,0 +1,117 @@
+{
+  "sequence": 19,
+  "case_id": "case-02",
+  "mode": "cross_service",
+  "attempt": 1,
+  "source_snapshot": {
+    "path": "experiments/benchmark_7a7/inference_snapshots/f06659d95c6507b75eb0a87ddbff392d/cross_service.json",
+    "sha256": "9deafda524c7a7f37056c257d6cf44d3d116fcdf216fcc9bd0a7c96ba8ab6943"
+  },
+  "input_event_ids": [
+    "9571dd0200e149b4b904a5bfd78a84f9",
+    "88654c91be5b40259459f14673c79b59",
+    "3d7cb5b79f1a45be8440e57f60eaa291"
+  ],
+  "input_sha256": "e59c57c9aa2b88a1b94cd0707445ff204e75f222307437a83ed05cdd6e88db2c",
+  "started_at_utc": "2026-11-28T17:02:51.260450+00:00",
+  "outcome": "VALID_OUTPUT",
+  "parsed_output": {
+    "analysis_status": "INSUFFICIENT_EVIDENCE",
+    "suspected_root_cause": null,
+    "suspected_root_cause_service": null,
+    "affected_services": [
+      "user",
+      "product",
+      "order"
+    ],
+    "observations": [
+      {
+        "event_id": "9571dd0200e149b4b904a5bfd78a84f9",
+        "service_name": "user",
+        "kind": "message",
+        "value": "request_completed"
+      },
+      {
+        "event_id": "88654c91be5b40259459f14673c79b59",
+        "service_name": "product",
+        "kind": "message",
+        "value": "request_completed"
+      },
+      {
+        "event_id": "3d7cb5b79f1a45be8440e57f60eaa291",
+        "service_name": "order",
+        "kind": "message",
+        "value": "request_completed"
+      }
+    ],
+    "hypotheses": [
+      {
+        "text": "The request flow completed successfully across all services without error.",
+        "event_ids": [
+          "9571dd0200e149b4b904a5bfd78a84f9",
+          "88654c91be5b40259459f14673c79b59",
+          "3d7cb5b79f1a45be8440e57f60eaa291"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "event_id": "9571dd0200e149b4b904a5bfd78a84f9",
+        "service_name": "user",
+        "observation": {
+          "event_id": "9571dd0200e149b4b904a5bfd78a84f9",
+          "service_name": "user",
+          "kind": "message",
+          "value": "request_completed"
+        },
+        "supports_claim": "user service request completed successfully"
+      },
+      {
+        "event_id": "88654c91be5b40259459f14673c79b59",
+        "service_name": "product",
+        "observation": {
+          "event_id": "88654c91be5b40259459f14673c79b59",
+          "service_name": "product",
+          "kind": "message",
+          "value": "request_completed"
+        },
+        "supports_claim": "product service request completed successfully"
+      },
+      {
+        "event_id": "3d7cb5b79f1a45be8440e57f60eaa291",
+        "service_name": "order",
+        "observation": {
+          "event_id": "3d7cb5b79f1a45be8440e57f60eaa291",
+          "service_name": "order",
+          "kind": "message",
+          "value": "request_completed"
+        },
+        "supports_claim": "order service request completed successfully"
+      }
+    ],
+    "missing_information": [
+      "No incident or error reported; trace data shows successful completion of all service calls."
+    ],
+    "recommended_checks": [
+      "Verify if end-users are reporting issues despite successful status codes in logs."
+    ],
+    "suggested_remediations": [
+      "None"
+    ],
+    "limitations": [
+      "Trace data provided indicates a nominal execution flow with no errors identified."
+    ]
+  },
+  "model_snapshot": "gemini-3.1-flash-lite",
+  "validation_warnings": [
+    "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+    "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+  ],
+  "token_usage": {
+    "input_tokens": 868,
+    "output_tokens": 990,
+    "total_tokens": 1858
+  },
+  "latency_ms": 3164.35,
+  "completed_at_utc": "2026-11-28T17:02:54.426237+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "sequence": 19,
+  "case_id": "case-02",
+  "mode": "cross_service",
+  "attempt": 1,
+  "source_snapshot": {
+    "path": "experiments/benchmark_7a7/inference_snapshots/f06659d95c6507b75eb0a87ddbff392d/cross_service.json",
+    "sha256": "9deafda524c7a7f37056c257d6cf44d3d116fcdf216fcc9bd0a7c96ba8ab6943"
+  },
+  "input_event_ids": [
+    "9571dd0200e149b4b904a5bfd78a84f9",
+    "88654c91be5b40259459f14673c79b59",
+    "3d7cb5b79f1a45be8440e57f60eaa291"
+  ],
+  "input_sha256": "e59c57c9aa2b88a1b94cd0707445ff204e75f222307437a83ed05cdd6e88db2c",
+  "started_at_utc": "2026-11-28T17:02:51.260450+00:00",
+  "outcome": "STARTED"
+}

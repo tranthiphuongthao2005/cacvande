@@ -1,13 +1,13 @@
 # Tiến độ sau merge và kế hoạch tiếp theo
 
-Cập nhật ngày 27/11/2026, trên nhánh `nga` sau merge `main` (`b48741b`). Trạng thái dưới đây dựa trên mã và artifact hiện có trong repo; các phép thử runtime sau merge chưa được chạy lại.
+Cập nhật ngày 27/11/2026, trên nhánh `nga` sau merge `main` (`b48741b`). Trạng thái dưới đây dựa trên mã và artifact hiện có trong repo; các phép thử runtime sau merge chưa được chạy lại. Bổ sung ngày 29/11/2026: cập nhật riêng dòng thực nghiệm LLM v4 dựa trên artifact run phát triển; các dòng còn lại giữ nguyên trạng thái chưa kiểm thử lại.
 
 | Công việc | Trạng thái cập nhật | Bằng chứng / giới hạn |
 |---|---|---|
 | 9.7 – Kiểm thử E2E thực tế | Tạm hoãn | Thiết lập đầy đủ chịu áp lực RAM. n8n đã chạy qua webhook với LLM mock, nhưng Detection vẫn trả `NOT_READY_FOR_SCORING`; chưa có phép thử Detection → Context → LLM → n8n bằng provider thật. Xem `N8N_VERIFICATION.md`, `SCORING_READINESS.md`. |
 | 10.1 – Monitoring Dashboard | Chưa làm | ELK/Kibana đã có trong `compose.logging.yaml`; chưa thấy cấu hình dashboard hoặc saved objects trong repo. |
 | 10.2 – Incident Dashboard | Chưa làm | Incident adapter đã lưu SQLite và có `GET /incidents/{identity}`; chưa có màn hình danh sách, lọc và xem chi tiết sự cố. Xem `app/incident_workflow.py`. |
-| Thực nghiệm LLM Single/Cross-service | Thành viên khác phụ trách; chưa có kết quả 10 cặp/20 lượt trong repo | Cohort 10 cặp đã thu thập. Kế hoạch 20 lượt hiện `authorized: false` và khóa prompt `rca-evidence-v1`; smoke thành công dùng v4. Cần thống nhất protocol với thành viên phụ trách trước khi dùng kết quả. Xem `BENCHMARK_7A7_COLLECTION_RESULTS.md` và `experiments/benchmark_7a8r_exploratory/evaluation_plan.json`. |
+| Thực nghiệm LLM Single/Cross-service | Run phát triển v4 hoàn tất 10 cặp/20 đầu ra hợp lệ; chưa chấm độc lập | `experiments/benchmark_7a8r_v4_development_timeout_retry_run_001/summary.json`: 20/20 slot, 25 API attempts, 5 retries. Cross `ANALYZED` 6/10, Single 2/10; chưa được gọi là accuracy. Nhãn tham chiếu còn `DERIVED_UNVERIFIED`, formal split còn `BLOCKED_PROTOCOL_MISMATCH`. Xem `BENCHMARK_7A8R_V4_DEVELOPMENT_RESULTS.md`. |
 | 11.1 – Tích hợp LLM thật | Hoàn thành smoke Gemini; chưa hoàn thành tích hợp workflow | Smoke 009 chạy Gemini thật cho Single và Cross, cả hai PASS/HTTP 200. Workflow n8n hiện yêu cầu provider `mock`, Gemini còn bị giới hạn theo trace và ngân sách smoke. Xem `experiments/gemini_smoke_7b1/gemini-smoke-7b1-009.execution.json`, `app/incident_workflow.py`, `app/llm_api.py`. |
 | 11.2 – Đánh giá toàn hệ thống | Chưa làm | Cần E2E có đo latency, tài nguyên, lỗi và độ đúng của chuỗi bằng chứng; chưa thể kết luận hiệu quả RCA từ một smoke. |
 | Báo cáo, slide, video demo | Cần hoàn thiện | Đã có tài liệu phương pháp/kết quả MeCoLog và các báo cáo kiểm chứng thành phần; cần tổng hợp thành bản khóa luận, slide và kịch bản demo thống nhất. |

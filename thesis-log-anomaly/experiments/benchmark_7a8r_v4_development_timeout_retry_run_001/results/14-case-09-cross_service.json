@@ -1,0 +1,130 @@
+{
+  "sequence": 14,
+  "case_id": "case-09",
+  "mode": "cross_service",
+  "attempt": 2,
+  "source_snapshot": {
+    "path": "experiments/benchmark_7a7/inference_snapshots/6317b3cfd046f6a225b6bb599b74a608/cross_service.json",
+    "sha256": "96df24fee2d6518ef982fbf1c7fadac93cddf307de75bf234040735a37cecf50"
+  },
+  "input_event_ids": [
+    "494d6cb9529647198955ecccd6de68be",
+    "b7431c5d39d442f2ba4c1190566f8461",
+    "26a98c783c514dc8801cb9cd991a8b7a",
+    "f28acae66ab24f2ab888fec5f36f1d2a",
+    "6feb513f8d144587ac2b0a8aa95d59de"
+  ],
+  "input_sha256": "1ea2ad057ee482181ac40e66be5046f323b24ab9f9892f0b8baf708e2a2cdf2e",
+  "started_at_utc": "2026-11-28T16:59:58.910411+00:00",
+  "outcome": "VALID_OUTPUT",
+  "parsed_output": {
+    "analysis_status": "ANALYZED",
+    "suspected_root_cause": {
+      "text": "The product service experienced a 503 error, causing the order service dependency attempts to fail.",
+      "event_ids": [
+        "b7431c5d39d442f2ba4c1190566f8461",
+        "26a98c783c514dc8801cb9cd991a8b7a"
+      ]
+    },
+    "suspected_root_cause_service": "product",
+    "affected_services": [
+      "product",
+      "order"
+    ],
+    "observations": [
+      {
+        "event_id": "494d6cb9529647198955ecccd6de68be",
+        "service_name": "user",
+        "kind": "message",
+        "value": "request_completed"
+      },
+      {
+        "event_id": "b7431c5d39d442f2ba4c1190566f8461",
+        "service_name": "product",
+        "kind": "status",
+        "value": "503"
+      },
+      {
+        "event_id": "26a98c783c514dc8801cb9cd991a8b7a",
+        "service_name": "order",
+        "kind": "dependency_failure",
+        "value": "product"
+      },
+      {
+        "event_id": "f28acae66ab24f2ab888fec5f36f1d2a",
+        "service_name": "order",
+        "kind": "dependency_failure",
+        "value": "product"
+      },
+      {
+        "event_id": "6feb513f8d144587ac2b0a8aa95d59de",
+        "service_name": "order",
+        "kind": "status",
+        "value": "502"
+      }
+    ],
+    "hypotheses": [
+      {
+        "text": "The product service was overloaded or failing, leading to 503 responses and subsequent order service dependency failures.",
+        "event_ids": [
+          "b7431c5d39d442f2ba4c1190566f8461",
+          "26a98c783c514dc8801cb9cd991a8b7a",
+          "f28acae66ab24f2ab888fec5f36f1d2a"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "event_id": "b7431c5d39d442f2ba4c1190566f8461",
+        "service_name": "product",
+        "observation": {
+          "event_id": "b7431c5d39d442f2ba4c1190566f8461",
+          "service_name": "product",
+          "kind": "status",
+          "value": "503"
+        },
+        "supports_claim": "The product service returned a 503 status code indicating service unavailability."
+      },
+      {
+        "event_id": "26a98c783c514dc8801cb9cd991a8b7a",
+        "service_name": "order",
+        "observation": {
+          "event_id": "26a98c783c514dc8801cb9cd991a8b7a",
+          "service_name": "order",
+          "kind": "dependency_failure",
+          "value": "product"
+        },
+        "supports_claim": "The order service failed to communicate with the product service."
+      }
+    ],
+    "missing_information": [
+      "Internal logs or metrics from the product service explaining the 503 error.",
+      "Health check status of product service nodes during the incident time."
+    ],
+    "recommended_checks": [
+      "Inspect CPU and memory utilization logs for the product service.",
+      "Examine upstream network load balancer logs for request distribution patterns."
+    ],
+    "suggested_remediations": [
+      "Verify product service instance health.",
+      "Implement or tune circuit breakers in the order service to handle product service downtime gracefully."
+    ],
+    "limitations": [
+      "The provided evidence is partial; root cause of the product service 503 is not explicitly logged."
+    ]
+  },
+  "model_snapshot": "gemini-3.1-flash-lite",
+  "validation_warnings": [
+    "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+    "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+  ],
+  "token_usage": {
+    "input_tokens": 1112,
+    "output_tokens": 1163,
+    "total_tokens": 2275
+  },
+  "latency_ms": 4055.167,
+  "completed_at_utc": "2026-11-28T17:00:02.966203+00:00",
+  "attempt_count": 2,
+  "attempts_used": 17
+}

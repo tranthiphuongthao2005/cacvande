@@ -1,0 +1,113 @@
+{
+  "sequence": 11,
+  "case_id": "case-03",
+  "mode": "cross_service",
+  "attempt": 1,
+  "source_snapshot": {
+    "path": "experiments/benchmark_7a7/inference_snapshots/2c6cdbfd96c961845e8de9d9992e7b6c/cross_service.json",
+    "sha256": "b9bbc70638513cca670d05062bfa1178e003483264dfc01f96ebfde1e4555d3b"
+  },
+  "input_event_ids": [
+    "115e05cd66e54c10ac49a23672566d87",
+    "de00ea91683f4d438bf3ccff162f8c55",
+    "998cdadb36c14cc48745ce56eab7cb7d",
+    "a3b5764b6f924715a28b12142b84af8a"
+  ],
+  "input_sha256": "e8e0dd0d7e72136907deb74bc41a8c563bb162ccb0ef4dfe665193366e29c06c",
+  "started_at_utc": "2026-11-28T16:58:26.414120+00:00",
+  "outcome": "VALID_OUTPUT",
+  "parsed_output": {
+    "analysis_status": "INSUFFICIENT_EVIDENCE",
+    "suspected_root_cause": null,
+    "suspected_root_cause_service": null,
+    "affected_services": [
+      "order"
+    ],
+    "observations": [
+      {
+        "event_id": "115e05cd66e54c10ac49a23672566d87",
+        "service_name": "user",
+        "kind": "message",
+        "value": "request_completed"
+      },
+      {
+        "event_id": "de00ea91683f4d438bf3ccff162f8c55",
+        "service_name": "product",
+        "kind": "message",
+        "value": "request_completed"
+      },
+      {
+        "event_id": "998cdadb36c14cc48745ce56eab7cb7d",
+        "service_name": "order",
+        "kind": "message",
+        "value": "order_processing_failed"
+      },
+      {
+        "event_id": "a3b5764b6f924715a28b12142b84af8a",
+        "service_name": "order",
+        "kind": "status",
+        "value": "500"
+      }
+    ],
+    "hypotheses": [
+      {
+        "text": "Internal order processing logic error occurred within the order service.",
+        "event_ids": [
+          "998cdadb36c14cc48745ce56eab7cb7d",
+          "a3b5764b6f924715a28b12142b84af8a"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "event_id": "998cdadb36c14cc48745ce56eab7cb7d",
+        "service_name": "order",
+        "observation": {
+          "event_id": "998cdadb36c14cc48745ce56eab7cb7d",
+          "service_name": "order",
+          "kind": "message",
+          "value": "order_processing_failed"
+        },
+        "supports_claim": "The order service experienced a processing failure."
+      },
+      {
+        "event_id": "a3b5764b6f924715a28b12142b84af8a",
+        "service_name": "order",
+        "observation": {
+          "event_id": "a3b5764b6f924715a28b12142b84af8a",
+          "service_name": "order",
+          "kind": "status",
+          "value": "500"
+        },
+        "supports_claim": "The order service returned an internal server error."
+      }
+    ],
+    "missing_information": [
+      "Internal logs or stack traces for the order service specifically detailing the order_processing_error.",
+      "Dependency logs for any services the order service calls, as current logs do not show calls."
+    ],
+    "recommended_checks": [
+      "Check order service internal error logs to determine why order_processing_failed occurred.",
+      "Verify if any database operations were attempted and if they failed during the transaction window."
+    ],
+    "suggested_remediations": [
+      "Examine code path for order processing logic related to the order_processing_error type.",
+      "Review system health metrics for the order service for resource exhaustion or latency spikes."
+    ],
+    "limitations": [
+      "The events provided are limited and do not show specific dependencies or interactions between order, product, and user services beyond simple request completion."
+    ]
+  },
+  "model_snapshot": "gemini-3.1-flash-lite",
+  "validation_warnings": [
+    "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+    "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+  ],
+  "token_usage": {
+    "input_tokens": 988,
+    "output_tokens": 958,
+    "total_tokens": 1946
+  },
+  "latency_ms": 3768.393,
+  "completed_at_utc": "2026-11-28T16:58:30.184694+00:00"
+}

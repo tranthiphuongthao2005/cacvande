@@ -1,0 +1,99 @@
+{
+  "sequence": 9,
+  "case_id": "case-04",
+  "mode": "single_service",
+  "attempt": 1,
+  "source_snapshot": {
+    "path": "experiments/benchmark_7a7/inference_snapshots/9253cc9ec0eac69e42208bc340942c69/single_service.json",
+    "sha256": "b9713cd181c10f8836c89d73889069d73ee065594d7ac86fb3f2f243736fb63c"
+  },
+  "input_event_ids": [
+    "c5f772bb226d427893063a5d41cf78ae",
+    "ccce8089e3ed48778a5526b30d915d73"
+  ],
+  "input_sha256": "ee38b339fcb60badde16e2f934ef9a69541874c1096006a1f9afe89ae80ffc1c",
+  "started_at_utc": "2026-11-28T16:57:56.413091+00:00",
+  "outcome": "VALID_OUTPUT",
+  "parsed_output": {
+    "analysis_status": "INSUFFICIENT_EVIDENCE",
+    "suspected_root_cause": null,
+    "suspected_root_cause_service": null,
+    "affected_services": [
+      "order"
+    ],
+    "observations": [
+      {
+        "event_id": "c5f772bb226d427893063a5d41cf78ae",
+        "service_name": "order",
+        "kind": "message",
+        "value": "order_processing_failed"
+      },
+      {
+        "event_id": "ccce8089e3ed48778a5526b30d915d73",
+        "service_name": "order",
+        "kind": "status",
+        "value": "500"
+      }
+    ],
+    "hypotheses": [
+      {
+        "text": "The order service failed due to an internal error during order processing.",
+        "event_ids": [
+          "c5f772bb226d427893063a5d41cf78ae",
+          "ccce8089e3ed48778a5526b30d915d73"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "event_id": "c5f772bb226d427893063a5d41cf78ae",
+        "service_name": "order",
+        "observation": {
+          "event_id": "c5f772bb226d427893063a5d41cf78ae",
+          "service_name": "order",
+          "kind": "message",
+          "value": "order_processing_failed"
+        },
+        "supports_claim": "The order service experienced a processing failure."
+      },
+      {
+        "event_id": "ccce8089e3ed48778a5526b30d915d73",
+        "service_name": "order",
+        "observation": {
+          "event_id": "ccce8089e3ed48778a5526b30d915d73",
+          "service_name": "order",
+          "kind": "status",
+          "value": "500"
+        },
+        "supports_claim": "The order service request terminated with an internal server error."
+      }
+    ],
+    "missing_information": [
+      "Logs describing the specific exception or internal state of the order service during processing failure.",
+      "Traces indicating interaction with dependent services (user, product) to rule out dependency failures."
+    ],
+    "recommended_checks": [
+      "Review order service stack traces for the timestamp around 2026-11-24T13:53:16.",
+      "Check infrastructure logs for potential resource exhaustion or service unavailability."
+    ],
+    "suggested_remediations": [
+      "Identify the root cause of the order_processing_error.",
+      "Implement improved error logging to differentiate between logic errors and external dependency issues."
+    ],
+    "limitations": [
+      "The provided evidence only covers the order service and does not contain dependency interaction details or stack traces."
+    ]
+  },
+  "model_snapshot": "gemini-3.1-flash-lite",
+  "validation_warnings": [
+    "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+    "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+  ],
+  "token_usage": {
+    "input_tokens": 744,
+    "output_tokens": 777,
+    "total_tokens": 1521
+  },
+  "latency_ms": 3076.317,
+  "completed_at_utc": "2026-11-28T16:57:59.490437+00:00"
+}

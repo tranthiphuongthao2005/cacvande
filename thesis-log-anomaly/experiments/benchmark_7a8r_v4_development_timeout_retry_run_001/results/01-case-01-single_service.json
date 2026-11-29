@@ -1,0 +1,80 @@
+{
+  "sequence": 1,
+  "case_id": "case-01",
+  "mode": "single_service",
+  "attempt": 1,
+  "source_snapshot": {
+    "path": "experiments/benchmark_7a7/inference_snapshots/33a18e3bcbb3770cccb2fd265c3d558f/single_service.json",
+    "sha256": "fa8a2fd48cdaf841be5ed36a3abed51990e6638651094b8224fdd07cc90f8c4f"
+  },
+  "input_event_ids": [
+    "0bde2c3db5524a2581a5db937c66d395"
+  ],
+  "input_sha256": "85616f8344e0601ac249807e57019dd3cd2c7c484100002310b2be1551fc720a",
+  "started_at_utc": "2026-11-28T16:52:26.777961+00:00",
+  "outcome": "VALID_OUTPUT",
+  "parsed_output": {
+    "analysis_status": "INSUFFICIENT_EVIDENCE",
+    "suspected_root_cause": null,
+    "suspected_root_cause_service": null,
+    "affected_services": [
+      "order"
+    ],
+    "observations": [
+      {
+        "event_id": "0bde2c3db5524a2581a5db937c66d395",
+        "service_name": "order",
+        "kind": "message",
+        "value": "request_completed"
+      },
+      {
+        "event_id": "0bde2c3db5524a2581a5db937c66d395",
+        "service_name": "order",
+        "kind": "status",
+        "value": "201"
+      }
+    ],
+    "hypotheses": [],
+    "evidence": [
+      {
+        "event_id": "0bde2c3db5524a2581a5db937c66d395",
+        "service_name": "order",
+        "observation": {
+          "event_id": "0bde2c3db5524a2581a5db937c66d395",
+          "service_name": "order",
+          "kind": "message",
+          "value": "request_completed"
+        },
+        "supports_claim": "The order service successfully processed a request."
+      }
+    ],
+    "missing_information": [
+      "No error events or failure indicators are present in the provided logs.",
+      "The scope of the incident is undefined."
+    ],
+    "recommended_checks": [
+      "Verify if any upstream or downstream services reported issues during this timeframe.",
+      "Examine metrics for spikes in latency or error rates in the order service."
+    ],
+    "suggested_remediations": [
+      "None required given the provided logs indicate successful processing."
+    ],
+    "limitations": [
+      "The evidence only contains a single successful log event from the order service."
+    ]
+  },
+  "model_snapshot": "gemini-3.1-flash-lite",
+  "validation_warnings": [
+    "CLAIM_SUPPORT_REQUIRES_HUMAN_REVIEW",
+    "CONTEXT_INCOMPLETE_DO_NOT_INFER_ABSENCE"
+  ],
+  "token_usage": {
+    "input_tokens": 614,
+    "output_tokens": 508,
+    "total_tokens": 1122
+  },
+  "latency_ms": 3349.767,
+  "completed_at_utc": "2026-11-28T16:52:30.128325+00:00",
+  "attempt_count": 1,
+  "attempts_used": 1
+}

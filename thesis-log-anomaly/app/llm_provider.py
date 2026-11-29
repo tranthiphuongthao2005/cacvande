@@ -20,8 +20,9 @@ GOOGLE_ERROR_STATUS = frozenset({
 
 
 class ProviderFailure(Exception):
-    def __init__(self, code, status=502):
+    def __init__(self, code, status=502, upstream_http_status=None):
         self.code, self.status = code, status
+        self.upstream_http_status = upstream_http_status
 
 
 @dataclass(frozen=True)
@@ -122,7 +123,7 @@ class GeminiProvider:
             api_key=key, vertexai=False,
             http_options=types.HttpOptions(
                 base_url="https://generativelanguage.googleapis.com", api_version="v1beta",
-                timeout=20000, retry_options=types.HttpRetryOptions(attempts=1),
+                timeout=60000, retry_options=types.HttpRetryOptions(attempts=1),
                 client_args={"trust_env": False, "follow_redirects": False},
             ),
         )
@@ -153,7 +154,7 @@ class GeminiProvider:
                 "receipt_status": receipt,
                 "retryable": retryable,
             }))
-            return ProviderFailure(public_code, public_status)
+            return ProviderFailure(public_code, public_status, upstream)
 
         try:
             response = self.client.models.generate_content(

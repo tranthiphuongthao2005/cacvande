@@ -1,0 +1,16 @@
+{
+  "decision_source": "USER_OPERATOR_DECLARATION",
+  "status": "PENDING",
+  "operator_id": "local-project-operator",
+  "evaluation_type": "CONTROLLED_EXPLORATORY_EVALUATION",
+  "evaluation_scope": "DEVELOPMENT_RERUN_NOT_BLIND_BENCHMARK",
+  "provider": "gemini",
+  "model_snapshot": "gemini-3.1-flash-lite",
+  "prompt_version": "rca-evidence-v4",
+  "max_calls": 60,
+  "retries": 2,
+  "billing_tier": "FREE_TIER",
+  "cost_ceiling_usd": 0,
+  "price_source": "Google AI Studio Free Tier",
+  "freeze_index_sha256": "6ff811e268c76b590b65a391fb8992a00cfb875b24de02ca991f19e0981d22d9"
+}

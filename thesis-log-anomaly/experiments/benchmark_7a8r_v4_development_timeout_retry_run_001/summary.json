@@ -1,0 +1,10 @@
+{
+  "status": "COMPLETED",
+  "planned_slots": 20,
+  "recorded_results": 20,
+  "valid_outputs": 20,
+  "failed_slots": 0,
+  "api_attempts": 25,
+  "retries_used": 5,
+  "evaluation_scope": "DEVELOPMENT_RERUN_NOT_BLIND_BENCHMARK"
+}
