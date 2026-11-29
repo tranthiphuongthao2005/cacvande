@@ -19,3 +19,5 @@ experiments/benchmark_7a5/benchmark_candidates_7a5i/taxonomy_candidate.json text
 experiments/benchmark_7a5/collection_proposal_7a6a.json text eol=lf
 experiments/benchmark_7a5/evaluation_protocol.json text eol=lf
 experiments/benchmark_7a8r_exploratory/freeze_manifest.sha256 text eol=lf
+experiments/system_e2e_9_7/test_plan.json text eol=lf
+experiments/system_e2e_9_7/test_plan.sha256 text eol=lf
